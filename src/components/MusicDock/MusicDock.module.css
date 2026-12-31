@@ -1,0 +1,125 @@
+.dock {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  margin-inline: auto;
+  bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  z-index: var(--z-dock);
+  max-width: 38rem;
+  padding: 0.5rem 0.65rem 0.5rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-gold-border);
+  background: linear-gradient(145deg, rgba(22, 27, 45, 0.86) 0%, rgba(12, 16, 29, 0.84) 100%);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  box-shadow: var(--shadow-glass);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (max-width: 1079px) {
+  .dock {
+    bottom: calc(4.65rem + env(safe-area-inset-bottom));
+  }
+}
+
+.trackMeta {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: left;
+}
+
+.iconWrap {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--color-gold-soft);
+  color: var(--color-gold-bright);
+}
+
+.metaText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sub {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.ctrlBtn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ctrlBtn:hover {
+    background-color: rgba(243, 234, 225, 0.08);
+    color: var(--color-text-primary);
+  }
+}
+
+.playBtn {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--color-gold);
+  color: var(--color-text-on-gold);
+}
+
+.volumeWrap {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-text-muted);
+}
+
+.volumeSlider {
+  width: 4.2rem;
+  accent-color: var(--color-gold);
+}
+
+@media (min-width: 600px) {
+  .volumeWrap {
+    display: inline-flex;
+  }
+}

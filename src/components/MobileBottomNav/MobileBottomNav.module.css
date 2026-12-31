@@ -1,0 +1,57 @@
+.nav {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: max(0.6rem, env(safe-area-inset-bottom));
+  z-index: var(--z-mobile-nav);
+  height: 3.65rem;
+  border-radius: var(--radius-pill);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  padding-inline: 0.35rem;
+}
+
+.item {
+  height: 3rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  color: var(--color-text-muted);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.itemActive {
+  background-color: rgba(216, 184, 154, 0.14);
+  color: var(--color-gold-bright);
+}
+
+.starDot {
+  height: 0.85rem;
+  display: grid;
+  place-items: center;
+}
+
+.idleDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.45;
+}
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+@media (min-width: 1080px) {
+  .nav {
+    display: none;
+  }
+}

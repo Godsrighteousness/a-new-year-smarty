@@ -1,0 +1,393 @@
+.page {
+  position: relative;
+  flex: 1;
+  padding: var(--space-8) var(--space-4) var(--dock-clearance);
+}
+
+.container {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+@media (min-width: 820px) {
+  .page {
+    padding-inline: var(--space-6);
+  }
+}
+
+.toneBtn,
+.primaryBtn,
+.presetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.35rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.toneBtn {
+  border: 1px solid var(--color-lavender-border);
+  background-color: var(--color-lavender-soft);
+  color: var(--color-lavender);
+}
+
+.toneBtnOn,
+.primaryBtn {
+  background-color: var(--color-gold);
+  border: 0;
+  color: var(--color-text-on-gold);
+}
+
+.presetBtn {
+  border: 1px solid var(--color-glass-border);
+  background: rgba(16, 20, 36, 0.55);
+  color: var(--color-text-primary);
+}
+
+.devotionalSection {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+@media (min-width: 900px) {
+  .devotionalSection {
+    grid-template-columns: 19rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.topicShelf {
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  max-height: 22rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 900px) {
+  .topicShelf {
+    max-height: 40rem;
+  }
+}
+
+.topicList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.topicBtn {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.topicActive {
+  background-color: var(--color-lavender-soft);
+  border-color: var(--color-lavender-border);
+}
+
+.topicName {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.topicRef {
+  font-size: 0.6875rem;
+  color: var(--color-gold);
+}
+
+.devPaper {
+  padding: 0.45rem;
+  border-radius: var(--radius-xl);
+}
+
+.devInner {
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+  border-radius: calc(var(--radius-xl) - 0.35rem);
+  border: 1px solid var(--color-ivory-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.devHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.devEyebrow {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ivory-accent);
+}
+
+.devTitle {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  color: var(--color-ivory-ink);
+}
+
+.scriptureBox {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: rgba(122, 88, 40, 0.08);
+  border-left: 3px solid var(--color-ivory-accent);
+}
+
+.scriptureRef {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-ivory-ink);
+}
+
+.scriptureContext {
+  font-size: var(--text-sm);
+  line-height: 1.62;
+  color: #353028;
+  margin-top: 0.25rem;
+}
+
+.devLabel {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-ivory-accent);
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+.devProse {
+  font-size: var(--text-base);
+  line-height: 1.74;
+  color: #2E2922;
+}
+
+.prayerBox {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: rgba(201, 143, 163, 0.12);
+}
+
+.devPrayer {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.54;
+  color: var(--color-ivory-ink);
+}
+
+.appBox {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: rgba(52, 70, 56, 0.08);
+}
+
+.journalBox {
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(122, 88, 40, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.journalInput {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(122, 88, 40, 0.28);
+  background-color: rgba(255, 252, 246, 0.82);
+  color: var(--color-ivory-ink);
+  font-size: var(--text-sm);
+  resize: vertical;
+}
+
+.journalRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.saveJournalBtn {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-ivory-accent);
+  background: transparent;
+  color: var(--color-ivory-accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.savedNote {
+  font-size: var(--text-xs);
+  color: #344638;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.breathePanel,
+.surprisePanel {
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-4);
+}
+
+.orbWrap {
+  position: relative;
+  width: 10rem;
+  height: 10rem;
+  display: grid;
+  place-items: center;
+}
+
+.orbOuter {
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(180, 168, 216, 0.36) 0%, rgba(216, 184, 154, 0.14) 58%, transparent 74%);
+  border: 1px solid rgba(180, 168, 216, 0.3);
+}
+
+.orbCore {
+  position: relative;
+  z-index: 2;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  background-color: rgba(16, 20, 36, 0.9);
+  border: 1px solid var(--color-gold-border);
+  display: grid;
+  place-items: center;
+}
+
+.phaseLabel {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--color-text-primary);
+}
+
+.timerReadout {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  color: var(--color-gold-bright);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.timerBtns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.phaseSub {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  max-width: 24rem;
+}
+
+.eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-blush);
+}
+
+.surpriseTitle {
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+}
+
+.tapArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+}
+
+.sealBtn {
+  width: 6.25rem;
+  height: 6.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold-border);
+  background: radial-gradient(circle, rgba(235, 191, 69, 0.18) 0%, rgba(16, 20, 36, 0.72) 70%);
+  display: grid;
+  place-items: center;
+}
+
+.tapProgress {
+  font-size: var(--text-sm);
+  color: var(--color-gold-bright);
+}
+
+.blessingCard {
+  width: 100%;
+  padding: 0.45rem;
+  border-radius: var(--radius-xl);
+}
+
+.blessingInner {
+  padding: var(--space-6);
+  border-radius: calc(var(--radius-xl) - 0.35rem);
+  border: 1px solid var(--color-ivory-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.blessingHeading {
+  font-size: 1.85rem;
+  color: var(--color-ivory-ink);
+}
+
+.blessingText {
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: #2E2922;
+}
+
+.blessingRef {
+  font-size: var(--text-xs);
+  font-style: italic;
+  color: var(--color-ivory-accent);
+}

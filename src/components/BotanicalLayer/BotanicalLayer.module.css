@@ -1,0 +1,106 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-petals);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambientGlowTop {
+  position: absolute;
+  top: -12%;
+  right: -8%;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 191, 69, 0.085) 0%, transparent 66%);
+}
+
+.ambientGlowBottom {
+  position: absolute;
+  bottom: -14%;
+  left: -10%;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 182, 155, 0.08) 0%, rgba(216, 184, 154, 0.05) 45%, transparent 70%);
+}
+
+.bloomTopRight {
+  position: absolute;
+  top: -3.5rem;
+  right: -3.8rem;
+  opacity: 0.24;
+  transform-origin: center;
+  animation: gentleSway 11s ease-in-out infinite;
+}
+
+.bloomBottomLeft {
+  position: absolute;
+  bottom: -3.5rem;
+  left: -3.5rem;
+  opacity: 0.2;
+  transform-origin: center;
+  animation: gentleSwayAlt 13s ease-in-out infinite;
+}
+
+.petal {
+  position: absolute;
+  top: -26px;
+  border-radius: 68% 32% 68% 32%;
+  background: linear-gradient(155deg, rgba(235, 191, 69, 0.72) 0%, rgba(216, 184, 154, 0.28) 100%);
+  animation-name: driftDown;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.03);
+  }
+}
+
+@keyframes gentleSwayAlt {
+  0%,
+  100% {
+    transform: rotate(4deg) scale(1);
+  }
+  50% {
+    transform: rotate(-5deg) scale(1.025);
+  }
+}
+
+@keyframes driftDown {
+  0% {
+    transform: translate3d(0, -4vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(28px, 52vh, 0) rotate(170deg);
+  }
+  100% {
+    transform: translate3d(-16px, 108vh, 0) rotate(340deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .bloomTopRight,
+  .bloomBottomLeft {
+    opacity: 0.14;
+    transform: scale(0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloomTopRight,
+  .bloomBottomLeft {
+    animation: none;
+  }
+
+  .petal {
+    display: none;
+  }
+}

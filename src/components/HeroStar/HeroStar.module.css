@@ -1,0 +1,127 @@
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.traveller {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.ambientHalo {
+  position: absolute;
+  inset: -1.1rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(235, 191, 69, 0.34) 0%,
+    rgba(223, 191, 125, 0.16) 38%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: haloBreath 5.2s ease-in-out infinite;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.ambientHaloOpen {
+  opacity: 0.95;
+  animation-play-state: paused;
+}
+
+.pulseRing {
+  position: absolute;
+  inset: 0.35rem;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 191, 69, 0.65);
+  pointer-events: none;
+}
+
+.starButton {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  padding: 0;
+  scroll-margin-top: calc(var(--nav-height) + var(--space-6));
+  border: 1px solid rgba(223, 191, 125, 0.24);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(235, 191, 69, 0.14) 0%,
+    rgba(14, 21, 41, 0.56) 62%,
+    rgba(7, 11, 22, 0.72) 100%
+  );
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .starButton:hover {
+    transform: scale(1.06);
+    border-color: rgba(235, 191, 69, 0.58);
+  }
+}
+
+.starButton:active {
+  transform: scale(0.95);
+}
+
+.starButtonOpen {
+  border-color: rgba(235, 191, 69, 0.62);
+}
+
+.starInner {
+  display: grid;
+  place-items: center;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.starButtonOpen .starInner {
+  transform: rotate(45deg) scale(0.96);
+}
+
+.glyph {
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(223, 191, 125, 0.48));
+}
+
+.prompt {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  min-height: 1.25rem;
+}
+
+@keyframes haloBreath {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambientHalo {
+    animation: none;
+    opacity: 0.72;
+  }
+
+  .starButtonOpen .starInner {
+    transform: none;
+  }
+}

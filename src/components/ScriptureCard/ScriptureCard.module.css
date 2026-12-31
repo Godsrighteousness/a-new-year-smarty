@@ -1,0 +1,191 @@
+.card {
+  width: 100%;
+  max-width: 36rem;
+  margin: var(--space-5) auto 0;
+  scroll-margin-top: calc(var(--nav-height) + var(--space-6));
+  padding: 0.45rem;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, #FBF6EB 0%, var(--color-ivory) 55%, var(--color-ivory-deep) 100%);
+  color: var(--color-ivory-ink);
+  box-shadow: var(--shadow-ivory);
+  text-align: left;
+  overscroll-behavior: contain;
+}
+
+.innerFrame {
+  padding: var(--space-6);
+  border-radius: calc(var(--radius-xl) - 0.35rem);
+  border: 1px solid var(--color-ivory-border);
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.samplePill {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-ivory-accent);
+  background-color: rgba(122, 91, 31, 0.08);
+  border: 1px solid rgba(122, 91, 31, 0.18);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.7rem;
+  line-height: 1.35;
+}
+
+.closeButton {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid rgba(25, 25, 35, 0.14);
+  background-color: transparent;
+  color: var(--color-ivory-ink-muted);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .closeButton:hover {
+    background-color: rgba(25, 25, 35, 0.07);
+    color: var(--color-ivory-ink);
+    border-color: rgba(25, 25, 35, 0.28);
+  }
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--color-ivory-accent);
+  outline-offset: 2px;
+}
+
+.reference {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.4vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--color-ivory-ink);
+}
+
+.divider {
+  width: 3.25rem;
+  height: 1px;
+  margin: var(--space-4) 0;
+  background: linear-gradient(90deg, var(--color-ivory-accent) 0%, var(--color-ivory-blush) 100%);
+  opacity: 0.6;
+}
+
+.verbatim {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-ivory-ink);
+  margin-bottom: var(--space-4);
+}
+
+.reflectionBlock {
+  margin-bottom: var(--space-4);
+}
+
+.reflectionLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ivory-accent);
+  margin-bottom: var(--space-2);
+}
+
+.reflectionText {
+  font-size: var(--text-base);
+  line-height: 1.72;
+  color: #262A38;
+}
+
+.footnote {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-ivory-ink-muted);
+  font-style: italic;
+}
+
+.surpriseRow {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(122, 91, 31, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.sunflowerTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.65rem 0.35rem 0.45rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--color-ivory-accent);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sunflowerTrigger:hover {
+    background-color: rgba(235, 191, 69, 0.14);
+    border-color: rgba(122, 91, 31, 0.2);
+  }
+}
+
+.sunflowerTriggerOpen {
+  background-color: rgba(235, 191, 69, 0.16);
+  border-color: rgba(122, 91, 31, 0.22);
+}
+
+.sunflowerTrigger:focus-visible {
+  outline: 2px solid var(--color-ivory-accent);
+  outline-offset: 2px;
+}
+
+.sunflowerIconWrap {
+  display: grid;
+  place-items: center;
+}
+
+.sunflowerHint {
+  line-height: 1;
+}
+
+.sunflowerNote {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: #3B3022;
+  padding-left: 0.45rem;
+  border-left: 2px solid var(--color-sunflower);
+}
+
+@media (max-width: 480px) {
+  .innerFrame {
+    padding: var(--space-5);
+  }
+
+  .reflectionText {
+    font-size: 0.96875rem;
+  }
+}

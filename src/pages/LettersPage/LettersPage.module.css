@@ -1,0 +1,325 @@
+.page {
+  position: relative;
+  flex: 1;
+  padding: var(--space-8) var(--space-4) var(--dock-clearance);
+}
+
+.container {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 860px) {
+  .page {
+    padding-inline: var(--space-6);
+  }
+
+  .layout {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.shelf {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-rose-border);
+  background-color: var(--color-glass);
+  backdrop-filter: blur(12px);
+}
+
+.envelopeList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.envelopeBtn {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background-color: rgba(9, 13, 27, 0.42);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+
+.envelopeActive {
+  border-color: var(--color-gold-border);
+  background-color: rgba(201, 143, 173, 0.16);
+}
+
+.envelopeMeta {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-blush);
+}
+
+.envelopeTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+}
+
+.emptyShelf {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-4);
+}
+
+.paper {
+  padding: 0.5rem;
+  border-radius: var(--radius-xl);
+}
+
+.paperInner {
+  padding: clamp(var(--space-5), 4vw, var(--space-10));
+  border-radius: calc(var(--radius-xl) - 0.35rem);
+  border: 1px solid var(--color-ivory-border);
+}
+
+.paperTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.paperOccasion {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ivory-rose);
+  margin-bottom: var(--space-1);
+}
+
+.paperTitle {
+  font-size: var(--text-2xl);
+  color: var(--color-ivory-ink);
+}
+
+.paperTools {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.paperIconBtn {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(25, 25, 36, 0.16);
+  background: transparent;
+  color: var(--color-ivory-ink-muted);
+}
+
+.templateNote {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: rgba(122, 90, 30, 0.08);
+  border-left: 2px solid var(--color-ivory-accent);
+  font-size: var(--text-xs);
+  color: var(--color-ivory-accent);
+  margin-bottom: var(--space-5);
+}
+
+.memoryFrame {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-2);
+  background-color: #FFFDF9;
+  border: 1px solid rgba(25, 25, 36, 0.1);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 28px rgba(25, 25, 36, 0.12);
+}
+
+.memoryImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 24rem;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.memoryCaption {
+  padding-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-ivory-ink-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+.salutation {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--color-ivory-ink);
+  margin-bottom: var(--space-4);
+}
+
+.bodyText {
+  white-space: pre-wrap;
+  line-height: 1.82;
+  color: #262533;
+  margin-bottom: var(--space-8);
+}
+
+.signOffRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(122, 90, 30, 0.16);
+}
+
+.signOff {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--color-ivory-accent);
+}
+
+.editorCard {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-gold-border);
+  background-color: rgba(17, 26, 48, 0.84);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.editorTitle {
+  font-size: var(--text-2xl);
+  color: var(--color-gold-bright);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 600px) {
+  .formGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.field input,
+.field textarea,
+.captionInput {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-glass-border);
+  background-color: rgba(9, 13, 27, 0.72);
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.photoUploadBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-rose-border);
+}
+
+.photoControls,
+.editorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.previewWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.previewImg {
+  max-width: 20rem;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.errorText {
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+}
+
+.primaryBtn,
+.secondaryBtn,
+.ghostDangerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.primaryBtn {
+  border: 0;
+  background-color: var(--color-gold);
+  color: var(--color-text-on-gold);
+}
+
+.secondaryBtn {
+  border: 1px solid var(--color-glass-border);
+  background-color: rgba(9, 13, 27, 0.45);
+  color: var(--color-text-primary);
+}
+
+.ghostDangerBtn {
+  border: 0;
+  background: transparent;
+  color: var(--color-danger);
+}
+
+.emptyCard {
+  padding: var(--space-10);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-glass-border);
+  background-color: var(--color-glass);
+  text-align: center;
+  color: var(--color-text-muted);
+}

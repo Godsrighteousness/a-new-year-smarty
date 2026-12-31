@@ -1,0 +1,129 @@
+.page {
+  position: relative;
+  flex: 1;
+  padding: var(--space-8) var(--space-4) var(--dock-clearance);
+}
+
+.container {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: 62rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 820px) {
+  .page {
+    padding-inline: var(--space-6);
+  }
+}
+
+.paper {
+  padding: 0.5rem;
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-12);
+}
+
+.paperInner {
+  padding: clamp(var(--space-6), 4.5vw, var(--space-12));
+  border-radius: calc(var(--radius-xl) - 0.35rem);
+  border: 1px solid var(--color-ivory-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.letterTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.salutation {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--color-ivory-ink);
+}
+
+.paragraph {
+  font-size: var(--text-base);
+  line-height: 1.82;
+  color: #2E2822;
+}
+
+.signOff {
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(122, 90, 31, 0.18);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--color-ivory-rose);
+}
+
+.notesHeading {
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-5);
+  text-align: center;
+}
+
+.notesGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .notesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.noteCard {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-rose-border);
+  background: linear-gradient(155deg, rgba(201, 149, 170, 0.12) 0%, rgba(16, 21, 37, 0.72) 100%);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.noteCardOpen {
+  border-color: var(--color-gold-border);
+  background: linear-gradient(155deg, rgba(246, 240, 230, 0.14) 0%, rgba(16, 21, 37, 0.84) 100%);
+}
+
+.noteTag {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-blush);
+}
+
+.noteTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-text-primary);
+}
+
+.noteBody {
+  font-size: var(--text-sm);
+  line-height: 1.68;
+  color: var(--color-text-secondary);
+}
+
+.tapHint {
+  margin-top: auto;
+  font-size: var(--text-xs);
+  color: var(--color-gold);
+}

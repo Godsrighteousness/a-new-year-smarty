@@ -1,0 +1,57 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sky);
+  pointer-events: none;
+  background-color: var(--color-midnight);
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.midnight {
+  background:
+    radial-gradient(ellipse 72% 52% at 50% 18%, rgba(216, 184, 154, 0.12), transparent 62%),
+    radial-gradient(ellipse 58% 46% at 16% 78%, rgba(201, 143, 163, 0.08), transparent 68%),
+    linear-gradient(180deg, #0B0E1A 0%, #101321 50%, #141B30 100%);
+}
+
+.rose {
+  background:
+    radial-gradient(ellipse 68% 52% at 22% 16%, rgba(201, 143, 163, 0.15), transparent 62%),
+    radial-gradient(ellipse 60% 48% at 82% 72%, rgba(216, 184, 154, 0.09), transparent 68%),
+    linear-gradient(180deg, #101321 0%, #191524 55%, #111524 100%);
+}
+
+.ivory {
+  background:
+    radial-gradient(ellipse 76% 52% at 50% 12%, rgba(247, 241, 232, 0.09), transparent 60%),
+    radial-gradient(ellipse 55% 42% at 86% 80%, rgba(183, 167, 122, 0.11), transparent 66%),
+    linear-gradient(180deg, #121520 0%, #141B29 56%, #0E121E 100%);
+}
+
+.gold {
+  background:
+    radial-gradient(ellipse 72% 50% at 50% 15%, rgba(235, 191, 69, 0.11), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 14% 75%, rgba(216, 184, 154, 0.09), transparent 68%),
+    linear-gradient(180deg, #101321 0%, #161822 52%, #0F121D 100%);
+}
+
+.navy {
+  background:
+    radial-gradient(ellipse 66% 48% at 80% 18%, rgba(168, 182, 155, 0.09), transparent 62%),
+    radial-gradient(ellipse 64% 48% at 14% 80%, rgba(216, 184, 154, 0.08), transparent 66%),
+    linear-gradient(180deg, #0E121E 0%, #141B30 55%, #101321 100%);
+}
+
+.lavender {
+  background:
+    radial-gradient(ellipse 72% 54% at 50% 24%, rgba(180, 168, 216, 0.14), transparent 64%),
+    radial-gradient(ellipse 54% 44% at 24% 82%, rgba(201, 143, 163, 0.08), transparent 68%),
+    linear-gradient(180deg, #0E101E 0%, #121526 52%, #101321 100%);
+}
+
+.forest {
+  background:
+    radial-gradient(ellipse 70% 50% at 18% 18%, rgba(52, 70, 56, 0.52), transparent 62%),
+    radial-gradient(ellipse 64% 46% at 84% 78%, rgba(183, 167, 122, 0.12), transparent 66%),
+    linear-gradient(180deg, #0F1617 0%, #121B1D 55%, #10151C 100%);
+}

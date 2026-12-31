@@ -1,0 +1,244 @@
+.page {
+  position: relative;
+  flex: 1;
+  padding: var(--space-8) var(--space-4) var(--dock-clearance);
+}
+
+.container {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+@media (min-width: 820px) {
+  .page {
+    padding-inline: var(--space-6);
+  }
+}
+
+.foundations {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+}
+
+@media (min-width: 720px) {
+  .foundations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.foundationCard {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-gold-border);
+  background: linear-gradient(155deg, rgba(17, 26, 48, 0.72) 0%, rgba(9, 13, 27, 0.82) 100%);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ref {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.fTitle {
+  font-size: 1.55rem;
+  color: var(--color-text-primary);
+}
+
+.fSummary {
+  font-size: var(--text-sm);
+  color: var(--color-blush);
+  font-weight: 500;
+}
+
+.fText {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.thirtySection {
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.thirtyHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.thirtyTitle {
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+}
+
+.progressLabel {
+  font-size: var(--text-sm);
+  color: var(--color-gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  height: 0.45rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(243, 234, 225, 0.08);
+  margin-bottom: var(--space-6);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-rose) 0%, var(--color-gold) 100%);
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+.thirtyLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .thirtyLayout {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.dayGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.dayTile {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-glass-border);
+  background-color: rgba(17, 26, 48, 0.56);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+}
+
+.dayChecked {
+  background-color: rgba(217, 189, 131, 0.18);
+  border-color: var(--color-gold-border);
+  color: var(--color-gold-bright);
+}
+
+.daySelected {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-text-on-gold);
+  font-weight: 600;
+}
+
+.dayCard {
+  padding: 0.45rem;
+  border-radius: var(--radius-xl);
+}
+
+.dayCardInner {
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+  border-radius: calc(var(--radius-xl) - 0.35rem);
+  border: 1px solid var(--color-ivory-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dayCardTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dayBadge {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-ivory-accent);
+}
+
+.completeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-ivory-accent);
+  background: transparent;
+  color: var(--color-ivory-accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.completeBtnActive {
+  background-color: var(--color-ivory-accent);
+  color: #FAF4EC;
+}
+
+.dayTitle {
+  font-size: var(--text-2xl);
+  color: var(--color-ivory-ink);
+}
+
+.dayRef {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-ivory-rose);
+}
+
+.dayReflection {
+  font-size: var(--text-base);
+  line-height: 1.72;
+  color: #262533;
+  margin-bottom: var(--space-2);
+}
+
+.noteLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ivory-accent);
+  margin-top: var(--space-2);
+}
+
+.noteInput {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(122, 90, 30, 0.28);
+  background-color: rgba(255, 253, 249, 0.76);
+  color: var(--color-ivory-ink);
+  font-size: var(--text-sm);
+  resize: vertical;
+}

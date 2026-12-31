@@ -1,0 +1,103 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sky);
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--color-midnight);
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 58% at 50% 24%, rgba(223, 191, 125, 0.11) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 48% at 18% 72%, rgba(216, 168, 172, 0.08) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 52% at 84% 68%, rgba(21, 33, 64, 0.55) 0%, transparent 65%),
+    linear-gradient(180deg, #070B16 0%, #0A1020 52%, #0E1529 100%);
+}
+
+.horizonGlow {
+  position: absolute;
+  left: 50%;
+  bottom: -22%;
+  width: min(115vw, 1300px);
+  height: 46vh;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 50%,
+    rgba(223, 191, 125, 0.09) 0%,
+    rgba(216, 168, 172, 0.04) 48%,
+    transparent 74%
+  );
+}
+
+.arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.45;
+}
+
+.arcLine {
+  fill: none;
+  stroke: rgba(223, 191, 125, 0.11);
+  stroke-width: 1;
+}
+
+.arcLineSoft {
+  fill: none;
+  stroke: rgba(216, 168, 172, 0.07);
+  stroke-width: 0.9;
+  stroke-dasharray: 3 8;
+}
+
+.arcLineFaint {
+  fill: none;
+  stroke: rgba(244, 237, 224, 0.04);
+  stroke-width: 0.8;
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  animation-name: gentleTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.starIvory {
+  background-color: #F4EDE0;
+}
+
+.starGold {
+  background-color: #EBD29B;
+}
+
+.starBlush {
+  background-color: #E4C0C3;
+}
+
+@keyframes gentleTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+  }
+}

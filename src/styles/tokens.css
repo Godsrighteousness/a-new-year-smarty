@@ -1,0 +1,129 @@
+/* ==========================================================================
+   A New Year, Smarty — Final Refinement Design System Tokens
+   ========================================================================== */
+
+:root {
+  /* Exact Final Refinement Palette */
+  --color-midnight: #101525;
+  --color-midnight-deep: #0B0E18;
+  --color-charcoal: #101014;
+  --color-obsidian: #16161C;
+  --color-navy: #141C31;
+  --color-forest: #263B32;
+  --color-forest-soft: rgba(38, 59, 50, 0.34);
+  --color-sage: #9EB3A3;
+  --color-olive: #B5A77B;
+  --color-rose: #C995AA;
+  --color-blush: #E9C9D3;
+  --color-gold: #D9BD83;
+  --color-gold-bright: #EDD4A2;
+  --color-lavender: #B9B1D8;
+  --color-sunflower: #E5B64E;
+  --color-espresso: #2A241E;
+
+  /* Refined liquid-glass surfaces (subtle, legible, tactile depth) */
+  --color-glass: rgba(16, 21, 37, 0.58);
+  --color-glass-strong: rgba(12, 15, 26, 0.84);
+  --color-glass-border: rgba(246, 240, 230, 0.14);
+  --color-glass-highlight: rgba(255, 250, 242, 0.16);
+
+  /* Accent borders & washes */
+  --color-gold-soft: rgba(217, 189, 131, 0.14);
+  --color-gold-border: rgba(217, 189, 131, 0.3);
+  --color-rose-soft: rgba(201, 149, 170, 0.14);
+  --color-rose-border: rgba(233, 201, 211, 0.28);
+  --color-forest-border: rgba(158, 179, 163, 0.28);
+  --color-lavender-soft: rgba(185, 177, 216, 0.14);
+  --color-lavender-border: rgba(185, 177, 216, 0.3);
+  --color-hairline: rgba(246, 240, 230, 0.09);
+
+  /* Accessible ink on dark surfaces (WCAG AA >= 4.5:1) */
+  --color-text-primary: #F6F0E6;
+  --color-text-secondary: #D4CCC6;
+  --color-text-muted: #A9AEB9;
+  --color-text-on-gold: #101014;
+  --color-danger: #F09EA9;
+  --color-success: #9FD0B0;
+
+  /* Warm ivory reading paper tokens */
+  --color-ivory: #F6F0E6;
+  --color-ivory-bright: #FBF7F1;
+  --color-ivory-deep: #ECE1D2;
+  --color-ivory-ink: #2A241E;
+  --color-ivory-ink-muted: #5A5147;
+  --color-ivory-accent: #7A5A1F;
+  --color-ivory-rose: #8C4E69;
+  --color-ivory-forest: #263B32;
+  --color-ivory-border: rgba(122, 90, 31, 0.22);
+
+  /* Typography — Cormorant Garamond + Manrope */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: clamp(1.6rem, 2.8vw, 2.2rem);
+  --text-3xl: clamp(2.05rem, 4.3vw, 3.2rem);
+  --text-display: clamp(2.5rem, 5.7vw, 4.65rem);
+
+  --leading-tight: 1.07;
+  --leading-snug: 1.24;
+  --leading-relaxed: 1.68;
+
+  /* Spacing rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Refined architectural radii */
+  --radius-sm: 0.45rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.1rem;
+  --radius-xl: 1.45rem;
+  --radius-pill: 9999px;
+
+  /* Depth & light reflection shadows */
+  --shadow-card:
+    0 24px 56px rgba(6, 7, 14, 0.48),
+    inset 0 1px 0 rgba(255, 250, 242, 0.08);
+  --shadow-glass:
+    0 18px 44px rgba(6, 7, 14, 0.44),
+    inset 0 1px 0 rgba(255, 252, 246, 0.16),
+    inset 0 -1px 0 rgba(255, 252, 246, 0.05);
+  --shadow-paper:
+    0 28px 68px rgba(6, 7, 14, 0.54),
+    0 0 0 1px rgba(217, 189, 131, 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+
+  /* Layout & z-index */
+  --nav-height: 4.5rem;
+  --mobile-nav-height: 4.25rem;
+  --dock-clearance: 6.5rem;
+  --container-max: 76rem;
+  --measure-prose: 42rem;
+  --z-sky: 0;
+  --z-petals: 2;
+  --z-content: 10;
+  --z-nav: 30;
+  --z-dock: 38;
+  --z-mobile-nav: 40;
+  --z-popover: 48;
+  --z-toast: 55;
+  --z-overlay: 60;
+}

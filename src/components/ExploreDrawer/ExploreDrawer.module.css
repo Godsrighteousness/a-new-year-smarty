@@ -1,0 +1,114 @@
+.section {
+  width: 100%;
+  max-width: 56rem;
+  margin: var(--space-10) auto 0;
+  scroll-margin-top: calc(var(--nav-height) + var(--space-6));
+  padding-inline: var(--space-2);
+}
+
+.inner {
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(244, 237, 224, 0.12);
+  background: linear-gradient(
+    180deg,
+    rgba(14, 21, 41, 0.78) 0%,
+    rgba(25, 25, 35, 0.86) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-blush);
+  margin-bottom: var(--space-2);
+}
+
+.heading {
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.intro {
+  max-width: var(--measure-prose);
+  margin-inline: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+}
+
+.grid {
+  list-style: none;
+  margin: var(--space-8) 0 var(--space-6);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  text-align: left;
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(223, 191, 125, 0.18);
+  background-color: rgba(7, 11, 22, 0.44);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-gold-bright);
+  margin-bottom: var(--space-2);
+  line-height: 1.2;
+}
+
+.cardText {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+.returnButton {
+  min-height: 2.75rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-gold-border);
+  background-color: transparent;
+  color: var(--color-gold-bright);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .returnButton:hover {
+    background-color: var(--color-gold-soft);
+    border-color: rgba(235, 191, 69, 0.55);
+  }
+}
+
+@media (max-width: 480px) {
+  .inner {
+    padding: var(--space-6) var(--space-4);
+  }
+}
