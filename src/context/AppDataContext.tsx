@@ -19,7 +19,10 @@ import {
   PINNED_DAILY_ANCHORS,
 } from '../data/initialState';
 import { PREPOPULATED_LETTERS } from '../data/lettersData';
-import { mergeMissingCuratedLetters } from '../utils/migrations';
+import {
+  mergeMissingCuratedLetters,
+  upgradeUntouchedCuratedLetters,
+} from '../utils/migrations';
 import type {
   AchievementRecord,
   AudioTrackRecord,
@@ -253,10 +256,29 @@ function ensureCatalogTracks(existing: AudioTrackRecord[]): AudioTrackRecord[] {
   if (existing.length === 0) {
     return catalog;
   }
+  const catalogById = new Map(catalog.map((t) => [t.id, t]));
   // Drop untouched legacy placeholder slots while keeping any track with user-attached audio
-  const cleaned = existing.filter(
-    (t) => !(LEGACY_EMPTY_TRACK_IDS.has(t.id) && !t.sourceUrl && !t.sourceName),
-  );
+  const cleaned = existing
+    .filter((t) => !(LEGACY_EMPTY_TRACK_IDS.has(t.id) && !t.sourceUrl && !t.sourceName))
+    .map((t) => {
+      const cat = catalogById.get(t.id);
+      if (
+        cat &&
+        t.sourceName === null &&
+        typeof t.durationHint === 'string' &&
+        t.durationHint.includes('Awaiting upload')
+      ) {
+        return {
+          ...t,
+          artistOrLabel: cat.artistOrLabel,
+          durationHint: cat.durationHint,
+          sourceUrl: null,
+          notes: cat.notes,
+          isStaticAssetExpected: false,
+        };
+      }
+      return t;
+    });
   const existingIds = new Set(cleaned.map((t) => t.id));
   const merged = [...cleaned];
   for (const entry of catalog) {
@@ -286,7 +308,7 @@ function normalizeImportedState(input: unknown): SanctuaryState | null {
       ? PREPOPULATED_LETTERS.map((l) => ({ ...l }))
       : rawLetters;
 
-  const letters = mergeMissingCuratedLetters(baseLetters);
+  const letters = upgradeUntouchedCuratedLetters(mergeMissingCuratedLetters(baseLetters));
 
   const rawGoals = Array.isArray(candidate.weeklyGoals)
     ? (candidate.weeklyGoals as Partial<WeeklyGoal>[])

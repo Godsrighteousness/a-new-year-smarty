@@ -16,6 +16,7 @@ export function LettersPage() {
   const prefersReducedMotion = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string | null>(state.letters[0]?.id ?? null);
   const [editing, setEditing] = useState<LetterRecord | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -115,6 +116,7 @@ export function LettersPage() {
                         className={`${styles.envelopeBtn} ${isActive ? styles.envelopeActive : ''}`}
                         onClick={() => {
                           setEditing(null);
+                          setConfirmDeleteId(null);
                           setSelectedId(letter.id);
                         }}
                       >
@@ -318,16 +320,40 @@ export function LettersPage() {
                         <button
                           type="button"
                           className={styles.paperIconBtn}
-                          onClick={() => {
-                            deleteLetter(selected.id);
-                            setSelectedId(null);
-                          }}
+                          onClick={() =>
+                            setConfirmDeleteId(confirmDeleteId === selected.id ? null : selected.id)
+                          }
                           aria-label="Delete letter"
+                          aria-expanded={confirmDeleteId === selected.id}
                         >
                           <TrashIcon size={15} />
                         </button>
                       </div>
                     </div>
+
+                    {confirmDeleteId === selected.id ? (
+                      <div className={styles.confirmDelete} role="alert">
+                        <span>Delete this letter?</span>
+                        <button
+                          type="button"
+                          className={styles.confirmDeleteBtn}
+                          onClick={() => {
+                            deleteLetter(selected.id);
+                            setConfirmDeleteId(null);
+                            setSelectedId(null);
+                          }}
+                        >
+                          Yes, Delete
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.cancelDeleteBtn}
+                          onClick={() => setConfirmDeleteId(null)}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : null}
 
                     {selected.isEditableTemplate ? (
                       <p className={styles.templateNote}>
@@ -352,9 +378,26 @@ export function LettersPage() {
 
                     <p className={styles.salutation}>{selected.salutation}</p>
                     <p className={styles.bodyText}>{selected.body}</p>
+                    <div className={styles.signOffDivider} aria-hidden="true">
+                      <span className={styles.signOffRule} />
+                      <SunflowerGlyph size={18} />
+                      <span className={styles.signOffRule} />
+                    </div>
                     <div className={styles.signOffRow}>
-                      <p className={styles.signOff}>{selected.signOff}</p>
-                      <SunflowerGlyph size={22} />
+                      <div className={styles.signOffBlock}>
+                        {selected.signOff.split('\n').map((line, i, arr) => (
+                          <p
+                            key={i}
+                            className={
+                              i === arr.length - 1 && arr.length > 1
+                                ? styles.signOffName
+                                : styles.signOff
+                            }
+                          >
+                            {line}
+                          </p>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </motion.article>

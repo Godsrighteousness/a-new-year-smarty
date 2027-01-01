@@ -505,10 +505,40 @@
 }
 
 .entryBody {
-  white-space: pre-wrap;
   line-height: 1.78;
   color: #26211B;
   transition: filter var(--duration-base) var(--ease-out);
+}
+
+.mdParagraph {
+  margin: 0 0 0.45rem;
+}
+
+.mdParagraph:last-child {
+  margin-bottom: 0;
+}
+
+.mdSpacer {
+  height: 0.55rem;
+}
+
+.mdQuote {
+  margin: 0.55rem 0;
+  padding: 0.45rem 0.9rem;
+  border-left: 2.5px solid var(--color-ivory-rose);
+  background: rgba(185, 129, 143, 0.1);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: italic;
+  color: #3B2D32;
+}
+
+.mdList {
+  margin: 0.4rem 0 0.55rem 1.25rem;
+  padding: 0;
+}
+
+.mdList li {
+  margin-bottom: 0.2rem;
 }
 
 .blurred {

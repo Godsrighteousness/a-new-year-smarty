@@ -49,6 +49,86 @@ const MOOD_PRESETS = [
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 
+function renderInlineMarkdown(line: string, keyPrefix: string): React.ReactNode[] {
+  const nodes: React.ReactNode[] = [];
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*\n]+\*)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let partIdx = 0;
+
+  while ((match = tokenRegex.exec(line)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(line.slice(lastIndex, match.index));
+    }
+    const token = match[0];
+    if (token.startsWith('**') && token.endsWith('**')) {
+      nodes.push(<strong key={`${keyPrefix}-b-${partIdx}`}>{token.slice(2, -2)}</strong>);
+    } else if (token.startsWith('*') && token.endsWith('*')) {
+      nodes.push(<em key={`${keyPrefix}-i-${partIdx}`}>{token.slice(1, -1)}</em>);
+    }
+    partIdx += 1;
+    lastIndex = match.index + token.length;
+  }
+
+  if (lastIndex < line.length) {
+    nodes.push(line.slice(lastIndex));
+  }
+  return nodes;
+}
+
+function JournalRichBody({ content, className }: { content: string; className: string }) {
+  if (!content.trim()) {
+    return <p className={className}>(Empty note)</p>;
+  }
+
+  const lines = content.split(/\r?\n/);
+  const blocks: React.ReactNode[] = [];
+  let listItems: string[] = [];
+
+  const flushList = (keyIdx: number) => {
+    if (listItems.length > 0) {
+      blocks.push(
+        <ul key={`ul-${keyIdx}`} className={styles.mdList}>
+          {listItems.map((item, idx) => (
+            <li key={idx}>{renderInlineMarkdown(item, `li-${keyIdx}-${idx}`)}</li>
+          ))}
+        </ul>,
+      );
+      listItems = [];
+    }
+  };
+
+  lines.forEach((line, idx) => {
+    const trimmed = line.trim();
+    if (/^[•-]\s+/.test(trimmed)) {
+      listItems.push(trimmed.replace(/^[•-]\s+/, ''));
+      return;
+    }
+    flushList(idx);
+
+    if (/^>\s?/.test(trimmed)) {
+      blocks.push(
+        <blockquote key={`bq-${idx}`} className={styles.mdQuote}>
+          {renderInlineMarkdown(trimmed.replace(/^>\s?/, ''), `bq-${idx}`)}
+        </blockquote>,
+      );
+      return;
+    }
+    if (!trimmed) {
+      blocks.push(<div key={`sp-${idx}`} className={styles.mdSpacer} aria-hidden="true" />);
+      return;
+    }
+    blocks.push(
+      <p key={`p-${idx}`} className={styles.mdParagraph}>
+        {renderInlineMarkdown(line, `p-${idx}`)}
+      </p>,
+    );
+  });
+
+  flushList(lines.length);
+  return <div className={className}>{blocks}</div>;
+}
+
 export function JournalsPage() {
   const {
     state,
@@ -697,9 +777,10 @@ export function JournalsPage() {
                       </div>
                     ) : null}
 
-                    <p className={`${styles.entryBody} ${hidden ? styles.blurred : ''}`}>
-                      {entry.content || '(Empty note)'}
-                    </p>
+                    <JournalRichBody
+                      content={entry.content}
+                      className={`${styles.entryBody} ${hidden ? styles.blurred : ''}`}
+                    />
 
                     {entry.tags.length > 0 ? (
                       <div className={styles.tagsRow}>

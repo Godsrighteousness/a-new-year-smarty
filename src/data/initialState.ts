@@ -84,11 +84,11 @@ export function createCatalogTracks(): AudioTrackRecord[] {
     artistOrLabel: entry.artistOrSpeaker,
     category: entry.category,
     kind: entry.kind,
-    durationHint: 'Awaiting upload · public/media/audio/apostle-live-prayer/',
+    durationHint: 'Audio coming soon',
     sourceUrl: entry.audioPath,
     sourceName: null,
     notes: entry.notes,
-    isStaticAssetExpected: true,
+    isStaticAssetExpected: false,
   }));
 
   const songTracks: AudioTrackRecord[] = FAVOURITE_SONGS_CATALOG.map((entry) => ({
@@ -98,11 +98,11 @@ export function createCatalogTracks(): AudioTrackRecord[] {
     artistOrLabel: entry.artistOrSpeaker,
     category: entry.category,
     kind: entry.kind,
-    durationHint: 'Awaiting upload · public/media/audio/favourite-songs/',
+    durationHint: 'Audio coming soon',
     sourceUrl: entry.audioPath,
     sourceName: null,
     notes: entry.notes,
-    isStaticAssetExpected: true,
+    isStaticAssetExpected: false,
   }));
 
   return [...prayerTracks, ...songTracks];

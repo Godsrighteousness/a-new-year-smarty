@@ -159,3 +159,13 @@
 .paperTone .savedBadge {
   color: var(--color-ivory-forest);
 }
+
+.draftBadge {
+  font-size: 0.72rem;
+  font-style: italic;
+  color: var(--color-champagne);
+}
+
+.paperTone .draftBadge {
+  color: var(--color-ivory-rose);
+}

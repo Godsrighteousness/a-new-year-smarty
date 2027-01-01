@@ -259,7 +259,6 @@ export function PlannerPage({ onNavigate }: PlannerPageProps) {
     return Math.round((completed / possible) * 100);
   }, [state.habits, weekDays]);
 
-  const usedMsgCount = state.encouragementState?.usedIds.length ?? 0;
   const recentAchievements = (state.achievements ?? []).slice(0, 6);
 
   const checkMilestonesAfterCompletion = (
@@ -455,7 +454,6 @@ export function PlannerPage({ onNavigate }: PlannerPageProps) {
                 Anchors: {dailyStats.anchorsDoneCount}/{pinnedAnchors.length}
                 {dailyStats.skipped > 0 ? ` · ${dailyStats.skipped} skipped with grace` : ''}
                 {` · ${dailyStats.remaining} open`}
-                {` · Encouragement cycle: ${usedMsgCount}/60`}
               </p>
             </div>
             {dailyStats.percent >= 70 ? (

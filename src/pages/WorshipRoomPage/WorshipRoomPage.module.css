@@ -159,6 +159,15 @@
   color: var(--color-text-on-gold);
   display: grid;
   place-items: center;
+  transition: transform var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+.playCircleDisabled {
+  opacity: 0.42;
+  background-color: rgba(214, 188, 131, 0.24);
+  color: var(--color-champagne);
+  border: 1px solid rgba(214, 188, 131, 0.34);
+  cursor: not-allowed;
 }
 
 .trackMeta {

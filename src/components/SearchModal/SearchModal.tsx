@@ -148,7 +148,7 @@ export function SearchModal({ isOpen, onClose, onNavigate }: SearchModalProps) {
     for (const d of THIRTY_DAYS_DEVOTIONAL) {
       items.push({
         id: `d-${d.day}`,
-        routeId: 'rooted',
+        routeId: 'thirty-days',
         moduleLabel: '30 Days With God',
         title: `Day ${d.day}: ${d.title}`,
         snippet: `${d.scriptureReference} — ${d.reflection}`,
@@ -193,8 +193,8 @@ export function SearchModal({ isOpen, onClose, onNavigate }: SearchModalProps) {
     for (const goal of state.weeklyGoals) {
       items.push({
         id: `gl-${goal.id}`,
-        routeId: 'planner',
-        moduleLabel: 'Weekly Goal',
+        routeId: 'goals',
+        moduleLabel: 'Dreams & Goal Maker',
         title: goal.title,
         snippet: `${goal.current} / ${goal.target} ${goal.unit}`,
       });

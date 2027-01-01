@@ -54,11 +54,13 @@
 .signOff {
   margin-top: var(--space-3);
   padding-top: var(--space-4);
-  border-top: 1px solid rgba(122, 90, 31, 0.18);
+  border-top: 1px solid rgba(116, 85, 27, 0.24);
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.42rem;
   font-style: italic;
-  color: var(--color-ivory-rose);
+  color: var(--color-ivory-accent);
+  white-space: pre-line;
+  line-height: 1.45;
 }
 
 .notesHeading {
@@ -89,13 +91,29 @@
   padding: var(--space-5);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-rose-border);
-  background: linear-gradient(155deg, rgba(201, 149, 170, 0.12) 0%, rgba(16, 21, 37, 0.72) 100%);
+  background: linear-gradient(155deg, rgba(185, 129, 143, 0.12) 0%, rgba(20, 23, 32, 0.78) 100%);
   text-align: left;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  box-shadow: var(--shadow-card);
-  transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 0 rgba(234, 213, 168, 0.22);
+  transition:
+    border-color 0.24s var(--ease-out),
+    transform 0.24s var(--ease-out),
+    box-shadow 0.24s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .noteCard:hover {
+    transform: translateY(-2px);
+    border-color: rgba(214, 188, 131, 0.44);
+    box-shadow:
+      0 26px 56px rgba(4, 5, 9, 0.6),
+      0 0 22px rgba(214, 188, 131, 0.1),
+      inset 0 1px 0 rgba(234, 213, 168, 0.28);
+  }
 }
 
 .noteCardOpen {

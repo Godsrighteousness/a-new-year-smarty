@@ -51,6 +51,13 @@ function ReflectionEditor({
         saved.additionalNotes),
   );
 
+  const isDirty =
+    whatILearn !== (saved?.whatILearn ?? '') ||
+    scriptureSpoke !== (saved?.scriptureSpoke ?? '') ||
+    whatStoodOut !== (saved?.whatStoodOut ?? '') ||
+    whatWillIApply !== (saved?.whatWillIApply ?? '') ||
+    additionalNotes !== (saved?.additionalNotes ?? '');
+
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     saveContentReflection({
@@ -147,7 +154,11 @@ function ReflectionEditor({
             <button type="submit" className={styles.saveBtn}>
               Save Reflection
             </button>
-            {justSaved ? (
+            {isDirty ? (
+              <span className={styles.draftBadge} role="status">
+                Unsaved draft
+              </span>
+            ) : justSaved ? (
               <span className={styles.savedBadge} role="status">
                 <CheckIcon size={13} />
                 Saved locally

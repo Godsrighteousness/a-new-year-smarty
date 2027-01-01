@@ -119,9 +119,17 @@ export function WorshipRoomPage() {
       <li key={track.id} className={`${styles.trackCard} ${isCurrent ? styles.trackCurrent : ''}`}>
         <button
           type="button"
-          className={styles.playCircle}
+          className={`${styles.playCircle} ${!resolvedUrl ? styles.playCircleDisabled : ''}`}
+          disabled={!resolvedUrl}
           onClick={() => playTrack(track, state.tracks)}
-          aria-label={isTrackPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
+          aria-label={
+            !resolvedUrl
+              ? `${track.title} — audio coming soon`
+              : isTrackPlaying
+                ? `Pause ${track.title}`
+                : `Play ${track.title}`
+          }
+          title={!resolvedUrl ? 'Audio coming soon — attach a local file to preview' : undefined}
         >
           {isTrackPlaying ? <PauseIcon size={15} /> : <PlayIcon size={15} />}
         </button>
@@ -129,9 +137,20 @@ export function WorshipRoomPage() {
         <div className={styles.trackMeta}>
           <p className={styles.trackTitle}>{track.title}</p>
           <p className={styles.trackSub}>
-            {track.artistOrLabel} · {track.sourceName ? `Loaded: ${track.sourceName}` : track.durationHint}
+            {track.artistOrLabel} ·{' '}
+            {track.sourceName
+              ? `Loaded: ${track.sourceName}`
+              : resolvedUrl
+                ? track.durationHint
+                : 'Audio coming soon'}
           </p>
-          {track.notes ? <p className={styles.trackNotes}>{track.notes}</p> : null}
+          {!resolvedUrl ? (
+            <p className={styles.trackNotes}>
+              Audio coming soon — attach a local file to preview.
+            </p>
+          ) : track.notes ? (
+            <p className={styles.trackNotes}>{track.notes}</p>
+          ) : null}
           {isCurrent && duration > 0 ? (
             <div className={styles.seekRow}>
               <span>{formatClock(currentTime)}</span>
@@ -203,7 +222,7 @@ export function WorshipRoomPage() {
         <PageHeader
           eyebrow="Central Sanctuary Audio"
           title="Worship Room"
-          description="One unified player across the entire site — no overlapping audio, no autoplay before you press play. Drop MP3s into public/media/audio/ or attach files locally below. (Files are not yet uploaded to the repository.)"
+          description="One unified player across the entire site — no overlapping audio, no autoplay before you press play. Enjoy the gentle sanctuary tone anytime, or attach a local audio file to preview a song or prayer recording."
           accent="rose"
           action={
             <button

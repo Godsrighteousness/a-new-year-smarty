@@ -178,7 +178,7 @@ export const SANCTUARY_ROUTES: readonly RouteDefinition[] = [
     eyebrow: 'Apostle Ankit Sajwan',
     group: 'sanctuary',
     atmosphere: 'navy',
-    description: 'Editable YouTube sermons, Shorts, timestamped clips, and study notes.',
+    description: 'Curated YouTube sermons, Shorts, timestamped clips, NKJV references, and study notes.',
   },
   {
     id: 'worship',

@@ -36,7 +36,7 @@ export function WelcomePage({ onNavigate }: WelcomePageProps) {
     ...EDITABLE_SCRIPTURE_SAMPLE,
     translationStatus:
       state.settings.preferredTranslation && state.settings.preferredTranslation !== 'Not yet selected'
-        ? `Editable sample · Preferred translation: ${state.settings.preferredTranslation}`
+        ? `${state.settings.preferredTranslation} · Reference & original reflection`
         : EDITABLE_SCRIPTURE_SAMPLE.translationStatus,
   };
 

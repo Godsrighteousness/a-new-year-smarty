@@ -1,8 +1,7 @@
 /* ==========================================================================
    Media Catalog — GitHub Pages Static Audio Asset Mapping
-   IMPORTANT: Placing an entry here does NOT mean the MP3 file has been added
-   yet. Drop matching MP3 files inside public/media/audio/<group>/ to enable
-   direct playback across the site via the single global audio controller.
+   Keep reader-facing labels warm and clean. Once an MP3 file is added under
+   public/media/audio/<group>/, set `audioPath` to `./media/audio/...`.
    ========================================================================== */
 
 import type { AudioTrackKind } from '../types/sanctuary';
@@ -14,7 +13,7 @@ export interface MediaCatalogEntry {
   category: 'Favourite Songs' | 'Apostle Ji Live Prayer & Worship';
   kind: AudioTrackKind;
   artistOrSpeaker: string;
-  audioPath: string;
+  audioPath: string | null;
   notes: string;
 }
 
@@ -25,9 +24,9 @@ export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
     displayTitle: 'Favourite Song I — Quiet Dawn',
     category: 'Favourite Songs',
     kind: 'worship',
-    artistOrSpeaker: 'Editable Display Title · Replace in mediaCatalog.ts',
-    audioPath: './media/audio/favourite-songs/01.mp3',
-    notes: 'Drop 01.mp3 into public/media/audio/favourite-songs/ or attach a file locally to preview.',
+    artistOrSpeaker: 'Curated Worship Selection · 1 of 5',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
   },
   {
     id: 'fav-song-02',
@@ -35,9 +34,9 @@ export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
     displayTitle: 'Favourite Song II — Grace & Stillness',
     category: 'Favourite Songs',
     kind: 'worship',
-    artistOrSpeaker: 'Editable Display Title · Replace in mediaCatalog.ts',
-    audioPath: './media/audio/favourite-songs/02.mp3',
-    notes: 'Drop 02.mp3 into public/media/audio/favourite-songs/ or attach a file locally to preview.',
+    artistOrSpeaker: 'Curated Worship Selection · 2 of 5',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
   },
   {
     id: 'fav-song-03',
@@ -45,9 +44,9 @@ export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
     displayTitle: 'Favourite Song III — Steady Anchor',
     category: 'Favourite Songs',
     kind: 'worship',
-    artistOrSpeaker: 'Editable Display Title · Replace in mediaCatalog.ts',
-    audioPath: './media/audio/favourite-songs/03.mp3',
-    notes: 'Drop 03.mp3 into public/media/audio/favourite-songs/ or attach a file locally to preview.',
+    artistOrSpeaker: 'Curated Worship Selection · 3 of 5',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
   },
   {
     id: 'fav-song-04',
@@ -55,9 +54,9 @@ export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
     displayTitle: 'Favourite Song IV — Evening Peace',
     category: 'Favourite Songs',
     kind: 'worship',
-    artistOrSpeaker: 'Editable Display Title · Replace in mediaCatalog.ts',
-    audioPath: './media/audio/favourite-songs/04.mp3',
-    notes: 'Drop 04.mp3 into public/media/audio/favourite-songs/ or attach a file locally to preview.',
+    artistOrSpeaker: 'Curated Worship Selection · 4 of 5',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
   },
   {
     id: 'fav-song-05',
@@ -65,9 +64,9 @@ export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
     displayTitle: 'Favourite Song V — Thankful Heart',
     category: 'Favourite Songs',
     kind: 'worship',
-    artistOrSpeaker: 'Editable Display Title · Replace in mediaCatalog.ts',
-    audioPath: './media/audio/favourite-songs/05.mp3',
-    notes: 'Drop 05.mp3 into public/media/audio/favourite-songs/ or attach a file locally to preview.',
+    artistOrSpeaker: 'Curated Worship Selection · 5 of 5',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
   },
 ] as const;
 
@@ -79,8 +78,8 @@ export const APOSTLE_LIVE_PRAYER_CATALOG: readonly MediaCatalogEntry[] = [
     category: 'Apostle Ji Live Prayer & Worship',
     kind: 'prayer-recording',
     artistOrSpeaker: 'Apostle Ankit Sajwan · Recording 1 of 4',
-    audioPath: './media/audio/apostle-live-prayer/01.mp3',
-    notes: 'Drop 01.mp3 into public/media/audio/apostle-live-prayer/ (file not yet added in repo).',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
   },
   {
     id: 'apostle-prayer-02',
@@ -89,8 +88,8 @@ export const APOSTLE_LIVE_PRAYER_CATALOG: readonly MediaCatalogEntry[] = [
     category: 'Apostle Ji Live Prayer & Worship',
     kind: 'prayer-recording',
     artistOrSpeaker: 'Apostle Ankit Sajwan · Recording 2 of 4',
-    audioPath: './media/audio/apostle-live-prayer/02.mp3',
-    notes: 'Drop 02.mp3 into public/media/audio/apostle-live-prayer/ (file not yet added in repo).',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
   },
   {
     id: 'apostle-prayer-03',
@@ -99,8 +98,8 @@ export const APOSTLE_LIVE_PRAYER_CATALOG: readonly MediaCatalogEntry[] = [
     category: 'Apostle Ji Live Prayer & Worship',
     kind: 'prayer-recording',
     artistOrSpeaker: 'Apostle Ankit Sajwan · Recording 3 of 4',
-    audioPath: './media/audio/apostle-live-prayer/03.mp3',
-    notes: 'Drop 03.mp3 into public/media/audio/apostle-live-prayer/ (file not yet added in repo).',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
   },
   {
     id: 'apostle-prayer-04',
@@ -109,8 +108,8 @@ export const APOSTLE_LIVE_PRAYER_CATALOG: readonly MediaCatalogEntry[] = [
     category: 'Apostle Ji Live Prayer & Worship',
     kind: 'prayer-recording',
     artistOrSpeaker: 'Apostle Ankit Sajwan · Recording 4 of 4',
-    audioPath: './media/audio/apostle-live-prayer/04.mp3',
-    notes: 'Drop 04.mp3 into public/media/audio/apostle-live-prayer/ (file not yet added in repo).',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
   },
 ] as const;
 
