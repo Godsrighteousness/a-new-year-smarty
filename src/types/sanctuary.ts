@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Shared Domain Types — A New Year, Smarty (Final Refinement)
+   Shared Domain Types — A New Year, Smarty (Phase UI-1 Refinement)
+   Backward-compatible with existing localStorage snapshots (v1/v2).
    ========================================================================== */
 
 export type RouteId =
@@ -25,13 +26,15 @@ export type RouteId =
 
 export type AtmosphereMood = 'midnight' | 'rose' | 'ivory' | 'gold' | 'navy' | 'lavender' | 'forest';
 
+export type NavGroupKey = 'story' | 'faith' | 'daily' | 'sanctuary';
+
 export interface RouteDefinition {
   id: RouteId;
   path: string;
   label: string;
   shortLabel: string;
   eyebrow: string;
-  group: 'heart' | 'faith' | 'growth' | 'sanctuary';
+  group: NavGroupKey;
   atmosphere: AtmosphereMood;
   description: string;
 }
@@ -89,17 +92,34 @@ export interface OpenWhenEntry {
 
 export interface DeclarationChapter {
   id: string;
+  chapterNumber: number;
   chapterTitle: string;
-  apostleTeachingPlaceholder: string;
-  apostleTeachingNote: string;
+  themeTags: readonly string[];
+  openingPrayerLines: readonly [string, string, string];
   scriptureReference: string;
-  scriptureTranslationNote: string;
+  translation: 'NKJV';
+  supportingReferences?: readonly string[];
   contextExplanation: string;
-  whyWeDeclare: string;
-  personalDeclaration: string;
-  openingPrayer: string;
-  reflectionQuestion: string;
+  guardrailNote?: string;
+  declarations: readonly [string, string, string, string, string];
   personalNote: string;
+  /* Optional verified teaching line — kept absent/hidden until supplied by creator */
+  verifiedTeachingQuote?: string;
+  verifiedTeachingSource?: string;
+}
+
+export type PromiseScope = 'universal' | 'contextual';
+
+export interface PromiseOfGodEntry {
+  id: string;
+  title: string;
+  category: string;
+  scriptureReference: string;
+  translation: 'NKJV';
+  scope: PromiseScope;
+  scopeLabel: string;
+  contextExplanation: string;
+  howToReadWisely: string;
 }
 
 export interface QuietDevotional {
@@ -132,6 +152,20 @@ export interface PrayerEntry {
 
 export type TaskPriority = 'low' | 'medium' | 'high';
 
+export type PlannerCategory =
+  | 'spiritual'
+  | 'self-care'
+  | 'responsibilities'
+  | 'future-building';
+
+export type TaskRecurrence = 'none' | 'daily' | 'weekdays' | 'weekly';
+
+export interface TaskSubtask {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+
 export interface PlannerTask {
   id: string;
   title: string;
@@ -140,6 +174,15 @@ export interface PlannerTask {
   completed: boolean;
   notes: string;
   createdAt: string;
+  /* Phase UI-1 optional backward-compatible extensions */
+  category?: PlannerCategory;
+  scheduleTime?: string;
+  reminderEnabled?: boolean;
+  recurrence?: TaskRecurrence;
+  skipped?: boolean;
+  subtasks?: TaskSubtask[];
+  completedDates?: string[];
+  skippedDates?: string[];
 }
 
 export interface DailyEssentialItem {
@@ -147,6 +190,13 @@ export interface DailyEssentialItem {
   label: string;
   kind: 'spiritual' | 'connection' | 'health' | 'care' | 'career' | 'custom';
   hasPrayerShortcut?: boolean;
+  /* Phase UI-1 optional backward-compatible extensions */
+  category?: PlannerCategory;
+  description?: string;
+  scheduleTime?: string;
+  reminderEnabled?: boolean;
+  isPinnedAnchor?: boolean;
+  subtasks?: TaskSubtask[];
 }
 
 export interface WaterTrackerState {
@@ -171,6 +221,20 @@ export interface HabitItem {
   completedDates: string[];
 }
 
+export interface AchievementRecord {
+  id: string;
+  dateIso: string;
+  kind: 'milestone-70' | 'five-anchors' | 'goal-complete' | 'journal-reflection';
+  title: string;
+  detail: string;
+}
+
+export interface EncouragementCycleState {
+  usedIds: number[];
+  milestone70Dates: string[];
+  fiveAnchorsDates: string[];
+}
+
 export interface DevotionalDay {
   day: number;
   title: string;
@@ -180,6 +244,14 @@ export interface DevotionalDay {
 }
 
 export type VideoType = 'full-sermon' | 'short' | 'timestamped-clip' | 'weekly-recap';
+
+export interface SermonClip {
+  id: string;
+  label: string;
+  startTime: string;
+  endTime: string;
+  note: string;
+}
 
 export interface SermonRecord {
   id: string;
@@ -195,6 +267,11 @@ export interface SermonRecord {
   personalNotes: string;
   dateLabel: string;
   updatedAt: string;
+  /* Future Supabase Admin Panel readiness (optional) */
+  status?: 'published' | 'draft' | 'archived';
+  recordedDate?: string;
+  youtubeVideoId?: string;
+  clips?: SermonClip[];
 }
 
 export type AudioTrackKind = 'worship' | 'prayer-recording' | 'sermon-audio';
@@ -208,9 +285,17 @@ export interface AudioTrackRecord {
   sourceUrl: string | null;
   sourceName: string | null;
   notes: string;
+  category?: string;
+  catalogId?: string;
+  isStaticAssetExpected?: boolean;
 }
 
-export type JournalTab = 'diary' | 'gratitude' | 'prayer';
+export type JournalTab =
+  | 'diary'
+  | 'gratitude'
+  | 'prayer'
+  | 'answered-prayers'
+  | 'sermon-reflections';
 
 export interface JournalEntry {
   id: string;
@@ -221,6 +306,28 @@ export interface JournalEntry {
   tags: string[];
   mood: string;
   isPrivateVeil: boolean;
+  updatedAt: string;
+  /* Phase UI-1 optional backward-compatible extensions */
+  isFavorite?: boolean;
+  scriptureRef?: string;
+}
+
+export type ReflectionParentType =
+  | 'prayer'
+  | 'declaration'
+  | 'sermon'
+  | 'sermon-clip'
+  | 'quiet-devotional';
+
+export interface ContentReflection {
+  parentId: string;
+  parentType: ReflectionParentType;
+  parentTitle: string;
+  whatILearn: string;
+  scriptureSpoke: string;
+  whatStoodOut: string;
+  whatWillIApply: string;
+  additionalNotes: string;
   updatedAt: string;
 }
 
@@ -241,6 +348,8 @@ export interface SanctuaryState {
   lastDrawnPrayerId: string | null;
   dailyEssentialsConfig: DailyEssentialItem[];
   completedEssentialIdsByDate: Record<string, string[]>;
+  skippedEssentialIdsByDate?: Record<string, string[]>;
+  restDays?: string[];
   waterTracker: WaterTrackerState;
   tasks: PlannerTask[];
   dailyNotes: Record<string, string>;
@@ -254,6 +363,9 @@ export interface SanctuaryState {
   tracks: AudioTrackRecord[];
   favoriteTrackIds: string[];
   journals: JournalEntry[];
+  contentReflections?: Record<string, ContentReflection>;
+  encouragementState?: EncouragementCycleState;
+  achievements?: AchievementRecord[];
   settings: UserSettings;
   surpriseUnlocked: boolean;
 }

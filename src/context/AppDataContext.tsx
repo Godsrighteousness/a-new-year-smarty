@@ -4,30 +4,76 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
-import { createInitialState } from '../data/initialState';
+import {
+  ALL_FIVE_ANCHORS_CELEBRATION,
+  MILESTONE_70_CELEBRATION,
+  pickNextEncouragement,
+} from '../data/encouragementLines';
+import {
+  createCatalogTracks,
+  createInitialState,
+  PINNED_DAILY_ANCHORS,
+} from '../data/initialState';
 import { PREPOPULATED_LETTERS } from '../data/lettersData';
+import { mergeMissingCuratedLetters } from '../utils/migrations';
 import type {
+  AchievementRecord,
   AudioTrackRecord,
+  ContentReflection,
   DailyEssentialItem,
+  EncouragementCycleState,
   HabitItem,
   JournalEntry,
   LetterRecord,
   MemoryPhotoRecord,
+  PlannerCategory,
   PlannerTask,
   SanctuaryState,
   SermonRecord,
+  TaskRecurrence,
   UserSettings,
   WeeklyGoal,
 } from '../types/sanctuary';
 import { createId, downloadJsonBackup, getTodayIso, readStorage, writeStorage } from '../utils/storage';
 
+export interface ActiveEncouragementToast {
+  toastId: string;
+  title: string;
+  message: string;
+  tone: 'task' | 'milestone' | 'anchors' | 'reflection' | 'goal';
+}
+
+export interface AddTaskOptions {
+  category?: PlannerCategory;
+  scheduleTime?: string;
+  reminderEnabled?: boolean;
+  recurrence?: TaskRecurrence;
+}
+
 interface AppDataContextValue {
   state: SanctuaryState;
   storageWarning: string | null;
   dismissStorageWarning: () => void;
+
+  // Encouragement celebration toast (60-message no-repeat cycle)
+  activeEncouragement: ActiveEncouragementToast | null;
+  dismissEncouragement: () => void;
+  triggerEncouragement: (options?: {
+    title?: string;
+    tone?: ActiveEncouragementToast['tone'];
+    dedupeKey?: string;
+  }) => void;
+  triggerCustomCelebration: (
+    title: string,
+    message: string,
+    tone: ActiveEncouragementToast['tone'],
+  ) => void;
+  recordMilestone70: (dateIso: string) => void;
+  recordFiveAnchorsComplete: (dateIso: string) => void;
 
   // Letters (add, edit, delete, reorder, favorite)
   saveLetter: (letter: Omit<LetterRecord, 'updatedAt'>) => void;
@@ -44,10 +90,17 @@ interface AppDataContextValue {
   toggleFavoriteOpenWhen: (id: string) => void;
   recordDrawnPrayer: (id: string) => void;
 
-  // Daily Planner Essentials (editable, addable, removable, reorderable)
+  // Daily Planner Anchors & Essentials
   toggleEssential: (dateIso: string, essentialId: string) => void;
-  addEssential: (label: string, kind?: DailyEssentialItem['kind']) => void;
+  toggleSkipEssential: (dateIso: string, essentialId: string) => void;
+  toggleRestDay: (dateIso: string) => void;
+  addEssential: (
+    label: string,
+    kind?: DailyEssentialItem['kind'],
+    category?: PlannerCategory,
+  ) => void;
   updateEssentialLabel: (id: string, label: string) => void;
+  updateEssential: (id: string, patch: Partial<DailyEssentialItem>) => void;
   removeEssential: (id: string) => void;
   moveEssential: (id: string, direction: -1 | 1) => void;
 
@@ -56,12 +109,27 @@ interface AppDataContextValue {
   setWaterGoal: (goal: number) => void;
 
   // Tasks, Notes, Goals & Habits
-  addTask: (title: string, dateIso: string, priority: PlannerTask['priority'], notes?: string) => void;
-  toggleTask: (id: string) => void;
+  addTask: (
+    title: string,
+    dateIso: string,
+    priority: PlannerTask['priority'],
+    notes?: string,
+    options?: AddTaskOptions,
+  ) => void;
+  updateTask: (id: string, patch: Partial<PlannerTask>) => void;
+  duplicateTask: (id: string, targetDateIso?: string) => void;
+  toggleTask: (id: string, dateIso?: string) => void;
+  toggleSkipTask: (id: string, dateIso?: string) => void;
   deleteTask: (id: string) => void;
   moveTask: (id: string, direction: -1 | 1) => void;
   saveDailyNote: (dateIso: string, note: string) => void;
-  addWeeklyGoal: (title: string, target: number, unit: string, category?: string, dreamNote?: string) => void;
+  addWeeklyGoal: (
+    title: string,
+    target: number,
+    unit: string,
+    category?: string,
+    dreamNote?: string,
+  ) => void;
   updateWeeklyGoalProgress: (id: string, delta: number) => void;
   deleteWeeklyGoal: (id: string) => void;
   addHabit: (name: string, category: string) => void;
@@ -73,6 +141,9 @@ interface AppDataContextValue {
   saveDevotionalNote: (day: number, note: string) => void;
   saveDeclarationTeaching: (chapterId: string, line: string) => void;
   saveDeclarationReflection: (chapterId: string, text: string) => void;
+
+  // Structured Personal Reflections under devotional content (Supabase-ready)
+  saveContentReflection: (reflection: Omit<ContentReflection, 'updatedAt'>) => void;
 
   // Sermons
   saveSermon: (sermon: Omit<SermonRecord, 'updatedAt'>) => void;
@@ -86,6 +157,7 @@ interface AppDataContextValue {
 
   // Journals
   saveJournalEntry: (entry: Omit<JournalEntry, 'updatedAt'>) => void;
+  toggleFavoriteJournal: (id: string) => void;
   deleteJournalEntry: (id: string) => void;
 
   // Quiet Room surprise
@@ -99,6 +171,101 @@ interface AppDataContextValue {
 }
 
 const AppDataContext = createContext<AppDataContextValue | null>(null);
+
+const LEGACY_DEFAULT_IDS = new Set([
+  'ess-bible',
+  'ess-sermon',
+  'ess-prayer',
+  'ess-jal',
+  'ess-workout',
+  'ess-selfcare',
+  'ess-career-1',
+  'ess-career-2',
+]);
+
+function inferCategoryForEssential(item: DailyEssentialItem): PlannerCategory {
+  if (item.category) {
+    return item.category;
+  }
+  switch (item.kind) {
+    case 'spiritual':
+      return 'spiritual';
+    case 'health':
+    case 'care':
+    case 'connection':
+      return 'self-care';
+    case 'career':
+      return 'responsibilities';
+    default:
+      return 'responsibilities';
+  }
+}
+
+function ensurePinnedAnchors(existing: DailyEssentialItem[]): DailyEssentialItem[] {
+  const isUnmodifiedLegacyDefaults =
+    existing.length > 0 &&
+    existing.every((item) => LEGACY_DEFAULT_IDS.has(item.id) && !item.isPinnedAnchor);
+
+  if (existing.length === 0 || isUnmodifiedLegacyDefaults) {
+    return PINNED_DAILY_ANCHORS.map((item) => ({ ...item, subtasks: [] }));
+  }
+
+  const byId = new Map(existing.map((item) => [item.id, item]));
+  const result: DailyEssentialItem[] = [];
+
+  for (const anchor of PINNED_DAILY_ANCHORS) {
+    const saved = byId.get(anchor.id);
+    if (saved) {
+      result.push({
+        ...anchor,
+        ...saved,
+        isPinnedAnchor: true,
+        category: saved.category ?? anchor.category,
+        subtasks: Array.isArray(saved.subtasks) ? saved.subtasks : [],
+      });
+      byId.delete(anchor.id);
+    } else {
+      result.push({ ...anchor, subtasks: [] });
+    }
+  }
+
+  // Keep any user-added custom essentials after the five pinned anchors
+  for (const leftover of byId.values()) {
+    result.push({
+      ...leftover,
+      category: inferCategoryForEssential(leftover),
+      subtasks: Array.isArray(leftover.subtasks) ? leftover.subtasks : [],
+    });
+  }
+
+  return result;
+}
+
+const LEGACY_EMPTY_TRACK_IDS = new Set([
+  'track-worship-1',
+  'track-prayer-1',
+  'track-prayer-2',
+  'track-prayer-3',
+]);
+
+function ensureCatalogTracks(existing: AudioTrackRecord[]): AudioTrackRecord[] {
+  const catalog = createCatalogTracks();
+  if (existing.length === 0) {
+    return catalog;
+  }
+  // Drop untouched legacy placeholder slots while keeping any track with user-attached audio
+  const cleaned = existing.filter(
+    (t) => !(LEGACY_EMPTY_TRACK_IDS.has(t.id) && !t.sourceUrl && !t.sourceName),
+  );
+  const existingIds = new Set(cleaned.map((t) => t.id));
+  const merged = [...cleaned];
+  for (const entry of catalog) {
+    if (!existingIds.has(entry.id)) {
+      merged.push(entry);
+    }
+  }
+  return merged;
+}
 
 function normalizeImportedState(input: unknown): SanctuaryState | null {
   if (typeof input !== 'object' || input === null) {
@@ -114,11 +281,12 @@ function normalizeImportedState(input: unknown): SanctuaryState | null {
     ? (candidate.letters as LetterRecord[])
     : base.letters;
 
-  // Merge new monthly letters if upgrading from an older v1 snapshot with only the legacy template.
-  const letters =
+  const baseLetters =
     rawLetters.length === 1 && rawLetters[0]?.id === 'letter-template-new-year'
       ? PREPOPULATED_LETTERS.map((l) => ({ ...l }))
       : rawLetters;
+
+  const letters = mergeMissingCuratedLetters(baseLetters);
 
   const rawGoals = Array.isArray(candidate.weeklyGoals)
     ? (candidate.weeklyGoals as Partial<WeeklyGoal>[])
@@ -135,6 +303,13 @@ function normalizeImportedState(input: unknown): SanctuaryState | null {
   }));
 
   const rawWater = candidate.waterTracker as Partial<SanctuaryState['waterTracker']> | undefined;
+  const rawEssentials = Array.isArray(candidate.dailyEssentialsConfig)
+    ? (candidate.dailyEssentialsConfig as DailyEssentialItem[])
+    : [];
+  const rawEnc = candidate.encouragementState as Partial<EncouragementCycleState> | undefined;
+  const rawTracks = Array.isArray(candidate.tracks)
+    ? (candidate.tracks as AudioTrackRecord[])
+    : [];
 
   return {
     version: 2,
@@ -153,19 +328,23 @@ function normalizeImportedState(input: unknown): SanctuaryState | null {
       : [],
     lastDrawnPrayerId:
       typeof candidate.lastDrawnPrayerId === 'string' ? candidate.lastDrawnPrayerId : null,
-    dailyEssentialsConfig: Array.isArray(candidate.dailyEssentialsConfig)
-      ? (candidate.dailyEssentialsConfig as DailyEssentialItem[])
-      : base.dailyEssentialsConfig,
+    dailyEssentialsConfig: ensurePinnedAnchors(rawEssentials),
     completedEssentialIdsByDate:
       candidate.completedEssentialIdsByDate &&
       typeof candidate.completedEssentialIdsByDate === 'object'
         ? (candidate.completedEssentialIdsByDate as Record<string, string[]>)
         : {},
+    skippedEssentialIdsByDate:
+      candidate.skippedEssentialIdsByDate &&
+      typeof candidate.skippedEssentialIdsByDate === 'object'
+        ? (candidate.skippedEssentialIdsByDate as Record<string, string[]>)
+        : {},
+    restDays: Array.isArray(candidate.restDays) ? (candidate.restDays as string[]) : [],
     waterTracker: {
       goalGlasses:
         typeof rawWater?.goalGlasses === 'number' && rawWater.goalGlasses > 0
           ? rawWater.goalGlasses
-          : 4,
+          : 6,
       glassesByDate:
         rawWater?.glassesByDate && typeof rawWater.glassesByDate === 'object'
           ? rawWater.glassesByDate
@@ -196,20 +375,37 @@ function normalizeImportedState(input: unknown): SanctuaryState | null {
         ? (candidate.declarationReflections as Record<string, string>)
         : {},
     sermons: Array.isArray(candidate.sermons)
-      ? (candidate.sermons as SermonRecord[])
+      ? (candidate.sermons as SermonRecord[]).filter(
+          (s) => !(s.id === 'sermon-slot-1' && !s.url?.trim()),
+        )
       : base.sermons,
-    tracks: Array.isArray(candidate.tracks)
-      ? (candidate.tracks as AudioTrackRecord[])
-      : base.tracks,
+    tracks: ensureCatalogTracks(rawTracks),
     favoriteTrackIds: Array.isArray(candidate.favoriteTrackIds)
       ? (candidate.favoriteTrackIds as string[])
       : [],
     journals: Array.isArray(candidate.journals)
       ? (candidate.journals as JournalEntry[])
       : [],
+    contentReflections:
+      candidate.contentReflections && typeof candidate.contentReflections === 'object'
+        ? (candidate.contentReflections as Record<string, ContentReflection>)
+        : {},
+    encouragementState: {
+      usedIds: Array.isArray(rawEnc?.usedIds) ? rawEnc.usedIds : [],
+      milestone70Dates: Array.isArray(rawEnc?.milestone70Dates) ? rawEnc.milestone70Dates : [],
+      fiveAnchorsDates: Array.isArray(rawEnc?.fiveAnchorsDates) ? rawEnc.fiveAnchorsDates : [],
+    },
+    achievements: Array.isArray(candidate.achievements)
+      ? (candidate.achievements as AchievementRecord[])
+      : [],
     settings: {
       ...base.settings,
       ...((candidate.settings as Partial<UserSettings> | undefined) ?? {}),
+      preferredTranslation:
+        !((candidate.settings as Partial<UserSettings> | undefined)?.preferredTranslation) ||
+        (candidate.settings as Partial<UserSettings> | undefined)?.preferredTranslation === 'Not yet selected'
+          ? 'NKJV'
+          : ((candidate.settings as Partial<UserSettings>).preferredTranslation as string),
     },
     surpriseUnlocked: Boolean(candidate.surpriseUnlocked),
   };
@@ -236,6 +432,10 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     return stored ? normalizeImportedState(stored) ?? initial : initial;
   });
   const [storageWarning, setStorageWarning] = useState<string | null>(null);
+  const [activeEncouragement, setActiveEncouragement] =
+    useState<ActiveEncouragementToast | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const lastTriggerRef = useRef<{ key: string; at: number } | null>(null);
 
   useEffect(() => {
     const result = writeStorage(state);
@@ -243,6 +443,161 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       queueMicrotask(() => setStorageWarning(result.error));
     }
   }, [state]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const showToast = useCallback((toast: ActiveEncouragementToast, durationMs = 6200) => {
+    setActiveEncouragement(toast);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setActiveEncouragement(null);
+      toastTimerRef.current = null;
+    }, durationMs);
+  }, []);
+
+  const dismissEncouragement = useCallback(() => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+    setActiveEncouragement(null);
+  }, []);
+
+  const triggerEncouragement = useCallback(
+    (options?: {
+      title?: string;
+      tone?: ActiveEncouragementToast['tone'];
+      dedupeKey?: string;
+    }) => {
+      const now = Date.now();
+      const key = options?.dedupeKey ?? 'general';
+      if (lastTriggerRef.current && lastTriggerRef.current.key === key && now - lastTriggerRef.current.at < 700) {
+        return;
+      }
+      lastTriggerRef.current = { key, at: now };
+
+      setState((prev) => {
+        const currentUsed = prev.encouragementState?.usedIds ?? [];
+        const { line, nextUsedIds } = pickNextEncouragement(currentUsed);
+        queueMicrotask(() => {
+          showToast({
+            toastId: `${line.id}-${now}`,
+            title: options?.title ?? 'A quiet note for you',
+            message: line.text,
+            tone: options?.tone ?? 'task',
+          });
+        });
+        return {
+          ...prev,
+          encouragementState: {
+            usedIds: nextUsedIds,
+            milestone70Dates: prev.encouragementState?.milestone70Dates ?? [],
+            fiveAnchorsDates: prev.encouragementState?.fiveAnchorsDates ?? [],
+          },
+        };
+      });
+    },
+    [showToast],
+  );
+
+  const triggerCustomCelebration = useCallback(
+    (title: string, message: string, tone: ActiveEncouragementToast['tone']) => {
+      showToast(
+        {
+          toastId: `cel-${Date.now()}`,
+          title,
+          message,
+          tone,
+        },
+        7200,
+      );
+    },
+    [showToast],
+  );
+
+  const recordMilestone70 = useCallback(
+    (dateIso: string) => {
+      setState((prev) => {
+        const enc = prev.encouragementState ?? {
+          usedIds: [],
+          milestone70Dates: [],
+          fiveAnchorsDates: [],
+        };
+        if (enc.milestone70Dates.includes(dateIso)) {
+          return prev;
+        }
+        const achievement: AchievementRecord = {
+          id: createId('ach'),
+          dateIso,
+          kind: 'milestone-70',
+          title: '70% Daily Rhythm Reached',
+          detail: 'Showed up steadily for the things that matter today.',
+        };
+        queueMicrotask(() => {
+          triggerCustomCelebration(
+            '70% Milestone Reached',
+            MILESTONE_70_CELEBRATION,
+            'milestone',
+          );
+        });
+        return {
+          ...prev,
+          encouragementState: {
+            ...enc,
+            milestone70Dates: [...enc.milestone70Dates, dateIso],
+          },
+          achievements: [achievement, ...(prev.achievements ?? [])],
+        };
+      });
+    },
+    [triggerCustomCelebration],
+  );
+
+  const recordFiveAnchorsComplete = useCallback(
+    (dateIso: string) => {
+      setState((prev) => {
+        const enc = prev.encouragementState ?? {
+          usedIds: [],
+          milestone70Dates: [],
+          fiveAnchorsDates: [],
+        };
+        if (enc.fiveAnchorsDates.includes(dateIso)) {
+          return prev;
+        }
+        const achievement: AchievementRecord = {
+          id: createId('ach'),
+          dateIso,
+          kind: 'five-anchors',
+          title: 'All Five Daily Anchors Complete',
+          detail: 'Bible & Prayer, Movement, Reflection, Important Tasks, and Talk with Jal.',
+        };
+        queueMicrotask(() => {
+          triggerCustomCelebration(
+            'Five Daily Anchors Complete',
+            ALL_FIVE_ANCHORS_CELEBRATION,
+            'anchors',
+          );
+        });
+        return {
+          ...prev,
+          encouragementState: {
+            ...enc,
+            fiveAnchorsDates: [...enc.fiveAnchorsDates, dateIso],
+          },
+          achievements: [achievement, ...(prev.achievements ?? [])],
+        };
+      });
+    },
+    [triggerCustomCelebration],
+  );
 
   const dismissStorageWarning = useCallback(() => setStorageWarning(null), []);
 
@@ -321,18 +676,62 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const toggleEssential = useCallback((dateIso: string, essentialId: string) => {
     setState((prev) => {
       const list = prev.completedEssentialIdsByDate[dateIso] ?? [];
-      const next = list.includes(essentialId)
+      const skipped = prev.skippedEssentialIdsByDate?.[dateIso] ?? [];
+      const isDone = list.includes(essentialId);
+      const next = isDone
         ? list.filter((item) => item !== essentialId)
         : [...list, essentialId];
+      const nextSkipped = isDone ? skipped : skipped.filter((item) => item !== essentialId);
       return {
         ...prev,
         completedEssentialIdsByDate: { ...prev.completedEssentialIdsByDate, [dateIso]: next },
+        skippedEssentialIdsByDate: {
+          ...(prev.skippedEssentialIdsByDate ?? {}),
+          [dateIso]: nextSkipped,
+        },
       };
     });
   }, []);
 
+  const toggleSkipEssential = useCallback((dateIso: string, essentialId: string) => {
+    setState((prev) => {
+      const completed = prev.completedEssentialIdsByDate[dateIso] ?? [];
+      const skipped = prev.skippedEssentialIdsByDate?.[dateIso] ?? [];
+      const isSkipped = skipped.includes(essentialId);
+      const nextSkipped = isSkipped
+        ? skipped.filter((item) => item !== essentialId)
+        : [...skipped, essentialId];
+      const nextCompleted = isSkipped ? completed : completed.filter((item) => item !== essentialId);
+      return {
+        ...prev,
+        completedEssentialIdsByDate: {
+          ...prev.completedEssentialIdsByDate,
+          [dateIso]: nextCompleted,
+        },
+        skippedEssentialIdsByDate: {
+          ...(prev.skippedEssentialIdsByDate ?? {}),
+          [dateIso]: nextSkipped,
+        },
+      };
+    });
+  }, []);
+
+  const toggleRestDay = useCallback((dateIso: string) => {
+    setState((prev) => {
+      const current = prev.restDays ?? [];
+      const next = current.includes(dateIso)
+        ? current.filter((d) => d !== dateIso)
+        : [...current, dateIso];
+      return { ...prev, restDays: next };
+    });
+  }, []);
+
   const addEssential = useCallback(
-    (label: string, kind: DailyEssentialItem['kind'] = 'custom') => {
+    (
+      label: string,
+      kind: DailyEssentialItem['kind'] = 'custom',
+      category: PlannerCategory = 'responsibilities',
+    ) => {
       const clean = label.trim();
       if (!clean) {
         return;
@@ -341,7 +740,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         ...prev,
         dailyEssentialsConfig: [
           ...prev.dailyEssentialsConfig,
-          { id: createId('ess'), label: clean, kind },
+          { id: createId('ess'), label: clean, kind, category, isPinnedAnchor: false, subtasks: [] },
         ],
       }));
     },
@@ -357,10 +756,27 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
+  const updateEssential = useCallback((id: string, patch: Partial<DailyEssentialItem>) => {
+    setState((prev) => ({
+      ...prev,
+      dailyEssentialsConfig: prev.dailyEssentialsConfig.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              ...patch,
+              isPinnedAnchor: item.isPinnedAnchor ? true : patch.isPinnedAnchor,
+            }
+          : item,
+      ),
+    }));
+  }, []);
+
   const removeEssential = useCallback((id: string) => {
     setState((prev) => ({
       ...prev,
-      dailyEssentialsConfig: prev.dailyEssentialsConfig.filter((item) => item.id !== id),
+      dailyEssentialsConfig: prev.dailyEssentialsConfig.filter(
+        (item) => item.id !== id || item.isPinnedAnchor,
+      ),
     }));
   }, []);
 
@@ -395,7 +811,13 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const addTask = useCallback(
-    (title: string, dateIso: string, priority: PlannerTask['priority'], notes = '') => {
+    (
+      title: string,
+      dateIso: string,
+      priority: PlannerTask['priority'],
+      notes = '',
+      options?: AddTaskOptions,
+    ) => {
       const clean = title.trim();
       if (!clean) {
         return;
@@ -411,6 +833,14 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
             completed: false,
             notes: notes.trim(),
             createdAt: getTodayIso(),
+            category: options?.category ?? 'responsibilities',
+            scheduleTime: options?.scheduleTime ?? '',
+            reminderEnabled: options?.reminderEnabled ?? false,
+            recurrence: options?.recurrence ?? 'none',
+            skipped: false,
+            subtasks: [],
+            completedDates: [],
+            skippedDates: [],
           },
           ...prev.tasks,
         ],
@@ -419,12 +849,88 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const toggleTask = useCallback((id: string) => {
+  const updateTask = useCallback((id: string, patch: Partial<PlannerTask>) => {
     setState((prev) => ({
       ...prev,
-      tasks: prev.tasks.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task,
-      ),
+      tasks: prev.tasks.map((task) => (task.id === id ? { ...task, ...patch } : task)),
+    }));
+  }, []);
+
+  const duplicateTask = useCallback((id: string, targetDateIso?: string) => {
+    setState((prev) => {
+      const source = prev.tasks.find((t) => t.id === id);
+      if (!source) {
+        return prev;
+      }
+      const copy: PlannerTask = {
+        ...source,
+        id: createId('task'),
+        title: `${source.title} (Copy)`,
+        dateIso: targetDateIso ?? source.dateIso,
+        completed: false,
+        skipped: false,
+        completedDates: [],
+        skippedDates: [],
+        subtasks: (source.subtasks ?? []).map((s) => ({
+          ...s,
+          id: createId('sub'),
+          completed: false,
+        })),
+        createdAt: getTodayIso(),
+      };
+      return { ...prev, tasks: [copy, ...prev.tasks] };
+    });
+  }, []);
+
+  const toggleTask = useCallback((id: string, dateIso?: string) => {
+    setState((prev) => ({
+      ...prev,
+      tasks: prev.tasks.map((task) => {
+        if (task.id !== id) {
+          return task;
+        }
+        const recurring = task.recurrence && task.recurrence !== 'none';
+        if (recurring && dateIso) {
+          const doneList = task.completedDates ?? [];
+          const skipList = task.skippedDates ?? [];
+          const isDone = doneList.includes(dateIso);
+          return {
+            ...task,
+            completedDates: isDone
+              ? doneList.filter((d) => d !== dateIso)
+              : [...doneList, dateIso],
+            skippedDates: isDone ? skipList : skipList.filter((d) => d !== dateIso),
+          };
+        }
+        const nextDone = !task.completed;
+        return { ...task, completed: nextDone, skipped: nextDone ? false : task.skipped };
+      }),
+    }));
+  }, []);
+
+  const toggleSkipTask = useCallback((id: string, dateIso?: string) => {
+    setState((prev) => ({
+      ...prev,
+      tasks: prev.tasks.map((task) => {
+        if (task.id !== id) {
+          return task;
+        }
+        const recurring = task.recurrence && task.recurrence !== 'none';
+        if (recurring && dateIso) {
+          const doneList = task.completedDates ?? [];
+          const skipList = task.skippedDates ?? [];
+          const isSkipped = skipList.includes(dateIso);
+          return {
+            ...task,
+            skippedDates: isSkipped
+              ? skipList.filter((d) => d !== dateIso)
+              : [...skipList, dateIso],
+            completedDates: isSkipped ? doneList : doneList.filter((d) => d !== dateIso),
+          };
+        }
+        const nextSkip = !task.skipped;
+        return { ...task, skipped: nextSkip, completed: nextSkip ? false : task.completed };
+      }),
     }));
   }, []);
 
@@ -465,16 +971,49 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const updateWeeklyGoalProgress = useCallback((id: string, delta: number) => {
-    setState((prev) => ({
-      ...prev,
-      weeklyGoals: prev.weeklyGoals.map((goal) =>
-        goal.id === id
-          ? { ...goal, current: Math.max(0, Math.min(goal.target, goal.current + delta)) }
-          : goal,
-      ),
-    }));
-  }, []);
+  const updateWeeklyGoalProgress = useCallback(
+    (id: string, delta: number) => {
+      setState((prev) => {
+        let justCompletedTitle: string | null = null;
+        const nextGoals = prev.weeklyGoals.map((goal) => {
+          if (goal.id !== id) {
+            return goal;
+          }
+          const nextCurrent = Math.max(0, Math.min(goal.target, goal.current + delta));
+          if (goal.current < goal.target && nextCurrent === goal.target) {
+            justCompletedTitle = goal.title;
+          }
+          return { ...goal, current: nextCurrent };
+        });
+
+        if (justCompletedTitle) {
+          const titleCopy = justCompletedTitle;
+          const ach: AchievementRecord = {
+            id: createId('ach'),
+            dateIso: getTodayIso(),
+            kind: 'goal-complete',
+            title: `Goal Completed: ${titleCopy}`,
+            detail: 'Steady, patient steps brought this dream milestone across the line.',
+          };
+          queueMicrotask(() => {
+            triggerEncouragement({
+              title: `Milestone Complete · ${titleCopy}`,
+              tone: 'goal',
+              dedupeKey: `goal-${id}`,
+            });
+          });
+          return {
+            ...prev,
+            weeklyGoals: nextGoals,
+            achievements: [ach, ...(prev.achievements ?? [])],
+          };
+        }
+
+        return { ...prev, weeklyGoals: nextGoals };
+      });
+    },
+    [triggerEncouragement],
+  );
 
   const deleteWeeklyGoal = useCallback((id: string) => {
     setState((prev) => ({
@@ -549,6 +1088,39 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
+  const saveContentReflection = useCallback(
+    (reflection: Omit<ContentReflection, 'updatedAt'>) => {
+      const updated: ContentReflection = { ...reflection, updatedAt: getTodayIso() };
+      const hasMeaningfulText =
+        [
+          updated.whatILearn,
+          updated.scriptureSpoke,
+          updated.whatStoodOut,
+          updated.whatWillIApply,
+          updated.additionalNotes,
+        ]
+          .join(' ')
+          .trim().length >= 12;
+
+      setState((prev) => ({
+        ...prev,
+        contentReflections: {
+          ...(prev.contentReflections ?? {}),
+          [updated.parentId]: updated,
+        },
+      }));
+
+      if (hasMeaningfulText) {
+        triggerEncouragement({
+          title: 'Reflection Saved',
+          tone: 'reflection',
+          dedupeKey: `refl-${updated.parentId}`,
+        });
+      }
+    },
+    [triggerEncouragement],
+  );
+
   const saveSermon = useCallback((sermon: Omit<SermonRecord, 'updatedAt'>) => {
     const updated: SermonRecord = { ...sermon, updatedAt: getTodayIso() };
     setState((prev) => {
@@ -594,17 +1166,36 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
-  const saveJournalEntry = useCallback((entry: Omit<JournalEntry, 'updatedAt'>) => {
-    const updated: JournalEntry = { ...entry, updatedAt: getTodayIso() };
-    setState((prev) => {
-      const exists = prev.journals.some((item) => item.id === updated.id);
-      return {
-        ...prev,
-        journals: exists
-          ? prev.journals.map((item) => (item.id === updated.id ? updated : item))
-          : [updated, ...prev.journals],
-      };
-    });
+  const saveJournalEntry = useCallback(
+    (entry: Omit<JournalEntry, 'updatedAt'>) => {
+      const updated: JournalEntry = { ...entry, updatedAt: getTodayIso() };
+      setState((prev) => {
+        const exists = prev.journals.some((item) => item.id === updated.id);
+        return {
+          ...prev,
+          journals: exists
+            ? prev.journals.map((item) => (item.id === updated.id ? updated : item))
+            : [updated, ...prev.journals],
+        };
+      });
+      if (updated.content.trim().length >= 16) {
+        triggerEncouragement({
+          title: 'Journal Reflection Saved',
+          tone: 'reflection',
+          dedupeKey: `jr-${updated.id}`,
+        });
+      }
+    },
+    [triggerEncouragement],
+  );
+
+  const toggleFavoriteJournal = useCallback((id: string) => {
+    setState((prev) => ({
+      ...prev,
+      journals: prev.journals.map((item) =>
+        item.id === id ? { ...item, isFavorite: !item.isFavorite } : item,
+      ),
+    }));
   }, []);
 
   const deleteJournalEntry = useCallback((id: string) => {
@@ -649,6 +1240,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       state,
       storageWarning,
       dismissStorageWarning,
+      activeEncouragement,
+      dismissEncouragement,
+      triggerEncouragement,
+      triggerCustomCelebration,
+      recordMilestone70,
+      recordFiveAnchorsComplete,
       saveLetter,
       deleteLetter,
       moveLetter,
@@ -659,14 +1256,20 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       toggleFavoriteOpenWhen,
       recordDrawnPrayer,
       toggleEssential,
+      toggleSkipEssential,
+      toggleRestDay,
       addEssential,
       updateEssentialLabel,
+      updateEssential,
       removeEssential,
       moveEssential,
       setWaterGlasses,
       setWaterGoal,
       addTask,
+      updateTask,
+      duplicateTask,
       toggleTask,
+      toggleSkipTask,
       deleteTask,
       moveTask,
       saveDailyNote,
@@ -680,6 +1283,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       saveDevotionalNote,
       saveDeclarationTeaching,
       saveDeclarationReflection,
+      saveContentReflection,
       saveSermon,
       deleteSermon,
       updateTrack,
@@ -687,6 +1291,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       deleteTrack,
       toggleFavoriteTrack,
       saveJournalEntry,
+      toggleFavoriteJournal,
       deleteJournalEntry,
       unlockSurprise,
       updateSettings,
@@ -698,6 +1303,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       state,
       storageWarning,
       dismissStorageWarning,
+      activeEncouragement,
+      dismissEncouragement,
+      triggerEncouragement,
+      triggerCustomCelebration,
+      recordMilestone70,
+      recordFiveAnchorsComplete,
       saveLetter,
       deleteLetter,
       moveLetter,
@@ -708,14 +1319,20 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       toggleFavoriteOpenWhen,
       recordDrawnPrayer,
       toggleEssential,
+      toggleSkipEssential,
+      toggleRestDay,
       addEssential,
       updateEssentialLabel,
+      updateEssential,
       removeEssential,
       moveEssential,
       setWaterGlasses,
       setWaterGoal,
       addTask,
+      updateTask,
+      duplicateTask,
       toggleTask,
+      toggleSkipTask,
       deleteTask,
       moveTask,
       saveDailyNote,
@@ -729,6 +1346,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       saveDevotionalNote,
       saveDeclarationTeaching,
       saveDeclarationReflection,
+      saveContentReflection,
       saveSermon,
       deleteSermon,
       updateTrack,
@@ -736,6 +1354,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       deleteTrack,
       toggleFavoriteTrack,
       saveJournalEntry,
+      toggleFavoriteJournal,
       deleteJournalEntry,
       unlockSurprise,
       updateSettings,

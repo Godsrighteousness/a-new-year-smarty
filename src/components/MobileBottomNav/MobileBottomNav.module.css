@@ -26,8 +26,9 @@
 }
 
 .itemActive {
-  background-color: rgba(216, 184, 154, 0.14);
+  background-color: rgba(214, 188, 131, 0.16);
   color: var(--color-gold-bright);
+  box-shadow: inset 0 1px 0 rgba(241, 234, 224, 0.14);
 }
 
 .starDot {

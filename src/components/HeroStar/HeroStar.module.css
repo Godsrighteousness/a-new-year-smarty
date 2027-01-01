@@ -10,8 +10,27 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 5.5rem;
-  height: 5.5rem;
+  width: 7.5rem;
+  height: 7.5rem;
+}
+
+.spiralRing {
+  position: absolute;
+  inset: -1.15rem;
+  width: calc(100% + 2.3rem);
+  height: calc(100% + 2.3rem);
+  pointer-events: none;
+  opacity: 0.82;
+  animation: spiralOrbit 38s linear infinite;
+}
+
+@keyframes spiralOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .ambientHalo {
@@ -116,7 +135,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambientHalo {
+  .ambientHalo,
+  .spiralRing {
     animation: none;
     opacity: 0.72;
   }

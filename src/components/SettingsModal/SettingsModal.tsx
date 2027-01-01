@@ -101,7 +101,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                   value={state.settings.preferredTranslation}
                   onChange={(e) => updateSettings({ preferredTranslation: e.target.value })}
                   className={styles.input}
-                  placeholder="e.g. ESV, NKJV, NIV, or Not yet selected…"
+                  placeholder="e.g. NKJV, ESV, NIV…"
                 />
               </div>
 

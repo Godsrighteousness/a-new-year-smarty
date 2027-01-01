@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Global Base, Liquid Glass Utility, Paper Surfaces & Accessibility Defaults
+   Global Base, Liquid Glass Utility, Paper Surfaces & Layout Shell
    ========================================================================== */
 
 *,
@@ -10,7 +10,7 @@
 
 html {
   color-scheme: dark;
-  background-color: var(--color-midnight);
+  background-color: var(--color-obsidian);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -31,7 +31,7 @@ html {
 body {
   margin: 0;
   min-height: 100svh;
-  background-color: var(--color-midnight);
+  background-color: var(--color-obsidian);
   color: var(--color-text-primary);
   overflow-x: clip;
 }
@@ -43,8 +43,8 @@ body::after {
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.028;
-  background-image: radial-gradient(rgba(247, 241, 232, 0.85) 0.5px, transparent 0.5px);
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(241, 234, 224, 0.85) 0.5px, transparent 0.5px);
   background-size: 4px 4px;
 }
 
@@ -53,6 +53,27 @@ body::after {
   display: flex;
   flex-direction: column;
   position: relative;
+}
+
+.appShell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.mainViewport {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+@media (min-width: 1080px) {
+  .mainViewport {
+    padding-left: var(--sidebar-width);
+  }
 }
 
 h1,
@@ -99,12 +120,12 @@ button {
 }
 
 select {
-  background-color: var(--color-navy);
+  background-color: var(--color-charcoal);
   color: var(--color-text-primary);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-sunflower);
+  outline: 2px solid var(--color-champagne);
   outline-offset: 3px;
 }
 
@@ -115,7 +136,7 @@ select {
   z-index: 120;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-pill);
-  background-color: var(--color-gold);
+  background-color: var(--color-champagne);
   color: var(--color-text-on-gold);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -140,27 +161,46 @@ select {
   border: 0;
 }
 
-/* Liquid-glass utility for navigation, floating dock, modals & selected controls */
+/* Liquid-glass utility for sidebar, floating dock, modals & elevated panels */
 .liquid-glass {
   background: linear-gradient(
-    145deg,
-    rgba(22, 27, 45, 0.76) 0%,
-    rgba(13, 17, 31, 0.68) 100%
+    148deg,
+    rgba(27, 31, 41, 0.72) 0%,
+    rgba(13, 15, 22, 0.76) 100%
   );
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
   border: 1px solid var(--color-glass-border);
   box-shadow: var(--shadow-glass);
 }
 
-/* Comfortable warm ivory reading paper surface for letters & devotionals */
+/* Comfortable warm ivory reading paper surface for letters, journals & devotionals */
 .paper-surface {
   background:
-    radial-gradient(circle at 14% 12%, rgba(255, 252, 246, 0.8), transparent 44%),
-    radial-gradient(circle at 88% 86%, rgba(183, 167, 122, 0.14), transparent 48%),
+    radial-gradient(circle at 12% 10%, rgba(255, 252, 246, 0.85), transparent 44%),
+    radial-gradient(circle at 90% 88%, rgba(159, 180, 156, 0.14), transparent 48%),
     linear-gradient(162deg, var(--color-ivory-bright) 0%, var(--color-ivory) 58%, var(--color-ivory-deep) 100%);
   color: var(--color-ivory-ink);
   box-shadow: var(--shadow-paper);
+}
+
+/* Subtle custom scrollbars for sidebar and dark panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(214, 188, 131, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 188, 131, 0.38);
 }
 
 @media (max-width: 1079px) {

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useAppData } from '../../context/AppDataContext';
 import { CARE_REMINDERS } from '../../data/caredForData';
-import { DECLARATION_CHAPTERS } from '../../data/declarationsData';
+import { DECLARATION_CHAPTERS, PROMISES_OF_GOD_LIBRARY } from '../../data/declarationsData';
 import { FRIENDSHIP_SMALL_NOTES } from '../../data/friendshipData';
 import { HEAVY_HEART_TOPICS } from '../../data/heavyHeartData';
 import { OPEN_WHEN_ENTRIES } from '../../data/openWhenData';
@@ -79,7 +79,16 @@ export function SearchModal({ isOpen, onClose, onNavigate }: SearchModalProps) {
         routeId: 'declarations',
         moduleLabel: 'Declaration Book',
         title: dc.chapterTitle,
-        snippet: `${dc.scriptureReference} — ${dc.personalDeclaration}`,
+        snippet: `${dc.scriptureReference} (${dc.translation}) — ${dc.declarations[0]}`,
+      });
+    }
+    for (const pr of PROMISES_OF_GOD_LIBRARY) {
+      items.push({
+        id: `pr-${pr.id}`,
+        routeId: 'declarations',
+        moduleLabel: 'Promises of God',
+        title: pr.title,
+        snippet: `${pr.scriptureReference} (${pr.translation}) — ${pr.contextExplanation.slice(0, 90)}`,
       });
     }
     for (const qr of QUIET_ROOM_DEVOTIONALS) {

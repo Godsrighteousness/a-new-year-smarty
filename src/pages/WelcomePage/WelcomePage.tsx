@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { EDITABLE_SCRIPTURE_SAMPLE, WELCOME_CONTENT } from '../../data/welcomeContent';
-import { SANCTUARY_ROUTES } from '../../utils/router';
+import { NAV_GROUPS, SANCTUARY_ROUTES } from '../../utils/router';
 import { useAppData } from '../../context/AppDataContext';
 import type { RouteId } from '../../types/sanctuary';
 import { Countdown } from '../../components/Countdown/Countdown';
@@ -9,6 +9,7 @@ import { DailyEncouragementCard } from '../../components/DailyEncouragementCard/
 import { HeroStar } from '../../components/HeroStar/HeroStar';
 import { NightSky } from '../../components/NightSky/NightSky';
 import { ScriptureCard } from '../../components/ScriptureCard/ScriptureCard';
+import { SignatureSunflower } from '../../components/SignatureSunflower/SignatureSunflower';
 import styles from './WelcomePage.module.css';
 
 interface WelcomePageProps {
@@ -28,6 +29,8 @@ export function WelcomePage({ onNavigate }: WelcomePageProps) {
   const innerRoutes = SANCTUARY_ROUTES.filter((route) => route.id !== 'welcome');
   const displayName = state.settings.recipientName.trim() || 'Smarty';
   const greetingTitle = `A New Year, ${displayName}`;
+
+  const groupLabelMap = new Map(NAV_GROUPS.map((g) => [g.key, g.label]));
 
   const scriptureWithSettings = {
     ...EDITABLE_SCRIPTURE_SAMPLE,
@@ -88,7 +91,9 @@ export function WelcomePage({ onNavigate }: WelcomePageProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: prefersReducedMotion ? 0 : 0.24, ease: EASE_OUT }}
           >
-            {WELCOME_CONTENT.eyebrow}
+            <span className={styles.eyebrowRule} aria-hidden="true" />
+            <span>{WELCOME_CONTENT.eyebrow}</span>
+            <span className={styles.eyebrowRule} aria-hidden="true" />
           </motion.p>
 
           <motion.h1
@@ -154,8 +159,25 @@ export function WelcomePage({ onNavigate }: WelcomePageProps) {
             </button>
           </motion.div>
 
-          {/* Single daily encouragement note — deterministic per calendar day, no index/count shown */}
-          <DailyEncouragementCard />
+          {/* Editorial showcase pairing the single signature sunflower with the daily note */}
+          <motion.div
+            className={styles.editorialShowcase}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: prefersReducedMotion ? 0 : 0.72, ease: EASE_OUT }}
+          >
+            <div className={styles.sunflowerFrame}>
+              <div className={styles.sunflowerRing}>
+                <SignatureSunflower size={172} />
+              </div>
+              <p className={styles.sunflowerCaption}>Growing gently toward the Light</p>
+              <p className={styles.sunflowerVerse}>Colossians 2:6–7 · Rooted &amp; built up in Him</p>
+            </div>
+
+            <div className={styles.dailySlot}>
+              <DailyEncouragementCard />
+            </div>
+          </motion.div>
         </section>
 
         {/* Directory of all sanctuary chapters */}
@@ -165,7 +187,11 @@ export function WelcomePage({ onNavigate }: WelcomePageProps) {
           aria-labelledby="sanctuary-rooms-heading"
         >
           <div className={styles.roomsIntro}>
-            <p className={styles.eyebrow}>Every room prepared for you</p>
+            <p className={styles.eyebrow}>
+              <span className={styles.eyebrowRule} aria-hidden="true" />
+              <span>Every room prepared for you</span>
+              <span className={styles.eyebrowRule} aria-hidden="true" />
+            </p>
             <h2 id="sanctuary-rooms-heading" className={styles.roomsTitle}>
               Step softly wherever today leads you
             </h2>
@@ -194,11 +220,19 @@ export function WelcomePage({ onNavigate }: WelcomePageProps) {
                     }
                   }}
                 >
-                  <span className={styles.roomIndex}>
-                    {String(index + 2).padStart(2, '0')} · {route.eyebrow}
-                  </span>
+                  <div className={styles.roomCardTop}>
+                    <span className={styles.roomIndex}>
+                      {String(index + 2).padStart(2, '0')}
+                    </span>
+                    <span className={styles.roomGroup}>
+                      {groupLabelMap.get(route.group) ?? route.eyebrow}
+                    </span>
+                  </div>
                   <h3 className={styles.roomName}>{route.label}</h3>
                   <p className={styles.roomDesc}>{route.description}</p>
+                  <span className={styles.roomArrow} aria-hidden="true">
+                    Enter room →
+                  </span>
                 </a>
               </motion.li>
             ))}

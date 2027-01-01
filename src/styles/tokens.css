@@ -1,62 +1,67 @@
 /* ==========================================================================
-   A New Year, Smarty — Final Refinement Design System Tokens
+   A New Year, Smarty — Phase UI-1 Design System Tokens
+   Obsidian & Champagne with Emerald Botanical Accents
    ========================================================================== */
 
 :root {
-  /* Exact Final Refinement Palette */
-  --color-midnight: #101525;
-  --color-midnight-deep: #0B0E18;
-  --color-charcoal: #101014;
-  --color-obsidian: #16161C;
-  --color-navy: #141C31;
-  --color-forest: #263B32;
-  --color-forest-soft: rgba(38, 59, 50, 0.34);
-  --color-sage: #9EB3A3;
+  /* Approved Obsidian & Champagne + Emerald Botanical Palette */
+  --color-obsidian: #090A0F;
+  --color-midnight: #090A0F;
+  --color-midnight-deep: #06070B;
+  --color-charcoal: #141720;
+  --color-elevated: #1B1F29;
+  --color-navy: #141720;
+  --color-forest: #263D34;
+  --color-forest-deep: #182822;
+  --color-forest-soft: rgba(38, 61, 52, 0.36);
+  --color-sage: #9FB49C;
   --color-olive: #B5A77B;
-  --color-rose: #C995AA;
-  --color-blush: #E9C9D3;
-  --color-gold: #D9BD83;
-  --color-gold-bright: #EDD4A2;
-  --color-lavender: #B9B1D8;
-  --color-sunflower: #E5B64E;
-  --color-espresso: #2A241E;
+  --color-rose: #B9818F;
+  --color-blush: #DEC2CA;
+  --color-champagne: #D6BC83;
+  --color-gold: #D6BC83;
+  --color-gold-bright: #EAD5A8;
+  --color-lavender: #ACA4D1;
+  --color-sunflower: #E5B84B;
+  --color-espresso: #26211B;
 
-  /* Refined liquid-glass surfaces (subtle, legible, tactile depth) */
-  --color-glass: rgba(16, 21, 37, 0.58);
-  --color-glass-strong: rgba(12, 15, 26, 0.84);
-  --color-glass-border: rgba(246, 240, 230, 0.14);
-  --color-glass-highlight: rgba(255, 250, 242, 0.16);
+  /* Liquid-glass surfaces (dark obsidian base, fine reflections) */
+  --color-glass: rgba(20, 23, 32, 0.62);
+  --color-glass-strong: rgba(9, 10, 15, 0.86);
+  --color-glass-sidebar: rgba(9, 10, 15, 0.84);
+  --color-glass-border: rgba(241, 234, 224, 0.12);
+  --color-glass-highlight: rgba(241, 234, 224, 0.14);
 
   /* Accent borders & washes */
-  --color-gold-soft: rgba(217, 189, 131, 0.14);
-  --color-gold-border: rgba(217, 189, 131, 0.3);
-  --color-rose-soft: rgba(201, 149, 170, 0.14);
-  --color-rose-border: rgba(233, 201, 211, 0.28);
-  --color-forest-border: rgba(158, 179, 163, 0.28);
-  --color-lavender-soft: rgba(185, 177, 216, 0.14);
-  --color-lavender-border: rgba(185, 177, 216, 0.3);
-  --color-hairline: rgba(246, 240, 230, 0.09);
+  --color-gold-soft: rgba(214, 188, 131, 0.14);
+  --color-gold-border: rgba(214, 188, 131, 0.32);
+  --color-rose-soft: rgba(185, 129, 143, 0.15);
+  --color-rose-border: rgba(185, 129, 143, 0.34);
+  --color-forest-border: rgba(159, 180, 156, 0.3);
+  --color-lavender-soft: rgba(172, 164, 209, 0.14);
+  --color-lavender-border: rgba(172, 164, 209, 0.32);
+  --color-hairline: rgba(241, 234, 224, 0.09);
 
   /* Accessible ink on dark surfaces (WCAG AA >= 4.5:1) */
-  --color-text-primary: #F6F0E6;
-  --color-text-secondary: #D4CCC6;
-  --color-text-muted: #A9AEB9;
-  --color-text-on-gold: #101014;
-  --color-danger: #F09EA9;
-  --color-success: #9FD0B0;
+  --color-text-primary: #F1EAE0;
+  --color-text-secondary: #D2C9BF;
+  --color-text-muted: #A6AAB5;
+  --color-text-on-gold: #090A0F;
+  --color-danger: #E89AA7;
+  --color-success: #9FB49C;
 
   /* Warm ivory reading paper tokens */
-  --color-ivory: #F6F0E6;
-  --color-ivory-bright: #FBF7F1;
-  --color-ivory-deep: #ECE1D2;
-  --color-ivory-ink: #2A241E;
-  --color-ivory-ink-muted: #5A5147;
-  --color-ivory-accent: #7A5A1F;
-  --color-ivory-rose: #8C4E69;
-  --color-ivory-forest: #263B32;
-  --color-ivory-border: rgba(122, 90, 31, 0.22);
+  --color-ivory: #F1EAE0;
+  --color-ivory-bright: #F8F3EC;
+  --color-ivory-deep: #E6DBD0;
+  --color-ivory-ink: #26211B;
+  --color-ivory-ink-muted: #585046;
+  --color-ivory-accent: #74551B;
+  --color-ivory-rose: #844C5C;
+  --color-ivory-forest: #263D34;
+  --color-ivory-border: rgba(116, 85, 27, 0.22);
 
-  /* Typography — Cormorant Garamond + Manrope */
+  /* Typography — Editorial Serif + Modern Sans */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
@@ -94,28 +99,30 @@
 
   /* Depth & light reflection shadows */
   --shadow-card:
-    0 24px 56px rgba(6, 7, 14, 0.48),
-    inset 0 1px 0 rgba(255, 250, 242, 0.08);
+    0 24px 56px rgba(4, 5, 9, 0.55),
+    inset 0 1px 0 rgba(241, 234, 224, 0.08);
   --shadow-glass:
-    0 18px 44px rgba(6, 7, 14, 0.44),
-    inset 0 1px 0 rgba(255, 252, 246, 0.16),
-    inset 0 -1px 0 rgba(255, 252, 246, 0.05);
+    0 18px 44px rgba(4, 5, 9, 0.52),
+    inset 0 1px 0 rgba(241, 234, 224, 0.14),
+    inset 0 -1px 0 rgba(241, 234, 224, 0.04);
   --shadow-paper:
-    0 28px 68px rgba(6, 7, 14, 0.54),
-    0 0 0 1px rgba(217, 189, 131, 0.28);
+    0 28px 68px rgba(4, 5, 9, 0.6),
+    0 0 0 1px rgba(214, 188, 131, 0.28);
 
   /* Motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-fast: 150ms;
   --duration-base: 220ms;
   --duration-slow: 420ms;
 
   /* Layout & z-index */
-  --nav-height: 4.5rem;
+  --sidebar-width: 16.75rem;
+  --nav-height: 4.25rem;
   --mobile-nav-height: 4.25rem;
   --dock-clearance: 6.5rem;
-  --container-max: 76rem;
+  --container-max: 74rem;
   --measure-prose: 42rem;
   --z-sky: 0;
   --z-petals: 2;

@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { AtmosphereBackdrop } from '../../components/AtmosphereBackdrop/AtmosphereBackdrop';
 import { HeartIcon, ShuffleIcon } from '../../components/Icons/SanctuaryIcons';
 import { PageHeader } from '../../components/PageHeader/PageHeader';
+import { PersonalReflectionPanel } from '../../components/PersonalReflectionPanel/PersonalReflectionPanel';
 import { useAppData } from '../../context/AppDataContext';
 import { PRAYER_CATEGORIES, PRAYER_JAR_ENTRIES } from '../../data/prayerJarData';
 import type { PrayerCategory, PrayerEntry } from '../../types/sanctuary';
@@ -138,6 +139,14 @@ export function PrayerJarPage() {
                     </span>
                   ) : null}
                 </div>
+
+                <PersonalReflectionPanel
+                  parentId={`prayer:${drawnPrayer.id}`}
+                  parentType="prayer"
+                  parentTitle={drawnPrayer.title}
+                  heading="Personal Reflection on This Prayer"
+                  tone="paper"
+                />
               </div>
             </motion.article>
           </AnimatePresence>

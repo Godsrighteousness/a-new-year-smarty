@@ -1,15 +1,16 @@
 /* ==========================================================================
    Editable Welcome Page Content (kept separate from React presentation)
+   Default Bible translation reference label: NKJV (no fabricated verse text).
    ========================================================================== */
 
 export interface ScriptureSample {
   /** Bible book, chapter, and verse reference (never fabricate exact text). */
   reference: string;
-  /** Optional future field once the recipient's preferred translation is chosen. */
+  /** Translation label and editorial note. */
   translationStatus: string;
   /** Clearly labelled placeholder status for editing later. */
   isEditableSample: boolean;
-  /** Exact Scripture text — intentionally empty until translation is selected. */
+  /** Exact Scripture text — intentionally empty until authorised NKJV text is supplied. */
   verbatimText: string | null;
   /** Label clarifying the type of accompanying text. */
   reflectionLabel: string;
@@ -52,23 +53,23 @@ export const WELCOME_CONTENT = {
   },
   explorePanel: {
     eyebrow: 'Inside this sanctuary',
-    heading: 'Built slowly, one thoughtful room at a time',
+    heading: 'Every room is open whenever you need it',
     intro:
-      'This welcome sky is the first doorway. As each chapter is carefully prepared, the golden star along the navigation bar will guide you from room to room — with no rush and no noise.',
+      'Explore appreciation letters, the Prayer Jar, seven structured declaration sections and Promises of God, your Daily Planner, Personal Journals, Worship Room, and Quiet Room at your own pace.',
     note:
-      'Other sections listed above are reserved for future phases and will open as soon as they are ready.',
+      'Sermon uploads and cross-device cloud sync will be added through a dedicated Creator Admin Panel in a future phase.',
     upcomingHighlights: [
       {
-        title: 'Letters & Open When',
-        description: 'Words of appreciation and biblical encouragement saved for specific seasons and quiet evenings.',
+        title: 'Letters, Memories & Open When',
+        description: 'Curated friendship letters, twelve monthly notes for 2027, photo memories, and fifteen Open When letters.',
       },
       {
-        title: 'Prayer Jar & Declarations',
-        description: 'Structured prayers and Gospel-centred truths grounded in identity and grace through Christ.',
+        title: 'Prayer Jar, Declarations & Promises',
+        description: 'Sixty original prayers, seven NKJV-referenced declaration sections, and the separate Promises of God reading library.',
       },
       {
-        title: 'Sermons, Worship & Quiet Room',
-        description: 'Curated study notes, scripture context, and unhurried space for reflection and rest.',
+        title: 'Planner, Journals, Worship & Quiet Room',
+        description: 'Five pinned daily anchors, five journal notebooks with PDF export, unified audio dock, and twelve quiet devotionals.',
       },
     ],
   },
@@ -76,46 +77,21 @@ export const WELCOME_CONTENT = {
 
 export const EDITABLE_SCRIPTURE_SAMPLE: ScriptureSample = {
   reference: 'Colossians 2:6–7',
-  translationStatus: 'Editable sample · Preferred Bible translation not yet set',
+  translationStatus: 'NKJV · Reference & original reflection (authorised verse text pending)',
   isEditableSample: true,
   verbatimText: null,
   reflectionLabel: 'Original reflection',
   originalReflection:
     'Entering a new year is not a race to earn what God has already offered in Jesus. Paul invites believers who have received Christ to keep walking in that same grace — letting roots sink deeply into Him, growing steady in faith, and letting quiet thankfulness overflow from a heart already loved.',
   closingNote:
-    'Read Colossians 2:6–7 in your preferred translation whenever you wish to add the verse text here.',
+    'Read Colossians 2:6–7 in your NKJV Bible whenever you wish to reflect on the full passage.',
 };
 
 export const PRIMARY_NAV_DESTINATIONS: readonly NavDestination[] = [
   { id: 'welcome', label: 'Welcome', available: true },
-  {
-    id: 'letters',
-    label: 'Letters',
-    available: false,
-    comingSoonNote: 'Appreciation letters and memories will arrive in a future phase.',
-  },
-  {
-    id: 'open-when',
-    label: 'Open When',
-    available: false,
-    comingSoonNote: 'The Open When emotional and biblical library is saved for an upcoming phase.',
-  },
-  {
-    id: 'prayer-jar',
-    label: 'Prayer Jar',
-    available: false,
-    comingSoonNote: 'The 60-prayer jar is coming soon.',
-  },
-  {
-    id: 'sermons',
-    label: 'Sermons',
-    available: false,
-    comingSoonNote: 'The sermon library and study notes will be added in a later phase.',
-  },
-  {
-    id: 'quiet-room',
-    label: 'Quiet Room',
-    available: false,
-    comingSoonNote: 'The Quiet Room and final surprise are reserved for the closing phase.',
-  },
+  { id: 'letters', label: 'Letters', available: true },
+  { id: 'open-when', label: 'Open When', available: true },
+  { id: 'prayer-jar', label: 'Prayer Jar', available: true },
+  { id: 'sermons', label: 'Sermons', available: true },
+  { id: 'quiet-room', label: 'Quiet Room', available: true },
 ] as const;

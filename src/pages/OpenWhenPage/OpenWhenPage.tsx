@@ -49,7 +49,7 @@ export function OpenWhenPage() {
         <PageHeader
           eyebrow="Emotional & Biblical Library"
           title="Open When…"
-          description="Sealed envelopes of Gospel-centred encouragement for quiet, heavy, grateful, and sleepless moments. Verbatim Bible wording awaits your chosen translation in Settings."
+          description="Sealed envelopes of Gospel-centred encouragement for quiet, heavy, grateful, and sleepless moments. Scripture references default to NKJV without inventing verbatim verse wording."
           accent="rose"
         />
 

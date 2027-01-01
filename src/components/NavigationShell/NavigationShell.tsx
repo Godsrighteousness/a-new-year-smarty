@@ -1,8 +1,14 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { RouteDefinition, RouteId } from '../../types/sanctuary';
-import { HEADER_PRIMARY_IDS } from '../../utils/router';
-import { SearchIcon, SettingsIcon } from '../Icons/SanctuaryIcons';
+import { NAV_GROUPS } from '../../utils/router';
+import {
+  CloseIcon,
+  MenuIcon,
+  RouteIcon,
+  SearchIcon,
+  SettingsIcon,
+} from '../Icons/SanctuaryIcons';
 import { StarGlyph } from '../StarGlyph/StarGlyph';
 import styles from './NavigationShell.module.css';
 
@@ -15,14 +21,7 @@ interface NavigationShellProps {
   brandTitle: string;
 }
 
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-
-const GROUP_LABELS = {
-  heart: 'Heart & Friendship',
-  faith: 'Faith & Devotion',
-  growth: 'Daily Care & Growth',
-  sanctuary: 'Sanctuary & Vault',
-} as const;
+const EASE_DRAWER = [0.32, 0.72, 0, 1] as const;
 
 export function NavigationShell({
   routes,
@@ -34,10 +33,6 @@ export function NavigationShell({
 }: NavigationShellProps) {
   const prefersReducedMotion = useReducedMotion();
   const [drawerOpen, setDrawerOpen] = useState(false);
-
-  const primaryRoutes = HEADER_PRIMARY_IDS.map((id) =>
-    routes.find((r) => r.id === id),
-  ).filter((r): r is RouteDefinition => Boolean(r));
 
   useEffect(() => {
     const onHashChange = () => setDrawerOpen(false);
@@ -67,134 +62,204 @@ export function NavigationShell({
     setDrawerOpen(false);
   };
 
-  return (
-    <header className={styles.header}>
-      <div className={`${styles.bar} liquid-glass`}>
-        <a href="#/" className={styles.brand} onClick={(e) => handleLinkClick(e, 'welcome')}>
-          <span className={styles.brandMark} aria-hidden="true">
-            <StarGlyph size={17} />
-          </span>
-          <span className={styles.brandText}>{brandTitle}</span>
-        </a>
-
-        {/* Desktop clean liquid-glass navigation */}
-        <nav className={styles.desktopNav} aria-label="Primary">
-          <ul className={styles.navList}>
-            {primaryRoutes.map((route) => {
-              const isActive = route.id === activeRouteId;
-              return (
-                <li key={route.id} className={styles.navItem}>
-                  <a
-                    href={route.path}
-                    className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
-                    onClick={(e) => handleLinkClick(e, route.id)}
-                    aria-current={isActive ? 'page' : undefined}
-                  >
-                    <span className={styles.navLabel}>{route.shortLabel}</span>
-                    {isActive ? (
-                      <motion.span
-                        layoutId="nav-travelling-star"
-                        className={styles.travellingStar}
-                        aria-hidden="true"
-                        transition={
-                          prefersReducedMotion
-                            ? { duration: 0.14 }
-                            : { type: 'spring', stiffness: 320, damping: 30 }
-                        }
-                      >
-                        <StarGlyph size={12} />
-                      </motion.span>
-                    ) : null}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.iconButton}
-            onClick={onOpenSearch}
-            aria-label="Search sanctuary (Ctrl+K)"
-            title="Search (Ctrl+K)"
-          >
-            <SearchIcon size={16} />
-          </button>
-
-          <button
-            type="button"
-            className={styles.iconButton}
-            onClick={onOpenSettings}
-            aria-label="Open settings and backup"
-            title="Settings & Backup"
-          >
-            <SettingsIcon size={16} />
-          </button>
-
-          <button
-            type="button"
-            className={styles.menuButton}
-            onClick={() => setDrawerOpen((prev) => !prev)}
-            aria-expanded={drawerOpen}
-            aria-controls="all-rooms-drawer"
-            aria-label={drawerOpen ? 'Close all rooms menu' : 'Open all rooms menu'}
-          >
-            <span>Rooms</span>
-            <StarGlyph size={13} />
-          </button>
-        </div>
-      </div>
-
-      {/* Complete 19-route liquid-glass directory drawer for both desktop & mobile */}
-      <AnimatePresence initial={false}>
-        {drawerOpen ? (
-          <motion.nav
-            key="all-rooms-drawer"
-            id="all-rooms-drawer"
-            className={`${styles.mobileNav} liquid-glass`}
-            aria-label="All sanctuary rooms"
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: EASE_OUT }}
-          >
-            <div className={styles.drawerGroups}>
-              {(['heart', 'faith', 'growth', 'sanctuary'] as const).map((groupKey) => {
-                const items = routes.filter((r) => r.group === groupKey);
+  const renderGroupedLinks = (layoutIdPrefix: string) => (
+    <div className={styles.groups}>
+      {NAV_GROUPS.map((group) => {
+        const items = routes.filter((r) => r.group === group.key);
+        return (
+          <div key={group.key} className={styles.groupBlock}>
+            <p className={styles.groupTitle}>{group.label}</p>
+            <ul className={styles.linkList}>
+              {items.map((route) => {
+                const isActive = route.id === activeRouteId;
                 return (
-                  <div key={groupKey} className={styles.groupBlock}>
-                    <p className={styles.groupTitle}>{GROUP_LABELS[groupKey]}</p>
-                    <ul className={styles.mobileList}>
-                      {items.map((route) => {
-                        const isActive = route.id === activeRouteId;
-                        return (
-                          <li key={route.id}>
-                            <a
-                              href={route.path}
-                              className={`${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ''}`}
-                              onClick={(e) => handleLinkClick(e, route.id)}
-                              aria-current={isActive ? 'page' : undefined}
-                            >
-                              <span className={styles.mobileLeft}>
-                                <span className={styles.mobileStarSlot} aria-hidden="true">
-                                  {isActive ? <StarGlyph size={12} /> : null}
-                                </span>
-                                <span className={styles.mobileLabel}>{route.label}</span>
-                              </span>
-                            </a>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
+                  <li key={route.id}>
+                    <a
+                      href={route.path}
+                      className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                      onClick={(e) => handleLinkClick(e, route.id)}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      {isActive ? (
+                        <motion.span
+                          layoutId={`${layoutIdPrefix}-active-indicator`}
+                          className={styles.activePill}
+                          aria-hidden="true"
+                          transition={
+                            prefersReducedMotion
+                              ? { duration: 0.14 }
+                              : { type: 'spring', stiffness: 360, damping: 32 }
+                          }
+                        />
+                      ) : null}
+                      <span className={styles.linkIconWrap} aria-hidden="true">
+                        <RouteIcon routeId={route.id} size={14} />
+                      </span>
+                      <span className={styles.linkLabel}>{route.label}</span>
+                      {isActive ? (
+                        <span className={styles.activeStar} aria-hidden="true">
+                          <StarGlyph size={10} />
+                        </span>
+                      ) : null}
+                    </a>
+                  </li>
                 );
               })}
-            </div>
-          </motion.nav>
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <>
+      {/* Persistent Left Liquid-Glass Sidebar (Desktop >= 1080px) */}
+      <aside className={styles.sidebar} aria-label="Sanctuary navigation">
+        <div className={styles.sidebarInner}>
+          <a href="#/" className={styles.brand} onClick={(e) => handleLinkClick(e, 'welcome')}>
+            <span className={styles.brandMark} aria-hidden="true">
+              <StarGlyph size={18} />
+            </span>
+            <span className={styles.brandMeta}>
+              <span className={styles.brandText}>{brandTitle}</span>
+              <span className={styles.brandSub}>Christian Sanctuary</span>
+            </span>
+          </a>
+
+          <div className={styles.sidebarUtilities}>
+            <button
+              type="button"
+              className={styles.searchTrigger}
+              onClick={onOpenSearch}
+              aria-label="Search sanctuary (Ctrl+K)"
+            >
+              <SearchIcon size={14} />
+              <span>Search sanctuary…</span>
+              <kbd className={styles.kbd}>⌘K</kbd>
+            </button>
+          </div>
+
+          <nav className={styles.sidebarNav} aria-label="All sanctuary rooms">
+            {renderGroupedLinks('sidebar')}
+          </nav>
+
+          <div className={styles.sidebarFooter}>
+            <button
+              type="button"
+              className={styles.settingsBtn}
+              onClick={onOpenSettings}
+              aria-label="Open settings and backup"
+            >
+              <SettingsIcon size={15} />
+              <span>Settings & Backup</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Mobile Header + Clean Glass Navigation Drawer (< 1080px) */}
+      <header className={styles.mobileHeader}>
+        <div className={`${styles.mobileBar} liquid-glass`}>
+          <a href="#/" className={styles.mobileBrand} onClick={(e) => handleLinkClick(e, 'welcome')}>
+            <span className={styles.brandMark} aria-hidden="true">
+              <StarGlyph size={16} />
+            </span>
+            <span className={styles.mobileBrandText}>{brandTitle}</span>
+          </a>
+
+          <div className={styles.mobileActions}>
+            <button
+              type="button"
+              className={styles.iconButton}
+              onClick={onOpenSearch}
+              aria-label="Search sanctuary"
+            >
+              <SearchIcon size={16} />
+            </button>
+            <button
+              type="button"
+              className={styles.iconButton}
+              onClick={onOpenSettings}
+              aria-label="Settings and backup"
+            >
+              <SettingsIcon size={16} />
+            </button>
+            <button
+              type="button"
+              className={styles.menuButton}
+              onClick={() => setDrawerOpen(true)}
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-sanctuary-drawer"
+              aria-label="Open navigation menu"
+            >
+              <MenuIcon size={16} />
+              <span>Menu</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence initial={false}>
+        {drawerOpen ? (
+          <motion.div
+            key="mobile-drawer-overlay"
+            className={styles.drawerOverlay}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setDrawerOpen(false)}
+          >
+            <motion.nav
+              key="mobile-sanctuary-drawer"
+              id="mobile-sanctuary-drawer"
+              className={styles.drawerPanel}
+              aria-label="Mobile sanctuary navigation"
+              initial={prefersReducedMotion ? { opacity: 0 } : { x: '-100%' }}
+              animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { x: '-100%' }}
+              transition={{ duration: 0.28, ease: EASE_DRAWER }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className={styles.drawerHead}>
+                <a
+                  href="#/"
+                  className={styles.brand}
+                  onClick={(e) => handleLinkClick(e, 'welcome')}
+                >
+                  <StarGlyph size={17} />
+                  <span className={styles.brandText}>{brandTitle}</span>
+                </a>
+                <button
+                  type="button"
+                  className={styles.iconButton}
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label="Close navigation menu"
+                >
+                  <CloseIcon size={16} />
+                </button>
+              </div>
+
+              <div className={styles.drawerScroll}>{renderGroupedLinks('drawer')}</div>
+
+              <div className={styles.sidebarFooter}>
+                <button
+                  type="button"
+                  className={styles.settingsBtn}
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    onOpenSettings();
+                  }}
+                >
+                  <SettingsIcon size={15} />
+                  <span>Settings & Backup</span>
+                </button>
+              </div>
+            </motion.nav>
+          </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

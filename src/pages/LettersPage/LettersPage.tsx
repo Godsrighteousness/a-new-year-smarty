@@ -89,7 +89,7 @@ export function LettersPage() {
         <PageHeader
           eyebrow="Appreciation Letters & Photo Memories"
           title="Kept on Warm Paper"
-          description="Write real letters of gratitude and tuck personal photo memories inside. No placeholder memories are fabricated — every word here is yours to compose."
+          description="Curated appreciation letters and twelve monthly letters for 2027 are already tucked inside — and you can add your own notes, favourite the ones you love, or attach personal photo memories anytime."
           accent="rose"
           action={
             <button type="button" className={styles.primaryBtn} onClick={startNewLetter}>

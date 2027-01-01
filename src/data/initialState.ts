@@ -1,16 +1,67 @@
-import type { DailyEssentialItem, HabitItem, SanctuaryState } from '../types/sanctuary';
+import type { AudioTrackRecord, DailyEssentialItem, HabitItem, SanctuaryState } from '../types/sanctuary';
 import { PREPOPULATED_LETTERS } from './lettersData';
+import { APOSTLE_LIVE_PRAYER_CATALOG, FAVOURITE_SONGS_CATALOG } from './mediaCatalog';
 
-export const DEFAULT_DAILY_ESSENTIALS: readonly DailyEssentialItem[] = [
-  { id: 'ess-bible', label: 'Bible reading', kind: 'spiritual' },
-  { id: 'ess-sermon', label: 'Listening to a sermon', kind: 'spiritual' },
-  { id: 'ess-prayer', label: 'Prayer time', kind: 'spiritual', hasPrayerShortcut: true },
-  { id: 'ess-jal', label: 'Talking with Jal', kind: 'connection' },
-  { id: 'ess-workout', label: 'Daily workout or physical activity', kind: 'health' },
-  { id: 'ess-selfcare', label: 'Personal self-care', kind: 'care' },
-  { id: 'ess-career-1', label: 'Career / future-building task 1', kind: 'career' },
-  { id: 'ess-career-2', label: 'Career / future-building task 2', kind: 'career' },
+export const PINNED_DAILY_ANCHORS: readonly DailyEssentialItem[] = [
+  {
+    id: 'anchor-bible-prayer',
+    label: 'Bible Reading & Prayer',
+    kind: 'spiritual',
+    category: 'spiritual',
+    description: 'Unhurried moments in Scripture and honest conversation with Jesus.',
+    scheduleTime: '07:00',
+    reminderEnabled: false,
+    hasPrayerShortcut: true,
+    isPinnedAnchor: true,
+    subtasks: [],
+  },
+  {
+    id: 'anchor-workout-walking',
+    label: 'Workout & Walking',
+    kind: 'health',
+    category: 'self-care',
+    description: 'Move your body gently — a brisk walk, workout, or stretching counts.',
+    scheduleTime: '08:00',
+    reminderEnabled: false,
+    isPinnedAnchor: true,
+    subtasks: [],
+  },
+  {
+    id: 'anchor-reflection-planning',
+    label: 'Self-Reflection & Planning',
+    kind: 'career',
+    category: 'future-building',
+    description: 'Check in with your heart, review priorities, and plan softly.',
+    scheduleTime: '09:00',
+    reminderEnabled: false,
+    isPinnedAnchor: true,
+    subtasks: [],
+  },
+  {
+    id: 'anchor-important-tasks',
+    label: 'Completing Important Tasks',
+    kind: 'career',
+    category: 'responsibilities',
+    description: 'Focus calmly on the meaningful responsibilities on your plate today.',
+    scheduleTime: '11:00',
+    reminderEnabled: false,
+    isPinnedAnchor: true,
+    subtasks: [],
+  },
+  {
+    id: 'anchor-talk-jal',
+    label: 'Talk with Jal',
+    kind: 'connection',
+    category: 'self-care',
+    description: 'Your lighthearted daily check-in — share stories, vent a little, or just laugh.',
+    scheduleTime: '20:30',
+    reminderEnabled: false,
+    isPinnedAnchor: true,
+    subtasks: [],
+  },
 ];
+
+export const DEFAULT_DAILY_ESSENTIALS: readonly DailyEssentialItem[] = PINNED_DAILY_ANCHORS;
 
 export const DEFAULT_HABITS: readonly HabitItem[] = [
   { id: 'habit-walk', name: '10–20 min walk or exercise', category: 'Health', completedDates: [] },
@@ -25,6 +76,38 @@ export const DEFAULT_HABITS: readonly HabitItem[] = [
   { id: 'habit-gratitude', name: 'Practise gratitude', category: 'Heart', completedDates: [] },
 ];
 
+export function createCatalogTracks(): AudioTrackRecord[] {
+  const prayerTracks: AudioTrackRecord[] = APOSTLE_LIVE_PRAYER_CATALOG.map((entry) => ({
+    id: entry.id,
+    catalogId: entry.id,
+    title: entry.displayTitle,
+    artistOrLabel: entry.artistOrSpeaker,
+    category: entry.category,
+    kind: entry.kind,
+    durationHint: 'Awaiting upload · public/media/audio/apostle-live-prayer/',
+    sourceUrl: entry.audioPath,
+    sourceName: null,
+    notes: entry.notes,
+    isStaticAssetExpected: true,
+  }));
+
+  const songTracks: AudioTrackRecord[] = FAVOURITE_SONGS_CATALOG.map((entry) => ({
+    id: entry.id,
+    catalogId: entry.id,
+    title: entry.displayTitle,
+    artistOrLabel: entry.artistOrSpeaker,
+    category: entry.category,
+    kind: entry.kind,
+    durationHint: 'Awaiting upload · public/media/audio/favourite-songs/',
+    sourceUrl: entry.audioPath,
+    sourceName: null,
+    notes: entry.notes,
+    isStaticAssetExpected: true,
+  }));
+
+  return [...prayerTracks, ...songTracks];
+}
+
 export function createInitialState(): SanctuaryState {
   return {
     version: 2,
@@ -34,10 +117,12 @@ export function createInitialState(): SanctuaryState {
     favoriteOpenWhenIds: [],
     favoriteLetterIds: [],
     lastDrawnPrayerId: null,
-    dailyEssentialsConfig: DEFAULT_DAILY_ESSENTIALS.map((item) => ({ ...item })),
+    dailyEssentialsConfig: PINNED_DAILY_ANCHORS.map((item) => ({ ...item, subtasks: [] })),
     completedEssentialIdsByDate: {},
+    skippedEssentialIdsByDate: {},
+    restDays: [],
     waterTracker: {
-      goalGlasses: 4,
+      goalGlasses: 6,
       glassesByDate: {},
     },
     tasks: [],
@@ -67,71 +152,20 @@ export function createInitialState(): SanctuaryState {
     devotionalNotes: {},
     declarationTeachings: {},
     declarationReflections: {},
-    sermons: [
-      {
-        id: 'sermon-slot-1',
-        title: 'Add an Apostle Ankit Sajwan sermon',
-        speaker: 'Apostle Ankit Sajwan',
-        url: '',
-        videoType: 'full-sermon',
-        startTime: '',
-        endTime: '',
-        bibleReferences: [],
-        verifiedQuotes: [],
-        hiddenTeachingStatement: '',
-        personalNotes:
-          'Paste a verified YouTube link, start/end timestamp clip, confirmed quotations, Bible references, and your personal study notes here.',
-        dateLabel: 'Editable slot',
-        updatedAt: '2026-12-31',
-      },
-    ],
-    tracks: [
-      {
-        id: 'track-worship-1',
-        title: 'Worship Track 1 (public/media/music/)',
-        artistOrLabel: 'Worship Playlist',
-        kind: 'worship',
-        durationHint: 'Ready · Attach or link ./media/music/…',
-        sourceUrl: null,
-        sourceName: null,
-        notes: 'Attach a local MP3/M4A/WAV file or drop it inside public/media/music/.',
-      },
-      {
-        id: 'track-prayer-1',
-        title: 'Prayer Recording I — Morning Grace',
-        artistOrLabel: 'Apostle Ankit Sajwan · Recording 1 of 3',
-        kind: 'prayer-recording',
-        durationHint: 'Slot 1 / 3 · public/media/prayers/',
-        sourceUrl: null,
-        sourceName: null,
-        notes: 'Place file in public/media/prayers/ or attach directly to listen anytime.',
-      },
-      {
-        id: 'track-prayer-2',
-        title: 'Prayer Recording II — Peace & Strength',
-        artistOrLabel: 'Apostle Ankit Sajwan · Recording 2 of 3',
-        kind: 'prayer-recording',
-        durationHint: 'Slot 2 / 3 · public/media/prayers/',
-        sourceUrl: null,
-        sourceName: null,
-        notes: 'Place file in public/media/prayers/ or attach directly to listen anytime.',
-      },
-      {
-        id: 'track-prayer-3',
-        title: 'Prayer Recording III — Evening Rest',
-        artistOrLabel: 'Apostle Ankit Sajwan · Recording 3 of 3',
-        kind: 'prayer-recording',
-        durationHint: 'Slot 3 / 3 · public/media/prayers/',
-        sourceUrl: null,
-        sourceName: null,
-        notes: 'Place file in public/media/prayers/ or attach directly to listen anytime.',
-      },
-    ],
+    sermons: [],
+    tracks: createCatalogTracks(),
     favoriteTrackIds: [],
     journals: [],
+    contentReflections: {},
+    encouragementState: {
+      usedIds: [],
+      milestone70Dates: [],
+      fiveAnchorsDates: [],
+    },
+    achievements: [],
     settings: {
       recipientName: 'Smarty',
-      preferredTranslation: 'Not yet selected',
+      preferredTranslation: 'NKJV',
       showPetals: true,
       journalVeilDefault: false,
     },

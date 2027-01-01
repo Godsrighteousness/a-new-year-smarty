@@ -1,6 +1,7 @@
 /* ==========================================================================
    "A Little Place for You" — Friendship Letters & Personal Notes
-   Tone: sincere, respectful, warm friendship — never romantic or farewell.
+   Tone: warm, sincere, respectful, Christ-centred friendship — never
+   excessively romantic, emotionally pressuring, or fabricated.
    ========================================================================== */
 
 export interface FriendshipNote {
@@ -15,9 +16,10 @@ export const FRIENDSHIP_MAIN_LETTER = {
   title: 'Grateful for This Friendship',
   salutation: 'Dear Smarty,',
   paragraphs: [
-    'Sometimes a person becomes an important part of your life without you planning it. I am genuinely grateful that our paths crossed and that we have grown closer. Even though this close bond developed recently, it has quietly become deeply meaningful to me, and I never want to take it for granted.',
-    'I genuinely enjoy the time we spend together — whether it is a longer honest conversation or simply small everyday moments that make the day lighter. You have a warmth and sincerity that makes ordinary company feel comfortable and happy.',
-    'More than anything, I want good things for your life. I pray for your happiness, your peace, your growth, and the future you are steadily working toward. I admire how faithfully you manage your responsibilities and how deeply you love and care for your family. I hope you always experience God’s goodness, always have plenty of reasons to smile, and never doubt that you have a friend who genuinely believes in you.',
+    'Even though this closeness grew over a fairly quiet stretch of time, it has come to mean a great deal to me. I genuinely enjoy spending time with you — including the simple, ordinary moments that do not need big plans to feel warm and memorable. Your kind heart and friendly nature make even an everyday conversation something I look forward to.',
+    'One of the things I appreciate most is the way you laugh. It is honest and light, and I truly hope you never lose that genuine joy. I also admire the way you treat the people around you — with warmth, thoughtfulness, and quiet respect that shows so naturally in who you are.',
+    'You have been such a lovely and encouraging friend. Your words and the perspective you share often remind me of God’s goodness, and you have a gift for seeing good in me even when I sometimes overlook it myself. That kind of steady encouragement is rare, and I never want to take it for granted.',
+    'As this new year unfolds, my sincere hope and prayer for you is simple: that you keep experiencing genuine joy rooted in Jesus, stay gentle with yourself on demanding days, and always know how deeply valued you are as a friend.',
   ],
   signOff: 'With sincere appreciation,',
 } as const;

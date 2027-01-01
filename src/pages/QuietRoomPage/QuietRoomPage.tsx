@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { AtmosphereBackdrop } from '../../components/AtmosphereBackdrop/AtmosphereBackdrop';
 import { MusicIcon } from '../../components/Icons/SanctuaryIcons';
 import { PageHeader } from '../../components/PageHeader/PageHeader';
+import { PersonalReflectionPanel } from '../../components/PersonalReflectionPanel/PersonalReflectionPanel';
 import { StarGlyph } from '../../components/StarGlyph/StarGlyph';
 import { SunflowerGlyph } from '../../components/SunflowerGlyph/SunflowerGlyph';
 import { useAppData } from '../../context/AppDataContext';
@@ -224,6 +225,14 @@ export function QuietRoomPage() {
                     ) : null}
                   </div>
                 </div>
+
+                <PersonalReflectionPanel
+                  parentId={`quiet:${activeDev.id}`}
+                  parentType="quiet-devotional"
+                  parentTitle={activeDev.topic}
+                  heading="Personal Reflection · Quiet Room Devotional"
+                  tone="paper"
+                />
               </div>
             </motion.article>
           </AnimatePresence>

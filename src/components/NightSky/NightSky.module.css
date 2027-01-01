@@ -11,10 +11,10 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 75% 58% at 50% 24%, rgba(223, 191, 125, 0.11) 0%, transparent 62%),
-    radial-gradient(ellipse 64% 48% at 18% 72%, rgba(216, 168, 172, 0.08) 0%, transparent 68%),
-    radial-gradient(ellipse 60% 52% at 84% 68%, rgba(21, 33, 64, 0.55) 0%, transparent 65%),
-    linear-gradient(180deg, #070B16 0%, #0A1020 52%, #0E1529 100%);
+    radial-gradient(ellipse 72% 56% at 52% 20%, rgba(214, 188, 131, 0.12) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 48% at 16% 74%, rgba(38, 61, 52, 0.36) 0%, transparent 68%),
+    radial-gradient(ellipse 56% 48% at 86% 68%, rgba(185, 129, 143, 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, #06070B 0%, #090A0F 54%, #10141C 100%);
 }
 
 .horizonGlow {

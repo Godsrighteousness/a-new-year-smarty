@@ -1,0 +1,93 @@
+.viewport {
+  position: fixed;
+  right: var(--space-4);
+  bottom: max(var(--space-5), env(safe-area-inset-bottom));
+  z-index: var(--z-toast);
+  pointer-events: none;
+  display: flex;
+  justify-content: flex-end;
+  max-width: min(26rem, calc(100vw - 2rem));
+}
+
+@media (max-width: 1079px) {
+  .viewport {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: calc(5rem + env(safe-area-inset-bottom));
+    max-width: none;
+    justify-content: center;
+  }
+}
+
+.card {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(214, 188, 131, 0.38);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(38, 61, 52, 0.52), transparent 65%),
+    linear-gradient(155deg, rgba(20, 23, 32, 0.94) 0%, rgba(9, 10, 15, 0.95) 100%);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    0 20px 48px rgba(4, 5, 9, 0.66),
+    inset 0 1px 0 rgba(241, 234, 224, 0.14);
+}
+
+.cardCelebrate {
+  border-color: rgba(229, 184, 75, 0.58);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(214, 188, 131, 0.2), transparent 62%),
+    radial-gradient(circle at 90% 90%, rgba(38, 61, 52, 0.56), transparent 60%),
+    linear-gradient(155deg, rgba(20, 23, 32, 0.96) 0%, rgba(9, 10, 15, 0.96) 100%);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  display: grid;
+  place-items: center;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+  margin-bottom: 0.2rem;
+}
+
+.message {
+  font-size: var(--text-sm);
+  line-height: 1.52;
+  color: var(--color-text-primary);
+}
+
+.dismissBtn {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(241, 234, 224, 0.12);
+  background: rgba(241, 234, 224, 0.04);
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dismissBtn:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-gold-border);
+  }
+}

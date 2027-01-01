@@ -1,23 +1,36 @@
-import type { RouteDefinition, RouteId } from '../types/sanctuary';
+import type { NavGroupKey, RouteDefinition, RouteId } from '../types/sanctuary';
+
+export interface NavGroupMeta {
+  key: NavGroupKey;
+  label: string;
+}
+
+export const NAV_GROUPS: readonly NavGroupMeta[] = [
+  { key: 'story', label: 'Home & Our Story' },
+  { key: 'faith', label: 'Faith & Prayer' },
+  { key: 'daily', label: 'Daily Life' },
+  { key: 'sanctuary', label: 'Media & Sanctuary' },
+] as const;
 
 export const SANCTUARY_ROUTES: readonly RouteDefinition[] = [
+  // Home & Our Story
   {
     id: 'welcome',
     path: '#/',
-    label: 'Welcome & Star of the Year',
-    shortLabel: 'Home',
+    label: 'Welcome',
+    shortLabel: 'Welcome',
     eyebrow: 'A quiet beginning',
-    group: 'sanctuary',
+    group: 'story',
     atmosphere: 'midnight',
-    description: 'Night sky, daily encouragement note, countdown to 2027, and opening Scripture.',
+    description: 'Night sky, signature sunflower, golden star, countdown, and opening Scripture.',
   },
   {
     id: 'friendship',
     path: '#/friendship',
-    label: 'A Little Place for You',
+    label: 'Our Bond',
     shortLabel: 'Our Bond',
     eyebrow: 'Gratitude & friendship',
-    group: 'heart',
+    group: 'story',
     atmosphere: 'rose',
     description: 'A heartfelt main letter and small notes celebrating our friendship.',
   },
@@ -27,9 +40,9 @@ export const SANCTUARY_ROUTES: readonly RouteDefinition[] = [
     label: 'Appreciation Letters',
     shortLabel: 'Letters',
     eyebrow: 'Kept on warm paper',
-    group: 'heart',
+    group: 'story',
     atmosphere: 'rose',
-    description: 'Personal appreciation letters and all twelve monthly letters for 2027.',
+    description: 'Curated appreciation letters, two dedicated friendship notes, and twelve monthly letters for 2027.',
   },
   {
     id: 'memories',
@@ -37,20 +50,22 @@ export const SANCTUARY_ROUTES: readonly RouteDefinition[] = [
     label: 'Memory Gallery',
     shortLabel: 'Memories',
     eyebrow: 'Photos & moments',
-    group: 'heart',
+    group: 'story',
     atmosphere: 'ivory',
     description: 'Attach and keep real photographs and captions in your own private album.',
   },
   {
     id: 'cared-for',
     path: '#/cared-for',
-    label: 'A Little Reminder That You Are Cared For',
+    label: 'You Are Cared For',
     shortLabel: 'Cared For',
     eyebrow: 'Gentle check-ins',
-    group: 'heart',
+    group: 'story',
     atmosphere: 'forest',
     description: 'Quiet reminders to eat, drink water, rest, and be kind to yourself.',
   },
+
+  // Faith & Prayer
   {
     id: 'heavy-heart',
     path: '#/heavy-heart',
@@ -75,7 +90,7 @@ export const SANCTUARY_ROUTES: readonly RouteDefinition[] = [
     id: 'prayer-jar',
     path: '#/prayer-jar',
     label: 'Prayer Jar',
-    shortLabel: 'Prayers',
+    shortLabel: 'Prayer Jar',
     eyebrow: 'Sixty quiet prayers',
     group: 'faith',
     atmosphere: 'gold',
@@ -89,7 +104,7 @@ export const SANCTUARY_ROUTES: readonly RouteDefinition[] = [
     eyebrow: 'Agreement with God’s Word',
     group: 'faith',
     atmosphere: 'gold',
-    description: 'Eight-part Scripture chapters with editable teaching lines and personal notes.',
+    description: 'Seven NKJV-referenced declaration sections plus the Promises of God Scripture reading library.',
   },
   {
     id: 'rooted',
@@ -121,13 +136,47 @@ export const SANCTUARY_ROUTES: readonly RouteDefinition[] = [
     atmosphere: 'navy',
     description: 'Replacing shame, fear, and comparison with contextual Gospel truth.',
   },
+
+  // Daily Life
+  {
+    id: 'planner',
+    path: '#/planner',
+    label: 'Daily Planner',
+    shortLabel: 'Planner',
+    eyebrow: 'A gentle daily companion',
+    group: 'daily',
+    atmosphere: 'navy',
+    description: 'Five pinned anchors, daily categories, water tracker, and gentle progress.',
+  },
+  {
+    id: 'goals',
+    path: '#/goals',
+    label: 'Dreams & Goal Maker',
+    shortLabel: 'Goals',
+    eyebrow: 'Looking ahead with hope',
+    group: 'daily',
+    atmosphere: 'gold',
+    description: 'Shape meaningful dreams, milestones, and weekly goals without pressure.',
+  },
+  {
+    id: 'journals',
+    path: '#/journals',
+    label: 'Personal Journals',
+    shortLabel: 'Journals',
+    eyebrow: 'Private pages',
+    group: 'daily',
+    atmosphere: 'ivory',
+    description: 'Daily, gratitude, prayer, answered prayers, and sermon reflections with PDF export.',
+  },
+
+  // Media & Sanctuary
   {
     id: 'sermons',
     path: '#/sermons',
     label: 'Sermon Library',
     shortLabel: 'Sermons',
     eyebrow: 'Apostle Ankit Sajwan',
-    group: 'faith',
+    group: 'sanctuary',
     atmosphere: 'navy',
     description: 'Editable YouTube sermons, Shorts, timestamped clips, and study notes.',
   },
@@ -139,37 +188,7 @@ export const SANCTUARY_ROUTES: readonly RouteDefinition[] = [
     eyebrow: 'Still melodies & prayer',
     group: 'sanctuary',
     atmosphere: 'rose',
-    description: 'Centralized worship player and three prayer audio recording slots.',
-  },
-  {
-    id: 'planner',
-    path: '#/planner',
-    label: 'Daily Planner',
-    shortLabel: 'Planner',
-    eyebrow: 'A gentle daily companion',
-    group: 'growth',
-    atmosphere: 'navy',
-    description: 'Daily essentials, task appreciation, water tracker, and gentle habit care.',
-  },
-  {
-    id: 'goals',
-    path: '#/goals',
-    label: 'Dreams & Goal Maker',
-    shortLabel: 'Goals',
-    eyebrow: 'Looking ahead with hope',
-    group: 'growth',
-    atmosphere: 'gold',
-    description: 'Shape meaningful dreams, milestones, and weekly goals without pressure.',
-  },
-  {
-    id: 'journals',
-    path: '#/journals',
-    label: 'Personal Journals',
-    shortLabel: 'Journals',
-    eyebrow: 'Private pages',
-    group: 'growth',
-    atmosphere: 'ivory',
-    description: 'Personal diary, gratitude journal, and prayer journal with backup export.',
+    description: 'Centralized worship songs and four Apostle Ji live prayer & worship recordings.',
   },
   {
     id: 'vault',
@@ -185,26 +204,12 @@ export const SANCTUARY_ROUTES: readonly RouteDefinition[] = [
     id: 'quiet-room',
     path: '#/quiet-room',
     label: 'Quiet Room',
-    shortLabel: 'Quiet',
+    shortLabel: 'Quiet Room',
     eyebrow: 'Be still & rest',
     group: 'sanctuary',
     atmosphere: 'lavender',
     description: 'Twelve full devotionals, quiet timer, breathing guide, and closing blessing.',
   },
-] as const;
-
-/* Concise primary links kept in the sleek desktop header; all 19 routes live in Explore & Search */
-export const HEADER_PRIMARY_IDS: readonly RouteId[] = [
-  'welcome',
-  'friendship',
-  'letters',
-  'heavy-heart',
-  'open-when',
-  'prayer-jar',
-  'planner',
-  'declarations',
-  'worship',
-  'quiet-room',
 ] as const;
 
 const ROUTE_IDS = new Set<string>(SANCTUARY_ROUTES.map((route) => route.id));

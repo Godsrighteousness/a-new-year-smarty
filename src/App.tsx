@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react';
 import { BotanicalLayer } from './components/BotanicalLayer/BotanicalLayer';
+import { EncouragementToast } from './components/EncouragementToast/EncouragementToast';
 import { MobileBottomNav } from './components/MobileBottomNav/MobileBottomNav';
 import { MusicDock } from './components/MusicDock/MusicDock';
 import { NavigationShell } from './components/NavigationShell/NavigationShell';
@@ -77,7 +78,7 @@ function SanctuaryFallback() {
         minHeight: '50vh',
         display: 'grid',
         placeItems: 'center',
-        color: 'var(--color-gold)',
+        color: 'var(--color-champagne)',
         fontSize: '0.875rem',
         letterSpacing: '0.12em',
         textTransform: 'uppercase',
@@ -168,7 +169,7 @@ function SanctuaryShell() {
   };
 
   return (
-    <>
+    <div className="appShell">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -184,60 +185,63 @@ function SanctuaryShell() {
         brandTitle={brandTitle}
       />
 
-      {storageWarning ? (
-        <div
-          role="alert"
-          style={{
-            position: 'relative',
-            zIndex: 40,
-            maxWidth: '46rem',
-            margin: '0.5rem auto 0',
-            padding: '0.6rem 1rem',
-            borderRadius: '0.75rem',
-            border: '1px solid rgba(240, 158, 169, 0.45)',
-            background: 'rgba(110, 38, 56, 0.35)',
-            color: '#F6F0E6',
-            fontSize: '0.8rem',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '0.75rem',
-          }}
-        >
-          <span>{storageWarning}</span>
-          <button
-            type="button"
-            onClick={dismissStorageWarning}
+      <div className="mainViewport">
+        {storageWarning ? (
+          <div
+            role="alert"
             style={{
-              background: 'transparent',
-              border: '1px solid rgba(246, 240, 230, 0.35)',
-              borderRadius: '9999px',
-              padding: '0.2rem 0.65rem',
-              fontSize: '0.75rem',
+              position: 'relative',
+              zIndex: 40,
+              maxWidth: '46rem',
+              margin: '0.5rem auto 0',
+              padding: '0.6rem 1rem',
+              borderRadius: '0.75rem',
+              border: '1px solid rgba(232, 154, 167, 0.45)',
+              background: 'rgba(110, 38, 56, 0.35)',
+              color: '#F1EAE0',
+              fontSize: '0.8rem',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '0.75rem',
             }}
           >
-            Dismiss
-          </button>
-        </div>
-      ) : null}
+            <span>{storageWarning}</span>
+            <button
+              type="button"
+              onClick={dismissStorageWarning}
+              style={{
+                background: 'transparent',
+                border: '1px solid rgba(241, 234, 224, 0.35)',
+                borderRadius: '9999px',
+                padding: '0.2rem 0.65rem',
+                fontSize: '0.75rem',
+              }}
+            >
+              Dismiss
+            </button>
+          </div>
+        ) : null}
 
-      <Suspense fallback={<SanctuaryFallback />}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeRouteId}
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: EASE_OUT }}
-            style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
-          >
-            {renderPage()}
-          </motion.div>
-        </AnimatePresence>
-      </Suspense>
+        <Suspense fallback={<SanctuaryFallback />}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeRouteId}
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: EASE_OUT }}
+              style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
+            >
+              {renderPage()}
+            </motion.div>
+          </AnimatePresence>
+        </Suspense>
+      </div>
 
       <MusicDock onOpenWorship={() => handleNavigate('worship')} />
       <MobileBottomNav activeRouteId={activeRouteId} onNavigate={handleNavigate} />
+      <EncouragementToast />
 
       <SearchModal
         isOpen={searchOpen}
@@ -246,7 +250,7 @@ function SanctuaryShell() {
       />
 
       <SettingsModal isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
-    </>
+    </div>
   );
 }
 

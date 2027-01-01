@@ -258,8 +258,55 @@
   white-space: pre-wrap;
 }
 
-.empty {
+.emptyState {
+  padding: clamp(var(--space-8), 7vw, var(--space-12)) var(--space-6);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(214, 188, 131, 0.24);
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.emptyIcon {
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 188, 131, 0.34);
+  background: radial-gradient(circle, rgba(38, 61, 52, 0.45), rgba(9, 10, 15, 0.72));
+  color: var(--color-champagne);
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--space-1);
+}
+
+.emptyEyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-sage);
+}
+
+.emptyTitle {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  color: var(--color-text-primary);
+}
+
+.emptyBody {
+  max-width: 36rem;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.emptyMeta {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
   color: var(--color-text-muted);
-  padding: var(--space-10);
 }

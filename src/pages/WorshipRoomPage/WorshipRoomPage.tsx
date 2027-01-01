@@ -56,8 +56,25 @@ export function WorshipRoomPage() {
     ? state.tracks.filter((t) => state.favoriteTrackIds.includes(t.id))
     : state.tracks;
 
-  const worshipTracks = visibleTracks.filter((t) => t.kind === 'worship');
-  const prayerRecordings = visibleTracks.filter((t) => t.kind === 'prayer-recording');
+  const apostleLiveRecordings = visibleTracks.filter(
+    (t) => t.kind === 'prayer-recording',
+  );
+  const favouriteSongTracks = visibleTracks.filter((t) => t.kind === 'worship');
+
+  const PROTECTED_TRACK_IDS = new Set([
+    'apostle-prayer-01',
+    'apostle-prayer-02',
+    'apostle-prayer-03',
+    'apostle-prayer-04',
+    'fav-song-01',
+    'fav-song-02',
+    'fav-song-03',
+    'fav-song-04',
+    'fav-song-05',
+    'track-prayer-1',
+    'track-prayer-2',
+    'track-prayer-3',
+  ]);
 
   const handleAttachFile = (track: AudioTrackRecord, event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -163,9 +180,7 @@ export function WorshipRoomPage() {
             <HeartIcon size={15} filled={fav} />
           </button>
 
-          {track.id !== 'track-prayer-1' &&
-          track.id !== 'track-prayer-2' &&
-          track.id !== 'track-prayer-3' ? (
+          {!PROTECTED_TRACK_IDS.has(track.id) ? (
             <button
               type="button"
               className={styles.iconBtn}
@@ -188,7 +203,7 @@ export function WorshipRoomPage() {
         <PageHeader
           eyebrow="Central Sanctuary Audio"
           title="Worship Room"
-          description="One unified player across the entire site — no overlapping audio, no autoplay before you press play. Attach your real worship tracks and the three prayer recordings below."
+          description="One unified player across the entire site — no overlapping audio, no autoplay before you press play. Drop MP3s into public/media/audio/ or attach files locally below. (Files are not yet uploaded to the repository.)"
           accent="rose"
           action={
             <button
@@ -237,27 +252,27 @@ export function WorshipRoomPage() {
           </button>
         </div>
 
-        {/* Three dedicated prayer audio recordings */}
+        {/* Four Apostle Ji Live Prayer & Worship recordings */}
         <section className={styles.section} aria-labelledby="prayer-recordings-heading">
           <h2 id="prayer-recordings-heading" className={styles.sectionTitle}>
-            Three Prayer Audio Recordings
+            Apostle Ji — Live Prayer & Worship (4 Recordings)
           </h2>
-          {prayerRecordings.length === 0 ? (
-            <p className={styles.empty}>No favorite prayer recordings selected yet.</p>
+          {apostleLiveRecordings.length === 0 ? (
+            <p className={styles.empty}>No favourite live prayer recordings selected yet.</p>
           ) : (
-            <ul className={styles.trackList}>{prayerRecordings.map(renderTrackCard)}</ul>
+            <ul className={styles.trackList}>{apostleLiveRecordings.map(renderTrackCard)}</ul>
           )}
         </section>
 
-        {/* Worship songs */}
+        {/* Five Favourite Songs */}
         <section className={styles.section} aria-labelledby="worship-songs-heading">
           <h2 id="worship-songs-heading" className={styles.sectionTitle}>
-            Worship Songs & Instrumental Tracks
+            Favourite Songs (5 Slots)
           </h2>
-          {worshipTracks.length === 0 ? (
-            <p className={styles.empty}>No worship tracks match this filter yet.</p>
+          {favouriteSongTracks.length === 0 ? (
+            <p className={styles.empty}>No favourite songs match this filter yet.</p>
           ) : (
-            <ul className={styles.trackList}>{worshipTracks.map(renderTrackCard)}</ul>
+            <ul className={styles.trackList}>{favouriteSongTracks.map(renderTrackCard)}</ul>
           )}
         </section>
 
