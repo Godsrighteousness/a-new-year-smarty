@@ -2,9 +2,11 @@
    Media Catalog — GitHub Pages Static Audio Asset Mapping
    Keep reader-facing labels warm and clean. Once an MP3 file is added under
    public/media/audio/<group>/, set `audioPath` to `./media/audio/...`.
+   NOTE: Zero .mp3 files are currently present on disk, so all slots stay at
+   `audioPath: null` to avoid broken-file playback errors.
    ========================================================================== */
 
-import type { AudioTrackKind } from '../types/sanctuary';
+import type { AudioTrackKind, SongMood } from '../types/sanctuary';
 
 export interface MediaCatalogEntry {
   id: string;
@@ -12,10 +14,18 @@ export interface MediaCatalogEntry {
   displayTitle: string;
   category: 'Favourite Songs' | 'Apostle Ji Live Prayer & Worship';
   kind: AudioTrackKind;
+  mood?: SongMood;
   artistOrSpeaker: string;
   audioPath: string | null;
   notes: string;
 }
+
+export const SONG_MOODS: readonly SongMood[] = [
+  'Peaceful',
+  'Worship',
+  'Encouraging',
+  'Night Rest',
+] as const;
 
 export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
   {
@@ -24,7 +34,8 @@ export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
     displayTitle: 'Favourite Song I — Quiet Dawn',
     category: 'Favourite Songs',
     kind: 'worship',
-    artistOrSpeaker: 'Curated Worship Selection · 1 of 5',
+    mood: 'Peaceful',
+    artistOrSpeaker: 'Curated Worship Selection · 1 of 8',
     audioPath: null,
     notes: 'Audio coming soon — attach a local file to preview.',
   },
@@ -34,7 +45,8 @@ export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
     displayTitle: 'Favourite Song II — Grace & Stillness',
     category: 'Favourite Songs',
     kind: 'worship',
-    artistOrSpeaker: 'Curated Worship Selection · 2 of 5',
+    mood: 'Peaceful',
+    artistOrSpeaker: 'Curated Worship Selection · 2 of 8',
     audioPath: null,
     notes: 'Audio coming soon — attach a local file to preview.',
   },
@@ -44,7 +56,8 @@ export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
     displayTitle: 'Favourite Song III — Steady Anchor',
     category: 'Favourite Songs',
     kind: 'worship',
-    artistOrSpeaker: 'Curated Worship Selection · 3 of 5',
+    mood: 'Encouraging',
+    artistOrSpeaker: 'Curated Worship Selection · 3 of 8',
     audioPath: null,
     notes: 'Audio coming soon — attach a local file to preview.',
   },
@@ -54,7 +67,8 @@ export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
     displayTitle: 'Favourite Song IV — Evening Peace',
     category: 'Favourite Songs',
     kind: 'worship',
-    artistOrSpeaker: 'Curated Worship Selection · 4 of 5',
+    mood: 'Night Rest',
+    artistOrSpeaker: 'Curated Worship Selection · 4 of 8',
     audioPath: null,
     notes: 'Audio coming soon — attach a local file to preview.',
   },
@@ -64,7 +78,41 @@ export const FAVOURITE_SONGS_CATALOG: readonly MediaCatalogEntry[] = [
     displayTitle: 'Favourite Song V — Thankful Heart',
     category: 'Favourite Songs',
     kind: 'worship',
-    artistOrSpeaker: 'Curated Worship Selection · 5 of 5',
+    mood: 'Worship',
+    artistOrSpeaker: 'Curated Worship Selection · 5 of 8',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
+  },
+  {
+    id: 'fav-song-06',
+    filename: '06.mp3',
+    displayTitle: 'Favourite Song VI — Near to the Father',
+    category: 'Favourite Songs',
+    kind: 'worship',
+    mood: 'Worship',
+    artistOrSpeaker: 'Curated Worship Selection · 6 of 8',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
+  },
+  {
+    id: 'fav-song-07',
+    filename: '07.mp3',
+    displayTitle: 'Favourite Song VII — Strength for Today',
+    category: 'Favourite Songs',
+    kind: 'worship',
+    mood: 'Encouraging',
+    artistOrSpeaker: 'Curated Worship Selection · 7 of 8',
+    audioPath: null,
+    notes: 'Audio coming soon — attach a local file to preview.',
+  },
+  {
+    id: 'fav-song-08',
+    filename: '08.mp3',
+    displayTitle: 'Favourite Song VIII — Rest Under His Wings',
+    category: 'Favourite Songs',
+    kind: 'worship',
+    mood: 'Night Rest',
+    artistOrSpeaker: 'Curated Worship Selection · 8 of 8',
     audioPath: null,
     notes: 'Audio coming soon — attach a local file to preview.',
   },
@@ -129,7 +177,7 @@ export const MEDIA_LIBRARY_GUIDE: readonly MediaFolderGuide[] = [
   {
     folder: 'public/media/audio/favourite-songs/',
     publicBase: './media/audio/favourite-songs/',
-    purpose: 'Five favourite worship & personal songs (01.mp3–05.mp3).',
+    purpose: 'Eight mood-tagged favourite worship & personal songs (01.mp3–08.mp3).',
     examples: './media/audio/favourite-songs/01.mp3',
   },
   {

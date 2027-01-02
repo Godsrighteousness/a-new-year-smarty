@@ -16,6 +16,7 @@ interface AudioControllerValue {
   activeSourceKind: 'none' | 'track' | 'ambient';
   isPlaying: boolean;
   isAmbientOn: boolean;
+  isShuffleOn: boolean;
   currentTime: number;
   duration: number;
   volume: number;
@@ -23,6 +24,8 @@ interface AudioControllerValue {
   attachLocalFile: (trackId: string, file: File) => string;
   getResolvedUrl: (track: AudioTrackRecord) => string | null;
   playTrack: (track: AudioTrackRecord, playlist?: readonly AudioTrackRecord[]) => void;
+  playRandomTrack: (tracks: readonly AudioTrackRecord[]) => boolean;
+  toggleShuffle: () => void;
   togglePlayPause: () => void;
   stopAll: () => void;
   seek: (seconds: number) => void;
@@ -58,6 +61,8 @@ export function AudioControllerProvider({ children }: { children: ReactNode }) {
   const [activeSourceKind, setActiveSourceKind] = useState<'none' | 'track' | 'ambient'>('none');
   const [isPlaying, setIsPlaying] = useState(false);
   const [isAmbientOn, setIsAmbientOn] = useState(false);
+  const [isShuffleOn, setIsShuffleOn] = useState(false);
+  const isShuffleRef = useRef(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolumeState] = useState(0.68);
@@ -73,7 +78,36 @@ export function AudioControllerProvider({ children }: { children: ReactNode }) {
 
     const onTimeUpdate = () => setCurrentTime(audio.currentTime || 0);
     const onDuration = () => setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
-    const onEnded = () => setIsPlaying(false);
+    const onEnded = () => {
+      if (isShuffleRef.current) {
+        const playable = playlistRef.current.filter((t) =>
+          Boolean(localUrlsRef.current.get(t.id) ?? t.sourceUrl),
+        );
+        if (playable.length > 0) {
+          const candidates =
+            playable.length > 1
+              ? playable.filter((t) => t.id !== activeTrackRef.current?.id)
+              : playable;
+          const pick = candidates[Math.floor(Math.random() * candidates.length)] ?? playable[0];
+          const nextUrl = pick ? (localUrlsRef.current.get(pick.id) ?? pick.sourceUrl ?? null) : null;
+          if (pick && nextUrl) {
+            activeTrackRef.current = pick;
+            setActiveTrackId(pick.id);
+            setActiveTrackTitle(pick.title);
+            setActiveSourceKind('track');
+            setCurrentTime(0);
+            setDuration(0);
+            audio.src = nextUrl;
+            void audio.play().then(
+              () => setIsPlaying(true),
+              () => setIsPlaying(false),
+            );
+            return;
+          }
+        }
+      }
+      setIsPlaying(false);
+    };
     const onError = () => {
       setIsPlaying(false);
       setErrorMessage('Could not play this audio source. Try attaching a local MP3/WAV/M4A file or checking the URL.');
@@ -321,11 +355,47 @@ export function AudioControllerProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const toggleShuffle = useCallback(() => {
+    setIsShuffleOn((prev) => {
+      const next = !prev;
+      isShuffleRef.current = next;
+      return next;
+    });
+  }, []);
+
+  const playRandomTrack = useCallback(
+    (tracks: readonly AudioTrackRecord[]): boolean => {
+      const playable = tracks.filter((t) => Boolean(getResolvedUrl(t)));
+      if (playable.length === 0) {
+        return false;
+      }
+      const candidates =
+        playable.length > 1
+          ? playable.filter((t) => t.id !== activeTrackRef.current?.id)
+          : playable;
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)] ?? playable[0];
+      if (!chosen) {
+        return false;
+      }
+      playTrack(chosen, tracks);
+      return true;
+    },
+    [getResolvedUrl, playTrack],
+  );
+
   const skipOffset = useCallback(
     (offset: number) => {
       const playable = playlistRef.current.filter((t) => Boolean(getResolvedUrl(t)));
       if (playable.length === 0) {
         return;
+      }
+      if (isShuffleRef.current && playable.length > 1) {
+        const candidates = playable.filter((t) => t.id !== activeTrackId);
+        const randomTrack = candidates[Math.floor(Math.random() * candidates.length)];
+        if (randomTrack) {
+          playTrack(randomTrack, playlistRef.current);
+          return;
+        }
       }
       const currentIdx = playable.findIndex((t) => t.id === activeTrackId);
       const nextIdx =
@@ -351,6 +421,7 @@ export function AudioControllerProvider({ children }: { children: ReactNode }) {
       activeSourceKind,
       isPlaying,
       isAmbientOn,
+      isShuffleOn,
       currentTime,
       duration,
       volume,
@@ -358,6 +429,8 @@ export function AudioControllerProvider({ children }: { children: ReactNode }) {
       attachLocalFile,
       getResolvedUrl,
       playTrack,
+      playRandomTrack,
+      toggleShuffle,
       togglePlayPause,
       stopAll,
       seek,
@@ -373,6 +446,7 @@ export function AudioControllerProvider({ children }: { children: ReactNode }) {
       activeSourceKind,
       isPlaying,
       isAmbientOn,
+      isShuffleOn,
       currentTime,
       duration,
       volume,
@@ -380,6 +454,8 @@ export function AudioControllerProvider({ children }: { children: ReactNode }) {
       attachLocalFile,
       getResolvedUrl,
       playTrack,
+      playRandomTrack,
+      toggleShuffle,
       togglePlayPause,
       stopAll,
       seek,

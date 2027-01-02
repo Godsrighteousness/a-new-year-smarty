@@ -10,6 +10,7 @@ import { PRAYER_JAR_ENTRIES } from '../../data/prayerJarData';
 import { QUIET_ROOM_DEVOTIONALS } from '../../data/quietRoomData';
 import { GOSPEL_FOUNDATIONS, THIRTY_DAYS_DEVOTIONAL } from '../../data/rootedData';
 import { TRUTH_PAIRS } from '../../data/truthSetsFreeData';
+import { VERIFIED_SERMONS } from '../../data/verifiedSermons';
 import type { RouteId, SearchResultItem } from '../../types/sanctuary';
 import { CloseIcon, SearchIcon } from '../Icons/SanctuaryIcons';
 import styles from './SearchModal.module.css';
@@ -43,8 +44,8 @@ export function SearchModal({ isOpen, onClose, onNavigate }: SearchModalProps) {
     };
   }, [isOpen, onClose]);
 
-  const index = useMemo<SearchResultItem[]>(() => {
-    const items: SearchResultItem[] = [];
+  const index = useMemo<Array<SearchResultItem & { searchText?: string }>>(() => {
+    const items: Array<SearchResultItem & { searchText?: string }> = [];
 
     for (const letter of state.letters) {
       items.push({
@@ -154,6 +155,42 @@ export function SearchModal({ isOpen, onClose, onNavigate }: SearchModalProps) {
         snippet: `${d.scriptureReference} — ${d.reflection}`,
       });
     }
+    for (const vs of VERIFIED_SERMONS) {
+      const speakerBadge = vs.speaker.isGuestSpeaker
+        ? 'Guest Speaker · Stan (at ASM)'
+        : vs.speaker.name;
+      const allRefs = [
+        ...vs.scriptures.explicitlyMentioned,
+        ...vs.scriptures.suggestedCrossReferences,
+      ];
+      const takeawayText = vs.keyTakeaways.map((t) => `${t.title} ${t.summary}`).join(' ');
+      const clipText = vs.clips.map((c) => `${c.title} ${c.keyTeaching} ${c.description}`).join(' ');
+      items.push({
+        id: `vs-${vs.id}`,
+        routeId: 'sermons',
+        moduleLabel: vs.speaker.isGuestSpeaker
+          ? `Sermon Library · Guest (${vs.editionType})`
+          : `Sermon Library · ${vs.editionType}`,
+        title: vs.title,
+        snippet: `${speakerBadge} · ${vs.scriptures.explicitlyMentioned.slice(0, 3).join(', ')} — ${vs.shortDescription.slice(0, 72)}`,
+        searchText: [
+          vs.title,
+          vs.verifiedYouTubeTitle,
+          speakerBadge,
+          vs.speaker.name,
+          vs.editionType,
+          vs.centralMessage,
+          vs.mostImportantLesson,
+          vs.shortDescription,
+          ...vs.categories,
+          ...allRefs,
+          takeawayText,
+          clipText,
+        ]
+          .join(' ')
+          .toLowerCase(),
+      });
+    }
     for (const s of state.sermons) {
       items.push({
         id: `s-${s.id}`,
@@ -213,7 +250,8 @@ export function SearchModal({ isOpen, onClose, onNavigate }: SearchModalProps) {
         (item) =>
           item.title.toLowerCase().includes(trimmed) ||
           item.snippet.toLowerCase().includes(trimmed) ||
-          item.moduleLabel.toLowerCase().includes(trimmed),
+          item.moduleLabel.toLowerCase().includes(trimmed) ||
+          (item.searchText ? item.searchText.includes(trimmed) : false),
       )
       .slice(0, 24);
   }, [index, query]);

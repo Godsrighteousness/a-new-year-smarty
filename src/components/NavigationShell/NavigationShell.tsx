@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useAppData } from '../../context/AppDataContext';
+import { useAudioController } from '../../context/AudioControllerContext';
 import type { RouteDefinition, RouteId } from '../../types/sanctuary';
 import { NAV_GROUPS } from '../../utils/router';
 import {
@@ -8,6 +10,7 @@ import {
   RouteIcon,
   SearchIcon,
   SettingsIcon,
+  ShuffleIcon,
 } from '../Icons/SanctuaryIcons';
 import { StarGlyph } from '../StarGlyph/StarGlyph';
 import styles from './NavigationShell.module.css';
@@ -32,7 +35,20 @@ export function NavigationShell({
   brandTitle,
 }: NavigationShellProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { state } = useAppData();
+  const { playRandomTrack } = useAudioController();
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const handleQuickRandomWorship = (closeDrawer = false) => {
+    const worshipTracks = state.tracks.filter((t) => t.kind === 'worship');
+    const started = playRandomTrack(worshipTracks.length > 0 ? worshipTracks : state.tracks);
+    if (!started) {
+      onNavigate('worship');
+    }
+    if (closeDrawer) {
+      setDrawerOpen(false);
+    }
+  };
 
   useEffect(() => {
     const onHashChange = () => setDrawerOpen(false);
@@ -147,6 +163,15 @@ export function NavigationShell({
           <div className={styles.sidebarFooter}>
             <button
               type="button"
+              className={styles.quickWorshipBtn}
+              onClick={() => handleQuickRandomWorship(false)}
+              aria-label="Play random worship song or open Worship Room"
+            >
+              <ShuffleIcon size={13} />
+              <span>Random Worship</span>
+            </button>
+            <button
+              type="button"
               className={styles.settingsBtn}
               onClick={onOpenSettings}
               aria-label="Open settings and backup"
@@ -244,6 +269,15 @@ export function NavigationShell({
               <div className={styles.drawerScroll}>{renderGroupedLinks('drawer')}</div>
 
               <div className={styles.sidebarFooter}>
+                <button
+                  type="button"
+                  className={styles.quickWorshipBtn}
+                  onClick={() => handleQuickRandomWorship(true)}
+                  aria-label="Play random worship song or open Worship Room"
+                >
+                  <ShuffleIcon size={13} />
+                  <span>Random Worship</span>
+                </button>
                 <button
                   type="button"
                   className={styles.settingsBtn}

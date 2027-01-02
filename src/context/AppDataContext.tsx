@@ -262,22 +262,34 @@ function ensureCatalogTracks(existing: AudioTrackRecord[]): AudioTrackRecord[] {
     .filter((t) => !(LEGACY_EMPTY_TRACK_IDS.has(t.id) && !t.sourceUrl && !t.sourceName))
     .map((t) => {
       const cat = catalogById.get(t.id);
-      if (
-        cat &&
+      if (!cat) {
+        return t;
+      }
+      const isUntouchedLegacyPlaceholder =
         t.sourceName === null &&
         typeof t.durationHint === 'string' &&
-        t.durationHint.includes('Awaiting upload')
-      ) {
-        return {
-          ...t,
-          artistOrLabel: cat.artistOrLabel,
-          durationHint: cat.durationHint,
-          sourceUrl: null,
-          notes: cat.notes,
-          isStaticAssetExpected: false,
-        };
-      }
-      return t;
+        t.durationHint.includes('Awaiting upload');
+      const isUntouchedCountLabel =
+        t.sourceUrl === null &&
+        t.sourceName === null &&
+        typeof t.artistOrLabel === 'string' &&
+        t.artistOrLabel.includes('of 5');
+
+      return {
+        ...t,
+        mood: t.mood ?? cat.mood,
+        ...(isUntouchedLegacyPlaceholder
+          ? {
+              artistOrLabel: cat.artistOrLabel,
+              durationHint: cat.durationHint,
+              sourceUrl: null,
+              notes: cat.notes,
+              isStaticAssetExpected: false,
+            }
+          : isUntouchedCountLabel
+            ? { artistOrLabel: cat.artistOrLabel }
+            : {}),
+      };
     });
   const existingIds = new Set(cleaned.map((t) => t.id));
   const merged = [...cleaned];

@@ -86,3 +86,28 @@ export function buildYouTubeEmbedUrl(
 
   return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
 }
+
+export function buildYouTubeClipEmbedUrl(
+  videoId: string,
+  startSeconds?: number,
+  endSeconds?: number,
+): string | null {
+  const cleanId = videoId.trim();
+  if (!YOUTUBE_ID_PATTERN.test(cleanId)) {
+    return null;
+  }
+
+  const params = new URLSearchParams({ rel: '0', modestbranding: '1' });
+  if (typeof startSeconds === 'number' && Number.isFinite(startSeconds) && startSeconds >= 0) {
+    params.set('start', String(Math.floor(startSeconds)));
+  }
+  if (
+    typeof endSeconds === 'number' &&
+    Number.isFinite(endSeconds) &&
+    (typeof startSeconds !== 'number' || endSeconds > startSeconds)
+  ) {
+    params.set('end', String(Math.floor(endSeconds)));
+  }
+
+  return `https://www.youtube-nocookie.com/embed/${cleanId}?${params.toString()}`;
+}

@@ -230,6 +230,32 @@
 .sidebarFooter {
   padding-top: var(--space-3);
   border-top: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.quickWorshipBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.05rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-forest-border);
+  background: linear-gradient(135deg, rgba(38, 61, 52, 0.34) 0%, rgba(214, 188, 131, 0.1) 100%);
+  color: var(--color-sage);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quickWorshipBtn:hover {
+    border-color: var(--color-gold-border);
+    color: var(--color-gold-bright);
+  }
 }
 
 .settingsBtn {

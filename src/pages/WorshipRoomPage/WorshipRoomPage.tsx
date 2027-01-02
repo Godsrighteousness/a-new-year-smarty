@@ -6,6 +6,7 @@ import {
   PauseIcon,
   PlayIcon,
   PlusIcon,
+  ShuffleIcon,
   TrashIcon,
   UploadIcon,
   VolumeIcon,
@@ -13,7 +14,8 @@ import {
 import { PageHeader } from '../../components/PageHeader/PageHeader';
 import { useAppData } from '../../context/AppDataContext';
 import { useAudioController } from '../../context/AudioControllerContext';
-import type { AudioTrackKind, AudioTrackRecord } from '../../types/sanctuary';
+import { SONG_MOODS } from '../../data/mediaCatalog';
+import type { AudioTrackKind, AudioTrackRecord, SongMood } from '../../types/sanctuary';
 import styles from './WorshipRoomPage.module.css';
 
 function formatClock(sec: number): string {
@@ -24,6 +26,24 @@ function formatClock(sec: number): string {
   const s = Math.floor(sec % 60);
   return `${m}:${String(s).padStart(2, '0')}`;
 }
+
+const PROTECTED_TRACK_IDS = new Set([
+  'apostle-prayer-01',
+  'apostle-prayer-02',
+  'apostle-prayer-03',
+  'apostle-prayer-04',
+  'fav-song-01',
+  'fav-song-02',
+  'fav-song-03',
+  'fav-song-04',
+  'fav-song-05',
+  'fav-song-06',
+  'fav-song-07',
+  'fav-song-08',
+  'track-prayer-1',
+  'track-prayer-2',
+  'track-prayer-3',
+]);
 
 export function WorshipRoomPage() {
   const { state, addTrack, updateTrack, deleteTrack, toggleFavoriteTrack } = useAppData();
@@ -39,6 +59,7 @@ export function WorshipRoomPage() {
     attachLocalFile,
     getResolvedUrl,
     playTrack,
+    playRandomTrack,
     seek,
     setVolume,
     toggleAmbientTone,
@@ -46,9 +67,12 @@ export function WorshipRoomPage() {
   } = useAudioController();
 
   const [filterFavs, setFilterFavs] = useState(false);
+  const [moodFilter, setMoodFilter] = useState<'All' | SongMood>('All');
+  const [randomNotice, setRandomNotice] = useState<string | null>(null);
   const [newTitle, setNewTitle] = useState('');
   const [newLabel, setNewLabel] = useState('');
   const [newKind, setNewKind] = useState<AudioTrackKind>('worship');
+  const [newMood, setNewMood] = useState<SongMood>('Peaceful');
   const [newUrl, setNewUrl] = useState('');
   const attachRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
@@ -59,22 +83,26 @@ export function WorshipRoomPage() {
   const apostleLiveRecordings = visibleTracks.filter(
     (t) => t.kind === 'prayer-recording',
   );
-  const favouriteSongTracks = visibleTracks.filter((t) => t.kind === 'worship');
+  const allFavouriteSongs = visibleTracks.filter((t) => t.kind === 'worship');
+  const favouriteSongTracks =
+    moodFilter === 'All'
+      ? allFavouriteSongs
+      : allFavouriteSongs.filter((t) => t.mood === moodFilter);
 
-  const PROTECTED_TRACK_IDS = new Set([
-    'apostle-prayer-01',
-    'apostle-prayer-02',
-    'apostle-prayer-03',
-    'apostle-prayer-04',
-    'fav-song-01',
-    'fav-song-02',
-    'fav-song-03',
-    'fav-song-04',
-    'fav-song-05',
-    'track-prayer-1',
-    'track-prayer-2',
-    'track-prayer-3',
-  ]);
+  const handlePlayRandom = () => {
+    const pool = favouriteSongTracks.length > 0 ? favouriteSongTracks : allFavouriteSongs;
+    const started = playRandomTrack(pool);
+    if (!started) {
+      const anyStarted = playRandomTrack(state.tracks);
+      if (!anyStarted) {
+        setRandomNotice(
+          'No worship audio files are attached yet. Attach a local MP3/WAV/M4A file to any slot below, or enjoy the Gentle Sanctuary Tone.',
+        );
+        return;
+      }
+    }
+    setRandomNotice(null);
+  };
 
   const handleAttachFile = (track: AudioTrackRecord, event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -87,6 +115,7 @@ export function WorshipRoomPage() {
       sourceName: file.name,
       durationHint: 'Local file attached (this session)',
     });
+    setRandomNotice(null);
     event.target.value = '';
   };
 
@@ -99,6 +128,7 @@ export function WorshipRoomPage() {
       title: newTitle.trim(),
       artistOrLabel: newLabel.trim() || (newKind === 'prayer-recording' ? 'Prayer Recording' : 'Worship Song'),
       kind: newKind,
+      mood: newKind === 'worship' ? newMood : undefined,
       durationHint: newUrl.trim() ? 'Direct URL' : 'Ready to attach',
       sourceUrl: newUrl.trim() || null,
       sourceName: newUrl.trim() ? 'Direct link' : null,
@@ -135,7 +165,12 @@ export function WorshipRoomPage() {
         </button>
 
         <div className={styles.trackMeta}>
-          <p className={styles.trackTitle}>{track.title}</p>
+          <div className={styles.trackTitleRow}>
+            <p className={styles.trackTitle}>{track.title}</p>
+            {track.mood ? (
+              <span className={styles.moodBadge}>{track.mood}</span>
+            ) : null}
+          </div>
           <p className={styles.trackSub}>
             {track.artistOrLabel} ·{' '}
             {track.sourceName
@@ -222,18 +257,28 @@ export function WorshipRoomPage() {
         <PageHeader
           eyebrow="Central Sanctuary Audio"
           title="Worship Room"
-          description="One unified player across the entire site — no overlapping audio, no autoplay before you press play. Enjoy the gentle sanctuary tone anytime, or attach a local audio file to preview a song or prayer recording."
+          description="One unified player across the entire site — no overlapping audio, no autoplay before you press play. Enjoy the gentle sanctuary tone anytime, filter songs by mood, or attach a local audio file to preview a song or prayer recording."
           accent="rose"
           action={
-            <button
-              type="button"
-              className={`${styles.ambientBtn} ${isAmbientOn ? styles.ambientOn : ''}`}
-              onClick={toggleAmbientTone}
-              aria-pressed={isAmbientOn}
-            >
-              <MusicIcon size={15} />
-              {isAmbientOn ? 'Stop Ambient Tone' : 'Play Gentle Sanctuary Tone'}
-            </button>
+            <div className={styles.headerActions}>
+              <button
+                type="button"
+                className={styles.randomBtn}
+                onClick={handlePlayRandom}
+              >
+                <ShuffleIcon size={14} />
+                Play Random Worship
+              </button>
+              <button
+                type="button"
+                className={`${styles.ambientBtn} ${isAmbientOn ? styles.ambientOn : ''}`}
+                onClick={toggleAmbientTone}
+                aria-pressed={isAmbientOn}
+              >
+                <MusicIcon size={15} />
+                {isAmbientOn ? 'Stop Ambient Tone' : 'Play Gentle Sanctuary Tone'}
+              </button>
+            </div>
           }
         />
 
@@ -246,7 +291,16 @@ export function WorshipRoomPage() {
           </div>
         ) : null}
 
-        <div className={styles.controlsBar}>
+        {randomNotice ? (
+          <div className={styles.noticeBanner} role="status" aria-live="polite">
+            <span>{randomNotice}</span>
+            <button type="button" onClick={() => setRandomNotice(null)} className={styles.dismissBtn}>
+              Close
+            </button>
+          </div>
+        ) : null}
+
+        <div className={`${styles.controlsBar} liquid-glass`}>
           <label className={styles.volumeRow}>
             <VolumeIcon size={16} />
             <span>Master Volume</span>
@@ -274,7 +328,7 @@ export function WorshipRoomPage() {
         {/* Four Apostle Ji Live Prayer & Worship recordings */}
         <section className={styles.section} aria-labelledby="prayer-recordings-heading">
           <h2 id="prayer-recordings-heading" className={styles.sectionTitle}>
-            Apostle Ji — Live Prayer & Worship (4 Recordings)
+            Apostle Ji — Live Prayer &amp; Worship (4 Recordings)
           </h2>
           {apostleLiveRecordings.length === 0 ? (
             <p className={styles.empty}>No favourite live prayer recordings selected yet.</p>
@@ -283,11 +337,28 @@ export function WorshipRoomPage() {
           )}
         </section>
 
-        {/* Five Favourite Songs */}
+        {/* Eight mood-tagged Favourite Songs */}
         <section className={styles.section} aria-labelledby="worship-songs-heading">
-          <h2 id="worship-songs-heading" className={styles.sectionTitle}>
-            Favourite Songs (5 Slots)
-          </h2>
+          <div className={styles.sectionHeader}>
+            <h2 id="worship-songs-heading" className={styles.sectionTitle}>
+              Favourite Songs (8 Slots)
+            </h2>
+            <div className={styles.moodFilters} role="tablist" aria-label="Filter songs by mood">
+              {(['All', ...SONG_MOODS] as const).map((mood) => (
+                <button
+                  key={mood}
+                  type="button"
+                  role="tab"
+                  aria-selected={moodFilter === mood}
+                  className={`${styles.moodPill} ${moodFilter === mood ? styles.moodPillActive : ''}`}
+                  onClick={() => setMoodFilter(mood)}
+                >
+                  {mood}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {favouriteSongTracks.length === 0 ? (
             <p className={styles.empty}>No favourite songs match this filter yet.</p>
           ) : (
@@ -296,7 +367,7 @@ export function WorshipRoomPage() {
         </section>
 
         {/* Add new track */}
-        <form className={styles.addForm} onSubmit={handleAddTrack}>
+        <form className={`${styles.addForm} liquid-glass`} onSubmit={handleAddTrack}>
           <h2 className={styles.formTitle}>Add a Track or Audio Link</h2>
           <div className={styles.formGrid}>
             <input
@@ -325,6 +396,20 @@ export function WorshipRoomPage() {
               <option value="worship">Worship Song</option>
               <option value="prayer-recording">Prayer Recording</option>
             </select>
+            {newKind === 'worship' ? (
+              <select
+                value={newMood}
+                onChange={(e) => setNewMood(e.target.value as SongMood)}
+                className={styles.input}
+                aria-label="Song mood"
+              >
+                {SONG_MOODS.map((mood) => (
+                  <option key={mood} value={mood}>
+                    Mood: {mood}
+                  </option>
+                ))}
+              </select>
+            ) : null}
             <input
               type="url"
               placeholder="Optional direct MP3/WAV URL (https://…)"

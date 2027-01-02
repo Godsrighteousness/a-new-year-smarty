@@ -103,6 +103,11 @@
   }
 }
 
+.shuffleActive {
+  color: var(--color-gold-bright);
+  background-color: var(--color-gold-soft);
+}
+
 .playBtn {
   display: grid;
   place-items: center;

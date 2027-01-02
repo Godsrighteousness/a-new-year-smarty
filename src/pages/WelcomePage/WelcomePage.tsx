@@ -10,6 +10,7 @@ import { HeroStar } from '../../components/HeroStar/HeroStar';
 import { NightSky } from '../../components/NightSky/NightSky';
 import { ScriptureCard } from '../../components/ScriptureCard/ScriptureCard';
 import { SignatureSunflower } from '../../components/SignatureSunflower/SignatureSunflower';
+import { SignatureTulip } from '../../components/SignatureTulip/SignatureTulip';
 import styles from './WelcomePage.module.css';
 
 interface WelcomePageProps {
@@ -159,7 +160,7 @@ export function WelcomePage({ onNavigate }: WelcomePageProps) {
             </button>
           </motion.div>
 
-          {/* Editorial showcase pairing the single signature sunflower with the daily note */}
+          {/* Editorial showcase pairing Sunflower & Tulip duet emblem with the daily note */}
           <motion.div
             className={styles.editorialShowcase}
             initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
@@ -168,9 +169,16 @@ export function WelcomePage({ onNavigate }: WelcomePageProps) {
           >
             <div className={styles.sunflowerFrame}>
               <div className={styles.sunflowerRing}>
-                <SignatureSunflower size={172} />
+                <div className={styles.blossomDuet}>
+                  <div className={styles.duetSunflower}>
+                    <SignatureSunflower size={136} />
+                  </div>
+                  <div className={styles.duetTulip}>
+                    <SignatureTulip size={102} tilt={7} />
+                  </div>
+                </div>
               </div>
-              <p className={styles.sunflowerCaption}>Growing gently toward the Light</p>
+              <p className={styles.sunflowerCaption}>Sunflower &amp; Tulip · Growing toward the Light</p>
               <p className={styles.sunflowerVerse}>Colossians 2:6–7 · Rooted &amp; built up in Him</p>
             </div>
 

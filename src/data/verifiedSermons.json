@@ -1,0 +1,757 @@
+{
+  "libraryMetadata": {
+    "schemaVersion": "1.0.0",
+    "lastUpdated": "2027-01-02",
+    "totalSermons": 4,
+    "primaryMinistry": "Ankit Sajwan Ministries",
+    "sourceChannel": "ASM Word Summary",
+    "editorialNotes": [
+      "All four entries are analyzed from verified edited summary uploads on ASM Word Summary, not full live streams.",
+      "Sermon #3 ('Locked In or Cooked?') is explicitly flagged as a guest speaker message (Stan; full name NOT VERIFIED) and must not be attributed to Apostle Ankit Sajwan.",
+      "All closing prayers are original devotional prayers written for this library, not the speakers' words.",
+      "Suggested cross-references are strictly separated from Scriptures explicitly mentioned or directly alluded to in each sermon."
+    ]
+  },
+  "sermons": [
+    {
+      "id": "asm-2026-10-18-value-gods-word",
+      "slug": "when-you-value-gods-word-your-life-changes",
+      "title": "When You Value God’s Word, Your Life Changes",
+      "verifiedYouTubeTitle": "52 Min Summary | When You Value God’s Word, Your Life Changes | @AnkitSajwanMinistries 18th Oct",
+      "editionType": "52-Minute Summary",
+      "channel": "ASM Word Summary",
+      "publishDate": "2026-10-21",
+      "serviceDateNote": "18th Oct (per video title)",
+      "duration": "00:53:56",
+      "speaker": {
+        "name": "Apostle Ankit Sajwan",
+        "isApostleAnkitSajwan": true,
+        "isGuestSpeaker": false,
+        "verificationStatus": "VERIFIED",
+        "attributionNote": "Primary speaker verified from video metadata and transcript."
+      },
+      "links": {
+        "youtubeUrl": "https://www.youtube.com/watch?v=3cl2zLJb_xg",
+        "videoId": "3cl2zLJb_xg",
+        "embedBaseUrl": "https://www.youtube.com/embed/3cl2zLJb_xg",
+        "fullLiveStreamUrlNotAnalyzed": "https://www.youtube.com/live/PwsiVVYSu7o?si=40nIOAECK9DIQ_Oa"
+      },
+      "categories": [
+        "Identity in Christ",
+        "Spiritual Growth",
+        "Meditating on Scripture"
+      ],
+      "shortDescription": "A rich, grounding message exploring what it means to move beyond shallow religious familiarity and let God’s Word deeply reshape your identity, peace, and daily walk as His beloved child.",
+      "centralMessage": "You were redeemed not merely to wait for heaven, but to know the Father’s love, grow into Christlike maturity, and let His living Word rewrite the inner scripts of your heart.",
+      "mostImportantLesson": "Real spiritual transformation happens when God’s Word moves from distant familiarity to deeply meditated reality in the heart—shifting how you see God, yourself, and every trial.",
+      "verifiedShortQuotation": {
+        "text": "read the Bible to eat the Bible",
+        "timestamp": "00:30:44",
+        "startSeconds": 1844,
+        "wordCount": 7,
+        "speaker": "Apostle Ankit Sajwan",
+        "isDirectQuote": true
+      },
+      "keyTakeaways": [
+        {
+          "title": "The Cross Restores Your Identity and Purpose",
+          "summary": "Through Christ’s finished work, you receive full standing as God’s child and are called to reflect His character in everyday life."
+        },
+        {
+          "title": "Beholding God’s Love Changes How You Fight Sin",
+          "summary": "Fixing your heart on who you are in Christ—rather than living under constant shame—breaks the pull of old habits."
+        },
+        {
+          "title": "Move From Skimming to Digesting Scripture",
+          "summary": "Carrying or rushing through the Bible isn’t enough; meditating on God’s Word nourishes your mind, steadies emotions, and guards you from quick offense."
+        },
+        {
+          "title": "Stillness and Focus Build Spiritual Maturity",
+          "summary": "Anchoring yourself in Scripture and stepping away from constant busyness guards against double-mindedness and helps you hear God clearly."
+        },
+        {
+          "title": "Abiding in the Word Replaces Striving with Grace",
+          "summary": "When God’s Word takes root in your heart, it aligns your desires with His will and anchors your security in His faithful provision."
+        }
+      ],
+      "heartTouchingMoments": [
+        {
+          "title": "From Feeling Inadequate to Having a Rewritten Inner Script",
+          "startTime": "00:28:45",
+          "startSeconds": 1725,
+          "summary": "Apostle Ji shared growing up feeling small, ignored, and trapped in low self-esteem until daily Scripture meditation gradually replaced that narrative with genuine inner assurance rather than fake positivity.",
+          "reflectionQuestion": "What painful old script about my worth do I need to hand over to God’s Word today?"
+        },
+        {
+          "title": "Choosing Trust Over Bitterness When Everything Seems Lost",
+          "startTime": "00:45:46",
+          "startSeconds": 2746,
+          "summary": "Recounting months of unpaid call-center wages and an employer’s sudden bankruptcy announcement, he held onto God as his exceedingly great reward instead of joining bitter complaining—and received all three months of salary the next day.",
+          "reflectionQuestion": "When someone lets me down financially or personally, how can I guard my heart from bitterness and look to God as my ultimate security?"
+        },
+        {
+          "title": "Supplied by Grace Without Anxious Striving",
+          "startTime": "00:52:44",
+          "startSeconds": 3164,
+          "summary": "Using the image of an unborn child nourished effortlessly in the womb through connection alone, he invited weary believers to lay down anxious striving and rest in the Father’s grace.",
+          "reflectionQuestion": "What burden am I trying to carry through anxious effort that God is inviting me to surrender into His grace?"
+        }
+      ],
+      "clips": [
+        {
+          "title": "The Cross: A Place of Great Exchange",
+          "startTime": "00:04:54",
+          "endTime": "00:07:31",
+          "startSeconds": 294,
+          "endSeconds": 451,
+          "duration": "00:02:37",
+          "embedUrl": "https://www.youtube.com/embed/3cl2zLJb_xg?start=294&end=451",
+          "keyTeaching": "Christ’s unique identity and our sonship",
+          "description": "Explains how Jesus represents the Father to humanity on earth and represents humanity before the Father in heaven.",
+          "relevantScriptures": [
+            "Galatians 3:26",
+            "Hebrews 1:3"
+          ]
+        },
+        {
+          "title": "Why You Must \"Behold\" the Father’s Love",
+          "startTime": "00:14:19",
+          "endTime": "00:18:33",
+          "startSeconds": 859,
+          "endSeconds": 1113,
+          "duration": "00:04:14",
+          "embedUrl": "https://www.youtube.com/embed/3cl2zLJb_xg?start=859&end=1113",
+          "keyTeaching": "Beholding Scripture and identity in Christ",
+          "description": "Shows why gazing steadily on the Father’s love breaks familiarity with Scripture and weakens the pull of sin.",
+          "relevantScriptures": [
+            "1 John 3:1-2",
+            "2 Corinthians 5:17"
+          ]
+        },
+        {
+          "title": "Don’t Just Read the Bible—Eat the Word",
+          "startTime": "00:30:44",
+          "endTime": "00:34:02",
+          "startSeconds": 1844,
+          "endSeconds": 2042,
+          "duration": "00:03:18",
+          "embedUrl": "https://www.youtube.com/embed/3cl2zLJb_xg?start=1844&end=2042",
+          "keyTeaching": "Internalizing Scripture for joy and stability",
+          "description": "Contrasts carrying or skimming the Bible with digesting God’s Word so it brings deep joy and makes you hard to offend.",
+          "relevantScriptures": [
+            "Jeremiah 15:16"
+          ]
+        },
+        {
+          "title": "God Is Your Exceedingly Great Reward",
+          "startTime": "00:45:46",
+          "endTime": "00:48:22",
+          "startSeconds": 2746,
+          "endSeconds": 2902,
+          "duration": "00:02:36",
+          "embedUrl": "https://www.youtube.com/embed/3cl2zLJb_xg?start=2746&end=2902",
+          "keyTeaching": "Faith in God’s Word during financial crisis",
+          "description": "Shares a personal testimony of trusting God’s Word amid unpaid wages and experiencing faithful provision.",
+          "relevantScriptures": [
+            "Genesis 15:1",
+            "Luke 8:11"
+          ]
+        }
+      ],
+      "scriptures": {
+        "explicitlyMentioned": [
+          "Galatians 3:26",
+          "Hebrews 1:3",
+          "Isaiah 55:8-11",
+          "1 Peter 1:23",
+          "1 John 3:1-2",
+          "Hebrews 6:12",
+          "Jeremiah 15:16",
+          "Proverbs 4:20-22",
+          "Psalm 119:130",
+          "Genesis 49:3-4",
+          "James 1:6-8",
+          "Psalm 46:10",
+          "Luke 8:11",
+          "Ephesians 1:3"
+        ],
+        "suggestedCrossReferences": [
+          "2 Corinthians 3:18",
+          "Colossians 3:16",
+          "1 John 1:8-9",
+          "Psalm 119:11",
+          "Matthew 6:31-33"
+        ]
+      },
+      "reflectionQuestions": [
+        "Which old belief about my worth or capability needs to be replaced by what God says in His Word?",
+        "What would change in my week if I spent fifteen unhurried minutes meditating on one passage instead of rushing through a checklist?",
+        "In what area of my life am I striving anxiously instead of trusting God as my faithful provider?"
+      ],
+      "practicalApplication": "Choose one anchor passage—such as 1 John 3:1–2 or Ephesians 1:3—and write it on a card or in your journal. Morning and evening for seven days, spend ten quiet, phone-free minutes reading it slowly aloud and praying through what it reveals about the Father’s love.",
+      "closingPrayer": {
+        "text": "Heavenly Father, thank You for loving me so deeply that You call me Your own child through Jesus Christ. Forgive me for the times I have treated Your Word casually or let old insecurities speak louder than Your truth. Quiet my hurried heart today. Teach me to slow down, treasure Your Scripture, and let Your Word take deep root within me until it shapes my thoughts, desires, and daily choices. Help me walk in steady grace, free from anxious striving, so my life reflects Your goodness to everyone around me. In Jesus’s name, Amen.",
+        "isOriginalPrayer": true,
+        "attributionNote": "Original closing prayer written for this devotional library—not Apostle Ankit Sajwan’s words."
+      },
+      "theologicalReviewNotes": [
+        "Vaccine remarks (00:34:18) and the anecdotal skin-infection healing (00:50:47) require medical balance; Proverbs 4:20-22 is wisdom poetry, not a prohibition on medical care, and the healing account is NOT VERIFIED.",
+        "Emphasizing saint-identity over sinner-identity is strongly Pauline, yet should stay balanced with ongoing humble confession (1 John 1:8-9).",
+        "Isaiah 55:10 is cited for wording actually located in Isaiah 55:8-9 and 55:11; 'training in heaven for billions of years' is personal reflection rather than explicit Scripture.",
+        "Treating every verse as a literal door into the spirit realm blends John 10:9 and Revelation 4:1 allegorically; Kathryn Kuhlman/Oral Roberts details are NOT VERIFIED."
+      ]
+    },
+    {
+      "id": "asm-2026-09-13-abide-in-crisis",
+      "slug": "how-to-abide-in-the-word-of-god-in-times-of-crisis",
+      "title": "How to Abide in the Word of God in Times of Crisis?",
+      "verifiedYouTubeTitle": "45 Min Summary | How to Abide in the Word of God in Times of Crisis? | @AnkitSajwanMinistries Sep 13",
+      "editionType": "45-Minute Summary",
+      "channel": "ASM Word Summary",
+      "publishDate": "2026-09-16",
+      "serviceDateNote": "Sep 13 (per video title)",
+      "duration": "00:46:56",
+      "speaker": {
+        "name": "Apostle Ankit Sajwan",
+        "isApostleAnkitSajwan": true,
+        "isGuestSpeaker": false,
+        "verificationStatus": "VERIFIED",
+        "attributionNote": "Primary speaker verified from video metadata and transcript."
+      },
+      "links": {
+        "youtubeUrl": "https://www.youtube.com/watch?v=6avsAL-zALQ",
+        "videoId": "6avsAL-zALQ",
+        "embedBaseUrl": "https://www.youtube.com/embed/6avsAL-zALQ",
+        "fullLiveStreamUrlNotAnalyzed": "https://www.youtube.com/live/2IRdXpIFD7U?si=a9RZN51jjMW8AY1c"
+      },
+      "categories": [
+        "Discipleship",
+        "Faith in Crisis",
+        "Wisdom & Daily Christian Living"
+      ],
+      "shortDescription": "A practical, clear-eyed guide to building unshakable spiritual roots before life’s storms arrive—combining Scripture meditation, guarding the heart, wise daily choices, and childlike trust in God.",
+      "centralMessage": "Crisis reveals what is already rooted in your heart; by moving from casual belief to daily discipleship in God’s Word, you gain spiritual clarity, wise discernment, and enduring peace.",
+      "mostImportantLesson": "You prepare for life’s crises long before they arrive—by guarding your heart, surrounding yourself with godly influences, making wise choices, and letting God’s Word move from your mind into your heart.",
+      "verifiedShortQuotation": {
+        "text": "sitting at the feet of jesus",
+        "timestamp": "00:23:46",
+        "startSeconds": 1426,
+        "wordCount": 6,
+        "speaker": "Apostle Ankit Sajwan",
+        "isDirectQuote": true
+      },
+      "keyTakeaways": [
+        {
+          "title": "Discipleship Brings the Freedom Salvation Begins",
+          "summary": "Believing in Jesus brings you into God’s family, while intentionally abiding in His Word frees your mind from lingering lies, guilt, and shame."
+        },
+        {
+          "title": "Prepare Your Heart in Peaceful Seasons",
+          "summary": "Guard what enters your eyes, ears, and thoughts now—because inner peace and resilience are built quietly long before crisis arrives."
+        },
+        {
+          "title": "Trust God’s Unseen Work Over Immediate Appearances",
+          "summary": "Just as roots shift beneath the soil before leaves change, God is often working faithfully behind the scenes while you wait."
+        },
+        {
+          "title": "Pair Fervent Prayer with Grounded Wisdom",
+          "summary": "Prayer does not replace wise decisions; abiding in Scripture equips you to recognize red flags, steward your health, and choose godly close friends."
+        },
+        {
+          "title": "Come to God’s Word with a Childlike Heart",
+          "summary": "Let Scripture move beyond head knowledge into lived relationship, welcoming the Holy Spirit to produce humility rather than intellectual pride."
+        }
+      ],
+      "heartTouchingMoments": [
+        {
+          "title": "Discovering What True Blessing Really Looks Like",
+          "startTime": "00:10:52",
+          "startSeconds": 652,
+          "summary": "Reflecting on youth suicide in wealthy, scenic Norway, he reminded listeners that life is lived from the inside out and that inner peace, loving family, and restful sleep are treasures wealth cannot buy.",
+          "reflectionQuestion": "What quiet, everyday blessings from God—like peace, rest, or supportive people—have I been overlooking while chasing bigger goals?"
+        },
+        {
+          "title": "Stepping Away from Destructive Friendships Out of Obedience",
+          "startTime": "00:36:14",
+          "startSeconds": 2174,
+          "summary": "He shared how obeying God to step back from close friends he considered brothers for life spared him from the drug-overdose deaths several of them later suffered.",
+          "reflectionQuestion": "Is God gently asking me to set healthier boundaries in a friendship so my faith and future are protected?"
+        },
+        {
+          "title": "Moving From Knowing About God’s Goodness to Experiencing It",
+          "startTime": "00:44:37",
+          "startSeconds": 2677,
+          "summary": "He contrasted repeating 'God is good' as a church cliché with coming to the Father like a little child to personally experience His warmth and goodness.",
+          "reflectionQuestion": "What familiar truth about God do I say easily with my lips that I want to experience more deeply in my heart this year?"
+        }
+      ],
+      "clips": [
+        {
+          "title": "Believer vs. Disciple: Walking in True Freedom",
+          "startTime": "00:03:14",
+          "endTime": "00:06:38",
+          "startSeconds": 194,
+          "endSeconds": 398,
+          "duration": "00:03:24",
+          "embedUrl": "https://www.youtube.com/embed/6avsAL-zALQ?start=194&end=398",
+          "keyTeaching": "Abiding in the Word for freedom and shalom",
+          "description": "Explains why salvation is the beginning and becoming a student of Jesus’s Word is what brings freedom from guilt and shame.",
+          "relevantScriptures": [
+            "John 8:31-32"
+          ]
+        },
+        {
+          "title": "Train in Peace So You Stand in Crisis",
+          "startTime": "00:07:29",
+          "endTime": "00:12:17",
+          "startSeconds": 449,
+          "endSeconds": 737,
+          "duration": "00:04:48",
+          "embedUrl": "https://www.youtube.com/embed/6avsAL-zALQ?start=449&end=737",
+          "keyTeaching": "Spiritual vigilance and guarding your heart",
+          "description": "Connects preparing your heart in peaceful seasons with guarding against modern deception and valuing true inner peace.",
+          "relevantScriptures": [
+            "1 Peter 5:8",
+            "Proverbs 4:23"
+          ]
+        },
+        {
+          "title": "Why Prayer Cannot Replace Wise Choices",
+          "startTime": "00:31:30",
+          "endTime": "00:35:11",
+          "startSeconds": 1890,
+          "endSeconds": 2111,
+          "duration": "00:03:41",
+          "embedUrl": "https://www.youtube.com/embed/6avsAL-zALQ?start=1890&end=2111",
+          "keyTeaching": "Biblical wisdom and daily stewardship",
+          "description": "Gives a clear, practical reminder that God’s Word empowers wise decisions in relationships, health, and everyday direction.",
+          "relevantScriptures": [
+            "Deuteronomy 30:19",
+            "Proverbs 4:7"
+          ]
+        },
+        {
+          "title": "Your Inner Circle and the Psalm 1 Life",
+          "startTime": "00:35:27",
+          "endTime": "00:38:04",
+          "startSeconds": 2127,
+          "endSeconds": 2284,
+          "duration": "00:02:37",
+          "embedUrl": "https://www.youtube.com/embed/6avsAL-zALQ?start=2127&end=2284",
+          "keyTeaching": "Godly companionship and delighting in Scripture",
+          "description": "Pairs a personal story of obedience with Psalm 1 to show how friendships and daily meditation shape a flourishing life.",
+          "relevantScriptures": [
+            "Psalm 1:1-4"
+          ]
+        }
+      ],
+      "scriptures": {
+        "explicitlyMentioned": [
+          "John 8:31-32",
+          "Galatians 2:20",
+          "1 Peter 5:8",
+          "Mark 11:12-14",
+          "Mark 11:20-23",
+          "James 1:23-25",
+          "Joshua 1:8",
+          "Psalm 1:1-4",
+          "Ephesians 1:3"
+        ],
+        "suggestedCrossReferences": [
+          "Luke 10:38-42",
+          "Mark 11:24-25",
+          "Philippians 4:8",
+          "Proverbs 13:20",
+          "Psalm 34:8"
+        ]
+      },
+      "reflectionQuestions": [
+        "Which daily habit—scrolling, rushing, or anxious self-talk—most easily crowds out quiet time in God’s Word?",
+        "What is one practical choice in my relationships, schedule, or health where I need to pair prayer with clear biblical wisdom?",
+        "Who are the closest voices shaping my thinking right now, and do they reflect the stability of Psalm 1?"
+      ],
+      "practicalApplication": "Read Psalm 1 slowly three times this week and journal honestly on two questions: what ungodly advice or media habit you need to step away from, and which single verse you will meditate on daily to stay rooted by living water.",
+      "closingPrayer": {
+        "text": "Loving Father, thank You for being my steady refuge in both peaceful days and unexpected storms. Teach me to be more than a casual hearer—make me a faithful disciple who delights in Your Word and guards my heart with wisdom. Give me clarity to make healthy, discerning choices, surround me with godly companions who point me toward Christ, and keep my heart humble and childlike before You. Anchor my roots deep in Your truth so that my life bears steady, lasting fruit in every season. In Jesus’s name, Amen.",
+        "isOriginalPrayer": true,
+        "attributionNote": "Original closing prayer written for this devotional library—not Apostle Ankit Sajwan’s words."
+      },
+      "theologicalReviewNotes": [
+        "The 3:1 'say vs. believe' count in Mark 11:23 is a devotional observation rather than an exegetical formula; read through Mark 11:24-25 for full context on prayer and forgiveness.",
+        "'Speaking soul' in Genesis 2:7 reflects the Aramaic Targum Onkelos paraphrase rather than the literal Hebrew ('living soul').",
+        "Exodus 24:16-18 states the cloud covered Mount Sinai for six days (not three) before God called Moses on the seventh day.",
+        "The phrase 'when we meditate we don't have to medicate' (00:43:07) needs pastoral care so believers never feel ashamed of needed medical treatment; the leukemia healing account (00:13:39) and Kenneth E. Hagin anecdote (00:44:52) are NOT VERIFIED.",
+        "Claiming the five-fold offices will end on earth to be replaced by the seven spirits of God (00:44:22) is a speculative prophetic interpretation rather than an explicit teaching of Ephesians 4."
+      ]
+    },
+    {
+      "id": "asm-guest-2026-08-30-locked-in-or-cooked",
+      "slug": "locked-in-or-cooked-guest-speaker-stan",
+      "title": "Locked In or Cooked?",
+      "verifiedYouTubeTitle": "50 Min Summary | LOCKED IN OR COOKED? - ENGLISH SERVICE | @AnkitSajwanMinistries 30th AUG 2026",
+      "editionType": "50-Minute Summary (English Service)",
+      "channel": "ASM Word Summary",
+      "publishDate": "2026-09-02",
+      "serviceDateNote": "30th Aug 2026 (per video title)",
+      "duration": "00:52:17",
+      "speaker": {
+        "name": "Stan (Guest Speaker — full name NOT VERIFIED)",
+        "isApostleAnkitSajwan": false,
+        "isGuestSpeaker": true,
+        "verificationStatus": "PARTIALLY VERIFIED (first name 'Stan' referenced at 00:19:20; full name NOT VERIFIED)",
+        "attributionNote": "GUEST SPEAKER at Ankit Sajwan Ministries — NOT preached by Apostle Ankit Sajwan. Honors Apostle Ankit Sajwan and Pastor Monica as spiritual father and mother of the house (00:04:29)."
+      },
+      "links": {
+        "youtubeUrl": "https://www.youtube.com/watch?v=e9mMM23Yq3s",
+        "videoId": "e9mMM23Yq3s",
+        "embedBaseUrl": "https://www.youtube.com/embed/e9mMM23Yq3s",
+        "fullLiveStreamUrlNotAnalyzed": "https://www.youtube.com/live/lZ1w6vY8laE?si=A-O7p-MHGjCwS5uV"
+      },
+      "categories": [
+        "Guest Speaker",
+        "Eternal Perspective",
+        "Obedience",
+        "Overcoming Fear & Anxiety"
+      ],
+      "shortDescription": "An energetic, candid message from 2 Corinthians 4:18 inviting young believers to look past temporary distractions and fear, trust the God who knew them before birth, and step courageously into everyday obedience.",
+      "centralMessage": "When your heart is anchored in God’s eternal Word and faithful presence, temporary pressures lose their power to distract or paralyze you.",
+      "mostImportantLesson": "Lasting courage and peace come from anchoring your heart in eternal truth, obeying God’s gentle nudges without waiting to feel fearless, and answering fear with Scripture and the Father’s constant presence.",
+      "verifiedShortQuotation": {
+        "text": "god is not time bound",
+        "timestamp": "00:29:02",
+        "startSeconds": 1742,
+        "wordCount": 5,
+        "speaker": "Stan (Guest Speaker)",
+        "isDirectQuote": true
+      },
+      "keyTakeaways": [
+        {
+          "title": "Guard What Captures Your Attention",
+          "summary": "Living for temporary validation, status, or toxic ties drains your peace; fixing your gaze on what is eternal steadies your soul."
+        },
+        {
+          "title": "God’s Strength Meets You in Obedience",
+          "summary": "You don’t have to feel fearless beforehand—grace and courage arrive as you say yes to God’s gentle promptings."
+        },
+        {
+          "title": "Your Life Is Held Outside Human Timelines",
+          "summary": "God knew you before you were formed (Psalm 139:16), and His faithfulness is never late."
+        },
+        {
+          "title": "Slow Down to Avoid Costly Haste",
+          "summary": "Humility and patience protect you from the mistakes that happen when eagerness for approval outruns wisdom."
+        },
+        {
+          "title": "Confront Both Spiritual and Everyday Fear with Truth",
+          "summary": "Hiding Scripture in your heart and resting in the Father’s love breaks paralyzing worry and helps you release learned anxious habits."
+        }
+      ],
+      "heartTouchingMoments": [
+        {
+          "title": "Reluctant Obedience Reaching a Stranger with God’s Love",
+          "startTime": "00:23:50",
+          "startSeconds": 1430,
+          "summary": "After hesitating throughout an entire flight, the speaker finally prayed simply for an asthmatic fellow passenger at the baggage belt—watching God’s love bring the man, named Muhammad, to tears.",
+          "reflectionQuestion": "Who outside my familiar circle might need a genuine, courageous expression of Christ’s kindness from me this week?"
+        },
+        {
+          "title": "Honesty About Public Failure and Mercy in the Dark",
+          "startTime": "00:35:43",
+          "startSeconds": 2143,
+          "summary": "He candidly admitted how chasing recognition caused a humiliating public mistake in 2019—and how, during crushing fear afterward, the Holy Spirit lovingly brought stored Scripture back to mind line by line.",
+          "reflectionQuestion": "After I make a humbling mistake, do I retreat into shame, or do I let the Holy Spirit draw me back into God’s truth and steady grace?"
+        },
+        {
+          "title": "Resting in God’s Nearness Instead of Looking Over Your Shoulder",
+          "startTime": "00:46:12",
+          "startSeconds": 2772,
+          "summary": "Sharing how he used to walk nervously glancing behind himself, he described reminding himself calmly of the Father’s love and constant presence until that anxious habit quietly faded.",
+          "reflectionQuestion": "What ordinary moment of quiet anxiety in my week can I meet by intentionally remembering that God is walking right beside me?"
+        }
+      ],
+      "clips": [
+        {
+          "title": "Eternal Focus vs. Temporary Distractions",
+          "startTime": "00:06:54",
+          "endTime": "00:11:42",
+          "startSeconds": 414,
+          "endSeconds": 702,
+          "duration": "00:04:48",
+          "embedUrl": "https://www.youtube.com/embed/e9mMM23Yq3s?start=414&end=702",
+          "keyTeaching": "Fixing your gaze on what lasts",
+          "description": "Unpacks 2 Corinthians 4:18 to contrast chasing fleeting trends and toxic ties with living consecrated to God.",
+          "relevantScriptures": [
+            "2 Corinthians 4:18",
+            "1 Corinthians 6:12"
+          ]
+        },
+        {
+          "title": "When Boldness Meets Reluctant Obedience",
+          "startTime": "00:21:15",
+          "endTime": "00:25:44",
+          "startSeconds": 1275,
+          "endSeconds": 1544,
+          "duration": "00:04:29",
+          "embedUrl": "https://www.youtube.com/embed/e9mMM23Yq3s?start=1275&end=1544",
+          "keyTeaching": "Responding to God’s promptings",
+          "description": "Shares an honest, humorous flight story showing how God supplies boldness the moment you choose to obey.",
+          "relevantScriptures": [
+            "Matthew 10:8"
+          ]
+        },
+        {
+          "title": "Known by a Timeless God Before Birth",
+          "startTime": "00:29:02",
+          "endTime": "00:32:57",
+          "startSeconds": 1742,
+          "endSeconds": 1977,
+          "duration": "00:03:55",
+          "embedUrl": "https://www.youtube.com/embed/e9mMM23Yq3s?start=1742&end=1977",
+          "keyTeaching": "New creation identity and foreknowledge",
+          "description": "Connects 2 Corinthians 5:17, Jeremiah 1:5, and Psalm 139:16 to show God’s purposes never expire.",
+          "relevantScriptures": [
+            "2 Corinthians 5:17",
+            "Jeremiah 1:5",
+            "Psalm 139:16"
+          ]
+        },
+        {
+          "title": "How Scripture and God’s Love Break Fear",
+          "startTime": "00:39:43",
+          "endTime": "00:46:46",
+          "startSeconds": 2383,
+          "endSeconds": 2806,
+          "duration": "00:07:03",
+          "embedUrl": "https://www.youtube.com/embed/e9mMM23Yq3s?start=2383&end=2806",
+          "keyTeaching": "Overcoming spiritual and learned fears",
+          "description": "Pairs a testimony of remembered Scripture breaking nighttime terror with practical wisdom on letting go of learned worries.",
+          "relevantScriptures": [
+            "2 Timothy 1:7",
+            "Philippians 4:13",
+            "John 3:16"
+          ]
+        }
+      ],
+      "scriptures": {
+        "explicitlyMentioned": [
+          "2 Corinthians 4:18",
+          "2 Corinthians 5:17",
+          "Jeremiah 1:5",
+          "Psalm 139:16",
+          "Philippians 4:13",
+          "John 3:16"
+        ],
+        "suggestedCrossReferences": [
+          "2 Corinthians 4:16-17",
+          "2 Corinthians 5:7",
+          "1 John 4:18",
+          "John 14:26",
+          "Proverbs 19:2"
+        ]
+      },
+      "reflectionQuestions": [
+        "What temporary distraction or comparison has been stealing my focus from what truly lasts?",
+        "Is there a quiet prompting from God to encourage or pray for someone that I have delayed out of nervousness?",
+        "What specific fear or anxious habit can I bring into the light of 2 Timothy 1:7 and God’s constant presence this week?"
+      ],
+      "practicalApplication": "Read 2 Corinthians 4:16–18 and Psalm 139:13–16. Write down one recurring everyday worry with a short Scripture promise beside it, answer that worry gently with truth whenever it surfaces this week, and act promptly on one simple nudge to bless someone.",
+      "closingPrayer": {
+        "text": "Gracious Father, thank You that You knew me before I was formed and that Your love is steady in every season. Forgive me when I let temporary distractions, impatience, or fear crowd out my trust in You. Fix my eyes on what is eternal. Give me a humble, discerning heart that listens carefully to Your voice, courage to love others well, and Your Spirit of power, love, and a sound mind whenever anxiety tries to rise. In Jesus’s name, Amen.",
+        "isOriginalPrayer": true,
+        "attributionNote": "Original closing prayer written for this devotional library—not the guest speaker’s or Apostle Ankit Sajwan’s words."
+      },
+      "theologicalReviewNotes": [
+        "SPEAKER FLAG: Preached by guest speaker Stan (full name NOT VERIFIED), NOT Apostle Ankit Sajwan.",
+        "Applying 2 Corinthians 4:18 to financial visualization while sending Google Pay tithes (00:14:21) stretches Paul’s context (enduring suffering in light of eternal glory), and questioning whether faith applies overlooks 2 Corinthians 5:7.",
+        "1 Corinthians 6:12/10:23 states all things are lawful/permissible, not all things are beneficial (misquoted at 00:10:42); Jeremiah 1:5 is transcribed as 'Jeremiah 15'.",
+        "Urging listeners to stop waiting on God’s promises (00:26:43) needs balance with Scripture’s call to patient endurance (Hebrews 6:12); praying to know 'what the text doesn't say' (00:50:39) must remain anchored to written Scripture.",
+        "Flight asthma prayer (00:24:38), live words of knowledge (00:27:16), nighttime paralysis episode (00:37:26), and conference encounter (00:46:54) are personal accounts NOT VERIFIED independently."
+      ]
+    },
+    {
+      "id": "asm-2026-06-14-power-written-word",
+      "slug": "the-power-in-gods-written-word",
+      "title": "The Power in God’s Written Word",
+      "verifiedYouTubeTitle": "40 Min Summary | The Power in God's Written Word | NXT GEN | @AnkitSajwanMinistries 14th June 2026",
+      "editionType": "40-Minute Summary (NXT GEN)",
+      "channel": "ASM Word Summary",
+      "publishDate": "2026-06-19",
+      "serviceDateNote": "14th June 2026 (per video title)",
+      "duration": "00:41:22",
+      "speaker": {
+        "name": "Apostle Ankit Sajwan",
+        "isApostleAnkitSajwan": true,
+        "isGuestSpeaker": false,
+        "verificationStatus": "VERIFIED",
+        "attributionNote": "Primary speaker verified from video metadata and transcript."
+      },
+      "links": {
+        "youtubeUrl": "https://www.youtube.com/watch?v=BnRp2fpLMPw",
+        "videoId": "BnRp2fpLMPw",
+        "embedBaseUrl": "https://www.youtube.com/embed/BnRp2fpLMPw",
+        "fullLiveStreamUrlNotAnalyzed": "https://www.youtube.com/live/kTBlwkVmm94?si=0MQz_Nzd0ftpcFb8"
+      },
+      "categories": [
+        "Spiritual Growth",
+        "Power of Scripture",
+        "Faith & Daily Habits"
+      ],
+      "shortDescription": "A warm, practical message inviting a new generation past surface-level church habits into a steady love for Scripture—balancing heartfelt worship with daily, unhurried time in God’s written Word.",
+      "centralMessage": "Lasting transformation doesn’t come from shortcuts or worship moments alone; when you faithfully sow God’s Word into your heart and listen for His quiet voice, God Himself grows steady fruit and resilience in your life.",
+      "mostImportantLesson": "Worship expresses your love to God, while faithfully sowing God’s written Word into your heart day by day is what stabilizes, guards, and transforms your life over time.",
+      "verifiedShortQuotation": {
+        "text": "worship is for God",
+        "timestamp": "00:14:50",
+        "startSeconds": 890,
+        "wordCount": 4,
+        "speaker": "Apostle Ankit Sajwan",
+        "isDirectQuote": true
+      },
+      "keyTakeaways": [
+        {
+          "title": "Your Calling Starts Now",
+          "summary": "God has always worked through young, surrendered hearts; choose steady biblical training today over simply being entertained."
+        },
+        {
+          "title": "Pair Passionate Worship with Deep Scripture",
+          "summary": "Worship honors God, while Scripture transforms you—keep both alive so your Monday-to-Saturday walk matches your Sunday praise."
+        },
+        {
+          "title": "Follow Jesus’s Example Against Temptation",
+          "summary": "Stand on clear, written Scripture when lies or pressure hit, preparing your heart during calm seasons."
+        },
+        {
+          "title": "Sow Faithfully and Rest in God’s Process",
+          "summary": "Your role is planting God’s Word daily; God’s role is growing it gradually—giving you freedom to honor healthy rest instead of anxious striving."
+        },
+        {
+          "title": "Read to Listen, Not Just to Check a Box",
+          "summary": "Skip hurried quotas and random 'Bible roulette' shortcuts; lean in to hear the Father’s quiet voice and hide His verses in your memory before screens claim your morning."
+        }
+      ],
+      "heartTouchingMoments": [
+        {
+          "title": "Secret Struggle Behind a Sunday Worship Stage",
+          "startTime": "00:11:07",
+          "startSeconds": 667,
+          "summary": "Apostle Ji shared honestly that as a young worship leader, his Sunday worship moved people to tears while he silently battled erratic emotions, debt, sickness, depression, and suicidal despair during the week—until God revealed his need for Scripture in his heart.",
+          "reflectionQuestion": "Is there a hidden weekday struggle I’ve been covering with polite church phrases that I need to bring honestly to God and His Word?"
+        },
+        {
+          "title": "Freedom to Rest Peacefully While God Grows the Seed",
+          "startTime": "00:28:08",
+          "startSeconds": 1688,
+          "summary": "Teaching from Mark 4:27, he pushed back against harsh legalism that treats sleep as unspiritual—affirming the body as the Spirit’s temple and reminding believers God keeps working while they rest.",
+          "reflectionQuestion": "Where do I need to release anxious striving at night and honor my body with peaceful, trusting rest?"
+        },
+        {
+          "title": "Clinging to One Verse Through Debt and Humiliation",
+          "startTime": "00:30:55",
+          "startSeconds": 1855,
+          "summary": "Recalling being buried in debt and verbally harassed by bank callers alongside his wife, he anchored daily in Ephesians 1:3 and trusted God’s gradual process rather than shortcuts—later watching God restore their honor.",
+          "reflectionQuestion": "What single verse from Scripture can I hold onto patiently through a slow or humbling season I am facing right now?"
+        }
+      ],
+      "clips": [
+        {
+          "title": "God Uses Young People—Don’t Wait to Be Qualified",
+          "startTime": "00:02:44",
+          "endTime": "00:06:16",
+          "startSeconds": 164,
+          "endSeconds": 376,
+          "duration": "00:03:32",
+          "embedUrl": "https://www.youtube.com/embed/BnRp2fpLMPw?start=164&end=376",
+          "keyTeaching": "Calling of youth and pleasing God by faith",
+          "description": "Encourages young believers to live boldly for Christ now rather than waiting for age, status, or human connections.",
+          "relevantScriptures": [
+            "Hebrews 11:6"
+          ]
+        },
+        {
+          "title": "Worship Is for God, the Word Is for You",
+          "startTime": "00:11:07",
+          "endTime": "00:15:55",
+          "startSeconds": 667,
+          "endSeconds": 955,
+          "duration": "00:04:48",
+          "embedUrl": "https://www.youtube.com/embed/BnRp2fpLMPw?start=667&end=955",
+          "keyTeaching": "Balancing worship with Scripture",
+          "description": "Pairs a candid testimony of weekday defeat with a clear explanation of why believers need God’s Word alongside heartfelt worship.",
+          "relevantScriptures": [
+            "Psalm 119:11",
+            "Hebrews 11:1"
+          ]
+        },
+        {
+          "title": "Sow the Seed and Sleep in Peace",
+          "startTime": "00:25:19",
+          "endTime": "00:30:55",
+          "startSeconds": 1519,
+          "endSeconds": 1855,
+          "duration": "00:05:36",
+          "embedUrl": "https://www.youtube.com/embed/BnRp2fpLMPw?start=1519&end=1855",
+          "keyTeaching": "Seed-time-and-harvest growth and healthy rest",
+          "description": "Unpacks Mark 4:26–29 to show our role is sowing Scripture while God grows the harvest—freeing believers from guilt over resting.",
+          "relevantScriptures": [
+            "Mark 4:26-29",
+            "Luke 8:11",
+            "1 Corinthians 6:19"
+          ]
+        },
+        {
+          "title": "No Shortcuts: Reading to Hear the Father",
+          "startTime": "00:34:12",
+          "endTime": "00:39:41",
+          "startSeconds": 2052,
+          "endSeconds": 2381,
+          "duration": "00:05:29",
+          "embedUrl": "https://www.youtube.com/embed/BnRp2fpLMPw?start=2052&end=2381",
+          "keyTeaching": "Attentive Bible reading and memorization",
+          "description": "Expounds Proverbs 4:20–22 and replaces random 'Bible roulette' shortcuts with steady reading and daily memorization.",
+          "relevantScriptures": [
+            "Proverbs 4:20-22",
+            "Psalm 1:2"
+          ]
+        }
+      ],
+      "scriptures": {
+        "explicitlyMentioned": [
+          "Hebrews 11",
+          "1 John 5:4",
+          "James 1:13-14",
+          "Isaiah 51:16",
+          "Luke 8:11",
+          "Mark 4:26-29",
+          "Ephesians 1:3",
+          "Romans 10:8",
+          "Proverbs 4:20-22"
+        ],
+        "suggestedCrossReferences": [
+          "Colossians 3:16",
+          "1 Timothy 4:12",
+          "Psalm 127:2",
+          "1 Corinthians 3:6-7",
+          "2 Timothy 3:16-17"
+        ]
+      },
+      "reflectionQuestions": [
+        "Where in my life do I need to pair my love for worship with deeper, more consistent time in Scripture?",
+        "What anxious area can I hand over to God’s gradual process—sowing His Word faithfully while trusting Him with the timing?",
+        "How can I reshape the first fifteen minutes of my morning so God’s Word reaches my heart before social media does?"
+      ],
+      "practicalApplication": "Try a seven-day 'Word Before Screen' rhythm: keep a physical Bible and notebook beside your bed, read Mark 4:26–29 or Proverbs 4:20–22 before opening social media each morning, ask the Father to speak, and memorize one verse for the day.",
+      "closingPrayer": {
+        "text": "Heavenly Father, thank You for giving me Your living, trustworthy Word. Forgive me for the times I have looked for quick fixes or let noise crowd out Your gentle voice. Give me a genuine love and hunger for Scripture—not just to know facts, but to know You and grow into the likeness of Christ. Help me sow Your truth faithfully each day, guard my heart from quick offense, honor the rest You provide, and trust You patiently with the harvest You are growing in my life. In Jesus’s name, Amen.",
+        "isOriginalPrayer": true,
+        "attributionNote": "Original closing prayer written for this devotional library—not Apostle Ankit Sajwan’s words."
+      },
+      "theologicalReviewNotes": [
+        "Lightly teasing young people about depression (00:10:36) and stating '99.99% of problems are spiritual' (00:14:22) require compassionate pastoral nuance; medical and counseling care work alongside Scripture and prayer.",
+        "Reading Proverbs 4:22 ('health to all their flesh') as a blanket guarantee against every physical disease treats wisdom poetry as an unconditional medical exemption (cf. 1 Timothy 5:23; 2 Timothy 4:20).",
+        "Claiming believers can live completely free of sickness or suffering now as in heaven (00:24:28) over-realizes eschatology; Scripture balances the 'already' and 'not yet' (Romans 8:22-23; Revelation 21:4).",
+        "At 00:27:20, Psalm 119:11 and Psalm 119:165 are blended and attributed to David (Psalm 119 has no named author); Isaiah 51:16 is applied devotionally beyond its historical context.",
+        "The bank debt turnaround (00:30:55) and Dehradun Bible college anecdote (00:13:27) are personal illustrations NOT VERIFIED independently."
+      ]
+    }
+  ]
+}

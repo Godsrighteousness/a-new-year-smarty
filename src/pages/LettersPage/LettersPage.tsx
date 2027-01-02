@@ -11,10 +11,26 @@ import styles from './LettersPage.module.css';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
+const letterSlideVariants = {
+  enter: (direction: number) => ({
+    opacity: 0,
+    x: direction >= 0 ? 22 : -22,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+  },
+  exit: (direction: number) => ({
+    opacity: 0,
+    x: direction >= 0 ? -22 : 22,
+  }),
+};
+
 export function LettersPage() {
   const { state, saveLetter, deleteLetter, moveLetter, toggleFavoriteLetter } = useAppData();
   const prefersReducedMotion = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string | null>(state.letters[0]?.id ?? null);
+  const [letterDirection, setLetterDirection] = useState(1);
   const [editing, setEditing] = useState<LetterRecord | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -107,14 +123,16 @@ export function LettersPage() {
               <p className={styles.emptyShelf}>No letters yet. Write your first note above.</p>
             ) : (
               <ul className={styles.envelopeList}>
-                {state.letters.map((letter) => {
+                {state.letters.map((letter, idx) => {
                   const isActive = selected?.id === letter.id && !editing;
+                  const currentIdx = state.letters.findIndex((item) => item.id === selected?.id);
                   return (
                     <li key={letter.id}>
                       <button
                         type="button"
                         className={`${styles.envelopeBtn} ${isActive ? styles.envelopeActive : ''}`}
                         onClick={() => {
+                          setLetterDirection(idx >= currentIdx ? 1 : -1);
                           setEditing(null);
                           setConfirmDeleteId(null);
                           setSelectedId(letter.id);
@@ -133,8 +151,8 @@ export function LettersPage() {
           </aside>
 
           {/* Warm paper reader or editor */}
-          <section className={styles.stage} aria-live="polite">
-            <AnimatePresence mode="wait">
+          <section className={styles.stage} aria-live="polite" style={{ overflow: 'hidden' }}>
+            <AnimatePresence mode="wait" custom={letterDirection}>
               {editing ? (
                 <motion.form
                   key="letter-editor"
@@ -267,11 +285,13 @@ export function LettersPage() {
               ) : selected ? (
                 <motion.article
                   key={selected.id}
+                  custom={letterDirection}
+                  variants={prefersReducedMotion ? undefined : letterSlideVariants}
                   className={`${styles.paper} paper-surface`}
-                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.34, ease: EASE_OUT }}
+                  initial={prefersReducedMotion ? { opacity: 0 } : 'enter'}
+                  animate={prefersReducedMotion ? { opacity: 1 } : 'center'}
+                  exit={prefersReducedMotion ? { opacity: 0 } : 'exit'}
+                  transition={{ duration: prefersReducedMotion ? 0.14 : 0.28, ease: EASE_OUT }}
                 >
                   <div className={styles.paperInner}>
                     <div className={styles.paperTop}>

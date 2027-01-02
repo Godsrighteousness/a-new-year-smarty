@@ -19,10 +19,26 @@ import styles from './DeclarationsPage.module.css';
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const PROMISES_TAB_ID = 'promises-of-god-library';
 
+const slideVariants = {
+  enter: (direction: number) => ({
+    opacity: 0,
+    x: direction >= 0 ? 22 : -22,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+  },
+  exit: (direction: number) => ({
+    opacity: 0,
+    x: direction >= 0 ? -22 : 22,
+  }),
+};
+
 export function DeclarationsPage() {
   const prefersReducedMotion = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string>(DECLARATION_CHAPTERS[0]!.id);
   const [declarationIdx, setDeclarationIdx] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
   const [viewAllDeclarations, setViewAllDeclarations] = useState(false);
 
   const isPromisesView = selectedId === PROMISES_TAB_ID;
@@ -32,6 +48,7 @@ export function DeclarationsPage() {
   const selectChapter = (chapterId: string) => {
     setSelectedId(chapterId);
     setDeclarationIdx(0);
+    setSlideDirection(1);
     setViewAllDeclarations(false);
   };
 
@@ -238,15 +255,17 @@ export function DeclarationsPage() {
                         ))}
                       </ol>
                     ) : (
-                      <div className={styles.declSingle}>
-                        <AnimatePresence mode="wait">
+                      <div className={styles.declSingle} style={{ overflow: 'hidden' }}>
+                        <AnimatePresence mode="wait" custom={slideDirection}>
                           <motion.p
                             key={`${active.id}-${declarationIdx}`}
+                            custom={slideDirection}
+                            variants={prefersReducedMotion ? undefined : slideVariants}
                             className={styles.declaration}
-                            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.2, ease: EASE_OUT }}
+                            initial={prefersReducedMotion ? { opacity: 0 } : 'enter'}
+                            animate={prefersReducedMotion ? { opacity: 1 } : 'center'}
+                            exit={prefersReducedMotion ? { opacity: 0 } : 'exit'}
+                            transition={{ duration: prefersReducedMotion ? 0.14 : 0.24, ease: EASE_OUT }}
                           >
                             “{active.declarations[declarationIdx]}”
                           </motion.p>
@@ -256,13 +275,14 @@ export function DeclarationsPage() {
                           <button
                             type="button"
                             className={styles.navStepBtn}
-                            onClick={() =>
+                            onClick={() => {
+                              setSlideDirection(-1);
                               setDeclarationIdx(
                                 (prev) =>
                                   (prev - 1 + active.declarations.length) %
                                   active.declarations.length,
-                              )
-                            }
+                              );
+                            }}
                             aria-label="Previous declaration"
                           >
                             <ChevronLeftIcon size={15} />
@@ -275,7 +295,10 @@ export function DeclarationsPage() {
                                 key={i}
                                 type="button"
                                 className={`${styles.progressDot} ${i === declarationIdx ? styles.progressDotActive : ''}`}
-                                onClick={() => setDeclarationIdx(i)}
+                                onClick={() => {
+                                  setSlideDirection(i >= declarationIdx ? 1 : -1);
+                                  setDeclarationIdx(i);
+                                }}
                                 aria-label={`Go to declaration ${i + 1}`}
                                 aria-pressed={i === declarationIdx}
                               />
@@ -285,11 +308,12 @@ export function DeclarationsPage() {
                           <button
                             type="button"
                             className={styles.navStepBtn}
-                            onClick={() =>
+                            onClick={() => {
+                              setSlideDirection(1);
                               setDeclarationIdx(
                                 (prev) => (prev + 1) % active.declarations.length,
-                              )
-                            }
+                              );
+                            }}
                             aria-label="Next declaration"
                           >
                             Next

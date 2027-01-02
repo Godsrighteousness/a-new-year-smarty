@@ -276,11 +276,14 @@ export interface SermonRecord {
 
 export type AudioTrackKind = 'worship' | 'prayer-recording' | 'sermon-audio';
 
+export type SongMood = 'Peaceful' | 'Worship' | 'Encouraging' | 'Night Rest';
+
 export interface AudioTrackRecord {
   id: string;
   title: string;
   artistOrLabel: string;
   kind: AudioTrackKind;
+  mood?: SongMood;
   durationHint: string;
   sourceUrl: string | null;
   sourceName: string | null;
@@ -288,6 +291,107 @@ export interface AudioTrackRecord {
   category?: string;
   catalogId?: string;
   isStaticAssetExpected?: boolean;
+}
+
+/* Curated verified sermon library types (read strictly from verifiedSermons.json) */
+export interface VerifiedSermonSpeaker {
+  name: string;
+  isApostleAnkitSajwan: boolean;
+  isGuestSpeaker: boolean;
+  verificationStatus: string;
+  attributionNote: string;
+}
+
+export interface VerifiedSermonLinks {
+  youtubeUrl: string;
+  videoId: string;
+  embedBaseUrl: string;
+  fullLiveStreamUrlNotAnalyzed?: string;
+}
+
+export interface VerifiedSermonQuotation {
+  text: string;
+  timestamp: string;
+  startSeconds: number;
+  wordCount: number;
+  speaker: string;
+  isDirectQuote: boolean;
+}
+
+export interface VerifiedSermonTakeaway {
+  title: string;
+  summary: string;
+}
+
+export interface VerifiedSermonMoment {
+  title: string;
+  startTime: string;
+  startSeconds: number;
+  summary: string;
+  reflectionQuestion: string;
+}
+
+export interface VerifiedSermonClip {
+  title: string;
+  startTime: string;
+  endTime: string;
+  startSeconds: number;
+  endSeconds: number;
+  duration: string;
+  embedUrl: string;
+  keyTeaching: string;
+  description: string;
+  relevantScriptures: string[];
+}
+
+export interface VerifiedSermonScriptures {
+  explicitlyMentioned: string[];
+  suggestedCrossReferences: string[];
+}
+
+export interface VerifiedSermonClosingPrayer {
+  text: string;
+  isOriginalPrayer: boolean;
+  attributionNote: string;
+}
+
+export interface VerifiedSermonRecord {
+  id: string;
+  slug: string;
+  title: string;
+  verifiedYouTubeTitle: string;
+  editionType: string;
+  channel: string;
+  publishDate: string;
+  serviceDateNote: string;
+  duration: string;
+  speaker: VerifiedSermonSpeaker;
+  links: VerifiedSermonLinks;
+  categories: string[];
+  shortDescription: string;
+  centralMessage: string;
+  mostImportantLesson: string;
+  verifiedShortQuotation?: VerifiedSermonQuotation;
+  keyTakeaways: VerifiedSermonTakeaway[];
+  heartTouchingMoments: VerifiedSermonMoment[];
+  clips: VerifiedSermonClip[];
+  scriptures: VerifiedSermonScriptures;
+  reflectionQuestions: string[];
+  practicalApplication: string;
+  closingPrayer: VerifiedSermonClosingPrayer;
+  theologicalReviewNotes: string[];
+}
+
+export interface VerifiedSermonLibrary {
+  libraryMetadata: {
+    schemaVersion: string;
+    lastUpdated: string;
+    totalSermons: number;
+    primaryMinistry: string;
+    sourceChannel: string;
+    editorialNotes: string[];
+  };
+  sermons: VerifiedSermonRecord[];
 }
 
 export type JournalTab =

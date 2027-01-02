@@ -98,6 +98,7 @@ export function createCatalogTracks(): AudioTrackRecord[] {
     artistOrLabel: entry.artistOrSpeaker,
     category: entry.category,
     kind: entry.kind,
+    mood: entry.mood,
     durationHint: 'Audio coming soon',
     sourceUrl: entry.audioPath,
     sourceName: null,

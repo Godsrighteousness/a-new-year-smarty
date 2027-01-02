@@ -5,6 +5,7 @@ import {
   MusicIcon,
   PauseIcon,
   PlayIcon,
+  ShuffleIcon,
   SkipNextIcon,
   SkipPrevIcon,
   VolumeIcon,
@@ -27,10 +28,12 @@ export function MusicDock({ onOpenWorship }: { onOpenWorship: () => void }) {
     activeTrackTitle,
     isPlaying,
     isAmbientOn,
+    isShuffleOn,
     currentTime,
     duration,
     volume,
     togglePlayPause,
+    toggleShuffle,
     stopAll,
     setVolume,
     skipNext,
@@ -67,6 +70,19 @@ export function MusicDock({ onOpenWorship }: { onOpenWorship: () => void }) {
           </button>
 
           <div className={styles.controls}>
+            {activeSourceKind === 'track' ? (
+              <button
+                type="button"
+                className={`${styles.ctrlBtn} ${isShuffleOn ? styles.shuffleActive : ''}`}
+                onClick={toggleShuffle}
+                aria-label={isShuffleOn ? 'Disable shuffle' : 'Enable shuffle'}
+                aria-pressed={isShuffleOn}
+                title={isShuffleOn ? 'Shuffle on' : 'Shuffle off'}
+              >
+                <ShuffleIcon size={13} />
+              </button>
+            ) : null}
+
             {activeSourceKind === 'track' ? (
               <button
                 type="button"
